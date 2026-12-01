@@ -8,8 +8,8 @@ updated: "2026-12-01"
 
 # Hoja · CHG-002
 
-Cada fila es una decisión que los borradores tomaron con una propuesta. Contestá "todo ok" o el
-número y lo que cambia. Las metas de las métricas también son propuestas.
+**Contestada:** "todo ok", Nacho, 2026-12-01. Cada propuesta, las metas de las métricas y lo técnico
+quedan como están.
 
 | # | Decisión | Propuesta | Dónde queda |
 |---|---|---|---|

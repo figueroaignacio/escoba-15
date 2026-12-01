@@ -2,9 +2,9 @@
 title: account
 description: La cuenta: entrar con un link por mail, perfil y apodo, guardado en la nube y borrado
 owner: Nacho
-version: "1.0"
+version: "1.1"
 updated: "2026-12-01"
-status: draft
+status: specified
 ---
 
 # account · La cuenta
@@ -76,14 +76,14 @@ el mail, fotos de perfil y verificar la edad.
 
 | ID | Requirement | Reason | Roles | Criteria | Flows | Status |
 |---|---|---|---|---|---|---|
-| `FR-ACC-01` | When a guest enters a mail, the system shall send a sign-in link valid once for one hour, and opening it shall sign them in, creating the account if the mail is new | Login sin contraseña, como dice la definición | guest | `AC1` · `AC2` | F1 | `draft` |
-| `FR-ACC-02` | When an account is new, the system shall ask for a name and a unique nickname of 3 to 16 letters, numbers or underscores | El apodo es lo único público ([`Privacy`](../../foundations/privacy/README.md)) | player | `AC1` · `AC2` | F2 · F3 | `draft` |
-| `FR-ACC-03` | When a player signs in on a device, the system shall merge that device's progress into the cloud: runs, decks, charms seen, stats, settings and the tutorial | No se pierde lo jugado como invitado | player | `AC1` | F2 | `draft` |
-| `FR-ACC-04` | The system shall let a player edit their name and nickname | [`ENT-03`](../../foundations/domain/player.md) | player | `AC1` | F3 | `draft` |
-| `FR-ACC-05` | When a player signs out, the system shall close the session and start a guest with empty progress on that device | El dispositivo puede ser de otro | player | `AC1` | F3 | `draft` |
-| `FR-ACC-06` | When a player confirms deletion, the system shall mark the account deleted, hide it from the ranking and the online, and restore it if they sign in within 30 days | [`Privacy`](../../foundations/privacy/README.md) | player | `AC1` · `AC2` | F4 | `draft` |
-| `FR-ACC-07` | The system shall erase a deleted account 30 days after its deletion, keeping its ranking scores as "anonymous player" | [`Privacy`](../../foundations/privacy/README.md) | — | `AC1` | F4 | `draft` |
-| `NFR-ACC-01` | The system shall let each player read and write only their own data, and expose to others only the nickname and the scores | [Security Policy](../../foundations/security/README.md) | — | `AC1` | F1 · F3 | `draft` |
+| `FR-ACC-01` | When a guest enters a mail, the system shall send a sign-in link valid once for one hour, and opening it shall sign them in, creating the account if the mail is new | Login sin contraseña, como dice la definición | guest | `AC1` · `AC2` | F1 | `specified` |
+| `FR-ACC-02` | When an account is new, the system shall ask for a name and a unique nickname of 3 to 16 letters, numbers or underscores | El apodo es lo único público ([`Privacy`](../../foundations/privacy/README.md)) | player | `AC1` · `AC2` | F2 · F3 | `specified` |
+| `FR-ACC-03` | When a player signs in on a device, the system shall merge that device's progress into the cloud: runs, decks, charms seen, stats, settings and the tutorial | No se pierde lo jugado como invitado | player | `AC1` | F2 | `specified` |
+| `FR-ACC-04` | The system shall let a player edit their name and nickname | [`ENT-03`](../../foundations/domain/player.md) | player | `AC1` | F3 | `specified` |
+| `FR-ACC-05` | When a player signs out, the system shall close the session and start a guest with empty progress on that device | El dispositivo puede ser de otro | player | `AC1` | F3 | `specified` |
+| `FR-ACC-06` | When a player confirms deletion, the system shall mark the account deleted, hide it from the ranking and the online, and restore it if they sign in within 30 days | [`Privacy`](../../foundations/privacy/README.md) | player | `AC1` · `AC2` | F4 | `specified` |
+| `FR-ACC-07` | The system shall erase a deleted account 30 days after its deletion, keeping its ranking scores as "anonymous player" | [`Privacy`](../../foundations/privacy/README.md) | — | `AC1` | F4 | `specified` |
+| `NFR-ACC-01` | The system shall let each player read and write only their own data, and expose to others only the nickname and the scores | [Security Policy](../../foundations/security/README.md) | — | `AC1` | F1 · F3 | `specified` |
 
 ## Permissions
 

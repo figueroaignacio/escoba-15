@@ -66,3 +66,15 @@
 {"path": "foundations/domain/charm.md", "version": "1.1", "date": "2026-12-01", "change": "CHG-002", "story": null, "stage": "specify", "summary": "Suma el catálogo de las once cábalas"}
 {"path": "foundations/tracking/README.md", "version": "1.1", "date": "2026-12-01", "change": "CHG-002", "story": null, "stage": "specify", "summary": "Suma EVT-04 settings_changed, EVT-05 account_created y EVT-06 ranking_entered"}
 {"path": "modules/README.md", "version": "1.5", "date": "2026-12-01", "change": "CHG-002", "story": null, "stage": "specify", "summary": "Enlaza los PRD de los ocho módulos de CHG-002"}
+{"path": "modules/tutorial/prd.md", "version": "1.1", "date": "2026-12-01", "change": "CHG-002", "story": null, "stage": "specify", "summary": "spec-approval: Nacho aprueba la hoja entera; pasa a specified"}
+{"path": "modules/run/prd.md", "version": "1.1", "date": "2026-12-01", "change": "CHG-002", "story": null, "stage": "specify", "summary": "spec-approval: Nacho aprueba la hoja entera; pasa a specified"}
+{"path": "modules/daily/prd.md", "version": "1.1", "date": "2026-12-01", "change": "CHG-002", "story": null, "stage": "specify", "summary": "spec-approval: Nacho aprueba la hoja entera; pasa a specified"}
+{"path": "modules/settings/prd.md", "version": "1.1", "date": "2026-12-01", "change": "CHG-002", "story": null, "stage": "specify", "summary": "spec-approval: Nacho aprueba la hoja entera; pasa a specified"}
+{"path": "modules/decks/prd.md", "version": "1.1", "date": "2026-12-01", "change": "CHG-002", "story": null, "stage": "specify", "summary": "spec-approval: Nacho aprueba la hoja entera; pasa a specified"}
+{"path": "modules/account/prd.md", "version": "1.1", "date": "2026-12-01", "change": "CHG-002", "story": null, "stage": "specify", "summary": "spec-approval: Nacho aprueba la hoja entera; pasa a specified"}
+{"path": "modules/ranking/prd.md", "version": "1.1", "date": "2026-12-01", "change": "CHG-002", "story": null, "stage": "specify", "summary": "spec-approval: Nacho aprueba la hoja entera; pasa a specified"}
+{"path": "modules/versus/prd.md", "version": "1.1", "date": "2026-12-01", "change": "CHG-002", "story": null, "stage": "specify", "summary": "spec-approval: Nacho aprueba la hoja entera; pasa a specified"}
+{"path": "decisions/DEC-01-invitation-24h.md", "version": "1.0", "date": "2026-12-01", "change": "CHG-002", "story": null, "stage": "specify", "summary": "Escrito: la invitación vence a las 24 horas; cierra Q-02"}
+{"path": "decisions/DEC-02-server-recomputes-scores.md", "version": "1.0", "date": "2026-12-01", "change": "CHG-002", "story": null, "stage": "specify", "summary": "Escrito: el servidor rehace cada juego para el ranking; cierra Q-03"}
+{"path": "open/questions.md", "version": "1.2", "date": "2026-12-01", "change": "CHG-002", "story": null, "stage": "specify", "summary": "Saca Q-02 y Q-03, cerradas por DEC-01 y DEC-02"}
+{"path": "foundations/market/game-engines.md", "version": "1.1", "date": "2026-12-01", "change": "CHG-002", "story": null, "stage": "specify", "summary": "La referencia a Q-03 pasa a DEC-02"}

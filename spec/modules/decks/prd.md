@@ -2,9 +2,9 @@
 title: decks
 description: Las tres barajas, cuándo se desbloquean, cuál se usa y la colección de cábalas
 owner: Nacho
-version: "1.0"
+version: "1.1"
 updated: "2026-12-01"
-status: draft
+status: specified
 ---
 
 # decks · Barajas y colección
@@ -61,10 +61,10 @@ feria.
 
 | ID | Requirement | Reason | Roles | Criteria | Flows | Status |
 |---|---|---|---|---|---|---|
-| `FR-DCK-01` | The system shall show the three decks with a sample, the chosen one, and for each locked one what it takes to unlock it | [`ENT-02`](../../foundations/domain/deck.md) | guest · player | `AC1` | F1 | `draft` |
-| `FR-DCK-02` | When the player chooses an unlocked deck, the system shall draw every table with it from then on | Las tres juegan igual; cambia cómo se ven | guest · player | `AC1` · `AC2` | F2 | `draft` |
-| `FR-DCK-03` | When a run is won, the system shall unlock Fileteado on the first win and Bodegón on the third, and announce it | [`ENT-04`](../../foundations/domain/deck-unlock.md) | guest · player | `AC1` · `AC2` | F3 | `draft` |
-| `FR-DCK-04` | The system shall show every charm the player has seen at a fair with its effect, the rest hidden, and how many of the total were discovered | Coleccionar da otra razón para volver | guest · player | `AC1` | F1 | `draft` |
+| `FR-DCK-01` | The system shall show the three decks with a sample, the chosen one, and for each locked one what it takes to unlock it | [`ENT-02`](../../foundations/domain/deck.md) | guest · player | `AC1` | F1 | `specified` |
+| `FR-DCK-02` | When the player chooses an unlocked deck, the system shall draw every table with it from then on | Las tres juegan igual; cambia cómo se ven | guest · player | `AC1` · `AC2` | F2 | `specified` |
+| `FR-DCK-03` | When a run is won, the system shall unlock Fileteado on the first win and Bodegón on the third, and announce it | [`ENT-04`](../../foundations/domain/deck-unlock.md) | guest · player | `AC1` · `AC2` | F3 | `specified` |
+| `FR-DCK-04` | The system shall show every charm the player has seen at a fair with its effect, the rest hidden, and how many of the total were discovered | Coleccionar da otra razón para volver | guest · player | `AC1` | F1 | `specified` |
 
 ## Permissions
 

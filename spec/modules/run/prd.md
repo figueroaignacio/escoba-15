@@ -2,9 +2,9 @@
 title: run
 description: La corrida: cuatro barrios con meta, puntaje con cábalas, la feria y el resultado
 owner: Nacho
-version: "1.0"
+version: "1.1"
 updated: "2026-12-01"
-status: draft
+status: specified
 ---
 
 # run · La corrida
@@ -100,20 +100,20 @@ y guardar a mitad de una jugada.
 
 | ID | Requirement | Reason | Roles | Criteria | Flows | Status |
 |---|---|---|---|---|---|---|
-| `FR-RUN-01` | When the player starts a run, the system shall create it with a new seed, $4, the chosen unlocked deck and the first neighborhood | [`ENT-05`](../../foundations/domain/run.md) | guest · player | `AC1` | F1 | `draft` |
-| `FR-RUN-02` | The system shall show the route: the neighborhoods beaten, the next rival, its target, its neighborhood rule and the prize | Se decide sabiendo contra qué se juega | guest · player | `AC1` | F1 | `draft` |
-| `FR-RUN-03` | When the player captures in a round, the system shall score it by RULE-08 with the neighborhood rule and the bought charms, and show chips × multi and the charms that fired | [`RULE-08`](../../foundations/rules/game.md#rule-08) | guest · player | `AC1` · `AC2` | F2 | `draft` |
-| `FR-RUN-04` | While the picked cards sum exactly 15, the system shall show the score the capture would add | Es la vista previa de `FR-GAM-03` cuando el modo puntúa | guest · player | `AC1` | F2 | `draft` |
-| `FR-RUN-05` | When the round score reaches the target, the system shall end the round as won, even with cards left; when the game ends below it, the system shall end the run as lost | [`ENT-06`](../../foundations/domain/round.md) | guest · player | `AC1` · `AC2` | F2 | `draft` |
-| `FR-RUN-06` | When a round is won, the system shall pay $5, plus $1 per escoba and $1 per six cards left in the stock, plus what the charms add | Premia ganar rápido y con escobas | guest · player | `AC1` | F3 | `draft` |
-| `FR-RUN-07` | The system shall offer three charms the player does not own, drawn with the run's seed; buy when the money is enough and fewer than four are owned, sell for half the price paid, and renew the stalls for $2 | [`ENT-09`](../../foundations/domain/run-charm.md) | guest · player | `AC1` · `AC2` · `AC3` | F3 | `draft` |
-| `FR-RUN-08` | When the fourth round is won, the system shall mark the run won, raise the player's level, unlock decks by their rule and show the result | [`ENT-04`](../../foundations/domain/deck-unlock.md) | guest · player | `AC1` | F4 | `draft` |
-| `FR-RUN-09` | When the run is lost, the system shall show the points missing, a tip from the player's plays, the rival reached, the escobas and the money earned | Perder enseña algo | guest · player | `AC1` | F5 | `draft` |
-| `FR-RUN-10` | The system shall save the run after every play and purchase, and resume it exactly where it was | Una corrida se juega en ratos | guest · player | `AC1` | F6 | `draft` |
-| `FR-RUN-11` | When the player confirms abandoning, the system shall mark the run abandoned | [`ENT-05`](../../foundations/domain/run.md) | guest · player | `AC1` | F6 | `draft` |
-| `FR-RUN-12` | The system shall let the player share the result as text | Se muestra lo que se hizo | guest · player | `AC1` | F4 · F5 | `draft` |
-| `FR-RUN-13` | The system shall show on the home screen the runs won, the best run score, the escobas made and the current streak of runs won | El progreso se ve al entrar | guest · player | `AC1` | F6 | `draft` |
-| `NFR-RUN-01` | The system shall derive every deal and every fair from the run's seed, so the same seed, plays and purchases give the same run | El ranking la vuelve a jugar ([`Q-03`](../../open/questions.md)) | — | `AC1` | F2 · F3 | `draft` |
+| `FR-RUN-01` | When the player starts a run, the system shall create it with a new seed, $4, the chosen unlocked deck and the first neighborhood | [`ENT-05`](../../foundations/domain/run.md) | guest · player | `AC1` | F1 | `specified` |
+| `FR-RUN-02` | The system shall show the route: the neighborhoods beaten, the next rival, its target, its neighborhood rule and the prize | Se decide sabiendo contra qué se juega | guest · player | `AC1` | F1 | `specified` |
+| `FR-RUN-03` | When the player captures in a round, the system shall score it by RULE-08 with the neighborhood rule and the bought charms, and show chips × multi and the charms that fired | [`RULE-08`](../../foundations/rules/game.md#rule-08) | guest · player | `AC1` · `AC2` | F2 | `specified` |
+| `FR-RUN-04` | While the picked cards sum exactly 15, the system shall show the score the capture would add | Es la vista previa de `FR-GAM-03` cuando el modo puntúa | guest · player | `AC1` | F2 | `specified` |
+| `FR-RUN-05` | When the round score reaches the target, the system shall end the round as won, even with cards left; when the game ends below it, the system shall end the run as lost | [`ENT-06`](../../foundations/domain/round.md) | guest · player | `AC1` · `AC2` | F2 | `specified` |
+| `FR-RUN-06` | When a round is won, the system shall pay $5, plus $1 per escoba and $1 per six cards left in the stock, plus what the charms add | Premia ganar rápido y con escobas | guest · player | `AC1` | F3 | `specified` |
+| `FR-RUN-07` | The system shall offer three charms the player does not own, drawn with the run's seed; buy when the money is enough and fewer than four are owned, sell for half the price paid, and renew the stalls for $2 | [`ENT-09`](../../foundations/domain/run-charm.md) | guest · player | `AC1` · `AC2` · `AC3` | F3 | `specified` |
+| `FR-RUN-08` | When the fourth round is won, the system shall mark the run won, raise the player's level, unlock decks by their rule and show the result | [`ENT-04`](../../foundations/domain/deck-unlock.md) | guest · player | `AC1` | F4 | `specified` |
+| `FR-RUN-09` | When the run is lost, the system shall show the points missing, a tip from the player's plays, the rival reached, the escobas and the money earned | Perder enseña algo | guest · player | `AC1` | F5 | `specified` |
+| `FR-RUN-10` | The system shall save the run after every play and purchase, and resume it exactly where it was | Una corrida se juega en ratos | guest · player | `AC1` | F6 | `specified` |
+| `FR-RUN-11` | When the player confirms abandoning, the system shall mark the run abandoned | [`ENT-05`](../../foundations/domain/run.md) | guest · player | `AC1` | F6 | `specified` |
+| `FR-RUN-12` | The system shall let the player share the result as text | Se muestra lo que se hizo | guest · player | `AC1` | F4 · F5 | `specified` |
+| `FR-RUN-13` | The system shall show on the home screen the runs won, the best run score, the escobas made and the current streak of runs won | El progreso se ve al entrar | guest · player | `AC1` | F6 | `specified` |
+| `NFR-RUN-01` | The system shall derive every deal and every fair from the run's seed, so the same seed, plays and purchases give the same run | El ranking la vuelve a jugar ([`DEC-02`](../../decisions/DEC-02-server-recomputes-scores.md)) | — | `AC1` | F2 · F3 | `specified` |
 
 ## Permissions
 

@@ -2,9 +2,9 @@
 title: tutorial
 description: Aprender a jugar jugando: una mano guiada, paso a paso, con posiciones fijas
 owner: Nacho
-version: "1.0"
+version: "1.1"
 updated: "2026-12-01"
-status: draft
+status: specified
 ---
 
 # tutorial · Aprender a jugar
@@ -53,12 +53,12 @@ escoba; 8 · lo que queda es de quien levantó último.
 
 | ID | Requirement | Reason | Roles | Criteria | Flows | Status |
 |---|---|---|---|---|---|---|
-| `FR-TUT-01` | When the player opens the app for the first time, the system shall offer the tutorial, which can be skipped | Quien no sabe jugar no se pierde | guest · player | `AC1` | F1 | `draft` |
-| `FR-TUT-02` | The system shall set each step's position from fixed cards, the same for everyone | Cada paso enseña una sola cosa | guest · player | `AC1` | F1 | `draft` |
-| `FR-TUT-03` | While a step is active, the system shall show its message and apply only the play it asks for, explaining it again otherwise | Se aprende haciendo, sin perderse | guest · player | `AC1` · `AC2` | F1 | `draft` |
-| `FR-TUT-04` | When the player finishes the last step, the system shall mark the tutorial done and offer a run or a free game | Del tutorial se pasa a jugar | guest · player | `AC1` | F1 | `draft` |
-| `FR-TUT-05` | The system shall let the player start the tutorial again from the home screen | Se puede repasar | guest · player | `AC1` | F1 | `draft` |
-| `NFR-TUT-01` | The system shall announce every step's message to screen readers and let every step be done with the keyboard | [`NFR-SYS-03`](../../foundations/quality/README.md) | — | `AC1` | F1 | `draft` |
+| `FR-TUT-01` | When the player opens the app for the first time, the system shall offer the tutorial, which can be skipped | Quien no sabe jugar no se pierde | guest · player | `AC1` | F1 | `specified` |
+| `FR-TUT-02` | The system shall set each step's position from fixed cards, the same for everyone | Cada paso enseña una sola cosa | guest · player | `AC1` | F1 | `specified` |
+| `FR-TUT-03` | While a step is active, the system shall show its message and apply only the play it asks for, explaining it again otherwise | Se aprende haciendo, sin perderse | guest · player | `AC1` · `AC2` | F1 | `specified` |
+| `FR-TUT-04` | When the player finishes the last step, the system shall mark the tutorial done and offer a run or a free game | Del tutorial se pasa a jugar | guest · player | `AC1` | F1 | `specified` |
+| `FR-TUT-05` | The system shall let the player start the tutorial again from the home screen | Se puede repasar | guest · player | `AC1` | F1 | `specified` |
+| `NFR-TUT-01` | The system shall announce every step's message to screen readers and let every step be done with the keyboard | [`NFR-SYS-03`](../../foundations/quality/README.md) | — | `AC1` | F1 | `specified` |
 
 ## Permissions
 

@@ -2,9 +2,9 @@
 title: daily
 description: El desafío del día: el mismo juego y la misma regla para todos, con su puntaje
 owner: Nacho
-version: "1.0"
+version: "1.1"
 updated: "2026-12-01"
-status: draft
+status: specified
 ---
 
 # daily · El desafío del día
@@ -50,11 +50,11 @@ desafíos a mano.
 
 | ID | Requirement | Reason | Roles | Criteria | Flows | Status |
 |---|---|---|---|---|---|---|
-| `FR-DLY-01` | The system shall derive the day's seed from the date in Buenos Aires time, the same for everyone | [`ENT-13`](../../foundations/domain/daily-challenge.md) | guest · player | `AC1` | F1 | `draft` |
-| `FR-DLY-02` | The system shall pick the day's rule from a fixed list, in order by date | Cada día se juega distinto | guest · player | `AC1` | F1 | `draft` |
-| `FR-DLY-03` | When the player captures in the daily, the system shall score it by RULE-08 with the day's rule and no charms | Todos con las mismas condiciones | guest · player | `AC1` | F1 | `draft` |
-| `FR-DLY-04` | When the daily ends, the system shall show the score, the best of the day and the time to the next one | Da ganas de volver mañana | guest · player | `AC1` | F1 | `draft` |
-| `FR-DLY-05` | The system shall let the player replay the day's challenge and keep the best score | [`ENT-14`](../../foundations/domain/ranking-entry.md) guarda el mejor | guest · player | `AC1` | F1 | `draft` |
+| `FR-DLY-01` | The system shall derive the day's seed from the date in Buenos Aires time, the same for everyone | [`ENT-13`](../../foundations/domain/daily-challenge.md) | guest · player | `AC1` | F1 | `specified` |
+| `FR-DLY-02` | The system shall pick the day's rule from a fixed list, in order by date | Cada día se juega distinto | guest · player | `AC1` | F1 | `specified` |
+| `FR-DLY-03` | When the player captures in the daily, the system shall score it by RULE-08 with the day's rule and no charms | Todos con las mismas condiciones | guest · player | `AC1` | F1 | `specified` |
+| `FR-DLY-04` | When the daily ends, the system shall show the score, the best of the day and the time to the next one | Da ganas de volver mañana | guest · player | `AC1` | F1 | `specified` |
+| `FR-DLY-05` | The system shall let the player replay the day's challenge and keep the best score | [`ENT-14`](../../foundations/domain/ranking-entry.md) guarda el mejor | guest · player | `AC1` | F1 | `specified` |
 
 ## Permissions
 
