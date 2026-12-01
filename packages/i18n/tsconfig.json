@@ -1,0 +1,5 @@
+{
+  "extends": "@escoba15/typescript-config/base.json",
+  "compilerOptions": { "noEmit": true },
+  "include": ["src"]
+}

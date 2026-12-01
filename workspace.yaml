@@ -13,15 +13,18 @@ repos:                                  # in mono, only code: the one repo
 #  docs: <owner>/<project>-docs         # split only, when the docs are not in a code repo
 
 components:                             # each app and package, its path, and the modules it implements; the code index is built from it
-  - { path: apps/app, modules: [] }       # the product
+  - { path: apps/app, modules: [game] }   # the product: a Vite and React app (ADR-01)
   - { path: apps/landing, modules: [] }   # the public site
   - { path: apps/docs, modules: [] }      # the API Reference and developer guides
   - { path: apps/help, modules: [] }      # the Help Center and the Release Notes
   - { path: packages/ui, modules: [] }    # the design system, with its Storybook
   - { path: packages/i18n, modules: [] }  # the message keys and the locales
+  - { path: packages/game, modules: [game] }  # the rules engine: pure TypeScript, no React (ADR-03)
+  - { path: packages/typescript-config, modules: [] }  # the tsconfig every package extends
+  - { path: packages/eslint-config, modules: [] }      # the lint every package extends
 
 run:                                    # how to run it locally
-  command: pnpm dev
+  command: pnpm dev                     # turbo runs every app's dev task (DEC-41)
   test_user: E2E_TEST_USER              # the name of the test user's variable, never its value
 
 tools: {}                               # the tool chosen for each capability a stage needs; pedd doctor lists them

@@ -1,11 +1,25 @@
 {
-  "name": "project-spec",
-  "version": "0.0.0",
+  "name": "escoba15",
   "private": true,
   "type": "module",
+  "packageManager": "pnpm@11.10.0",
+  "engines": {
+    "node": ">=22.18"
+  },
   "scripts": {
-    "check": "node scripts/check-links.mjs && node scripts/check-size.mjs",
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "check-types": "turbo run check-types",
+    "test": "turbo run test",
+    "format": "prettier --write .",
+    "check": "node scripts/check-links.mjs && node scripts/check-size.mjs && node scripts/check-workspace.mjs",
     "check:links": "node scripts/check-links.mjs",
-    "check:size": "node scripts/check-size.mjs"
+    "check:size": "node scripts/check-size.mjs",
+    "check:workspace": "node scripts/check-workspace.mjs"
+  },
+  "devDependencies": {
+    "prettier": "catalog:",
+    "turbo": "catalog:"
   }
 }

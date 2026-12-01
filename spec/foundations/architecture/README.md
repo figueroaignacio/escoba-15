@@ -2,7 +2,7 @@
 title: Architecture
 description: How architecture documents are written
 owner: Nacho
-version: "1.2"
+version: "1.3"
 updated: "2026-11-24"
 source: spec/foundations/architecture/README.md@1.14
 ---
@@ -10,10 +10,14 @@ source: spec/foundations/architecture/README.md@1.14
 Architecture says **how the product is built and run**. What it is and what it must do live in the
 domain and the modules; a technical choice with options is an `ADR` in `decisions/`.
 
-**Empty.** No architecture document is written yet ([`ENT-02`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/domain/foundation.md)).
-
 | Document | ID | Holds |
 |---|---|---|
+| [Panorama del sistema](overview.md) | `ARCH-01` | El sistema en su contexto y sus contenedores, los entornos |
+| [El motor del juego](game-engine.md) | `ARCH-02` | `packages/game`: sus piezas, cómo falla y sus fitness functions |
+| [Architecture Rules](rules.md) | `ARCH-03` | Las capas y quién importa a quién |
+
+Las cualidades del sistema están en [Quality Standards](../quality/README.md); la seguridad, en
+[Security Policy](../security/README.md).
 
 ## How an architecture document is written
 

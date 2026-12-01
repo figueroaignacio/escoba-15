@@ -1,0 +1,4 @@
+{
+  "extends": "@escoba15/typescript-config/react-library.json",
+  "include": ["src"]
+}
