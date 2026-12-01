@@ -10,11 +10,14 @@
   "scripts": {
     "lint": "eslint . --max-warnings 0",
     "check-types": "tsc --noEmit",
-    "test": "vitest run --coverage"
+    "test": "vitest run --coverage",
+    "mutation": "stryker run"
   },
   "devDependencies": {
     "@escoba15/eslint-config": "workspace:*",
     "@escoba15/typescript-config": "workspace:*",
+    "@stryker-mutator/core": "^10.1.1",
+    "@stryker-mutator/vitest-runner": "^10.1.1",
     "@vitest/coverage-v8": "^5.1.2",
     "eslint": "catalog:",
     "typescript": "catalog:",

@@ -6,6 +6,7 @@ const impure = 'El motor es puro y determinista (ADR-03): recibilo como dato o u
 
 export default [
   ...config,
+  { ignores: ['.stryker-tmp/**', 'reports/**'] },
   {
     files: ['src/**/*.ts'],
     rules: {
