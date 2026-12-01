@@ -8,7 +8,7 @@ import { Pill } from '@escoba15/ui/pill';
 import { SumBar } from '@escoba15/ui/sum-bar';
 import { useEffect, useState } from 'react';
 import { cardLabel, type Translate } from './i18n';
-import { capture, cardValue, drop, parts, pickHand, pickTable, release, scenarios, sum, type CardView, type TableView } from './seam';
+import { capture, cardValue, drop, parts, pickHand, pickTable, release, startFreeGame, sum, type CardView, type TableView } from './seam';
 
 interface Props {
   view: TableView;
@@ -128,7 +128,7 @@ export function Table({ view: v, onChange, onExit, t, deck }: Props) {
           {v.status === 'error' && (
             <Island className="flex flex-col items-center gap-3 p-5 text-center">
               <p className="m-0 text-lg">{t('status.error')}</p>
-              <Pill tone="ink" onClick={() => onChange(scenarios.pick!())}>{t('action.retry')}</Pill>
+              <Pill tone="ink" onClick={() => onChange(startFreeGame())}>{t('action.retry')}</Pill>
             </Island>
           )}
           {v.status === 'sweep' && <Banner text={t('banner.sweep')} />}
