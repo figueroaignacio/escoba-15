@@ -23,8 +23,9 @@ export function countRun(p: Progress, s: RunState): Progress {
   const finished = s.status === 'won' || s.status === 'lost';
   const runsWon = p.stats.runsWon + (won ? 1 : 0);
   const decks: DeckStyle[] = [...p.decks];
-  if (runsWon >= 1 && !decks.includes('fileteado')) decks.push('fileteado');
-  if (runsWon >= 3 && !decks.includes('bodegon')) decks.push('bodegon');
+  // Se desbloquea al ganar (FR-DCK-03): la primera ganada da Fileteado, la tercera Bodegón.
+  if (won && runsWon >= 1 && !decks.includes('fileteado')) decks.push('fileteado');
+  if (won && runsWon >= 3 && !decks.includes('bodegon')) decks.push('bodegon');
   const pending = s.status !== 'abandoned' && p.run.ranked ? [...p.pending, { kind: 'run' as const, seed: s.seed, deck: s.deck, actions: s.actions }] : p.pending;
   return {
     ...p,

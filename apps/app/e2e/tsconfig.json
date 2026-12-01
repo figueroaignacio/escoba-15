@@ -1,18 +1,10 @@
 {
-  "extends": "@escoba15/typescript-config/base.json",
+  "extends": "@escoba15/typescript-config/vite-app.json",
   "compilerOptions": {
     "noEmit": true,
-    "types": [
-      "node"
-    ],
-    "lib": [
-      "es2022",
-      "DOM"
-    ],
-    "allowImportingTsExtensions": true
+    "allowImportingTsExtensions": true,
+    "types": ["node", "vite/client"],
+    "lib": ["es2022", "DOM", "DOM.Iterable"]
   },
-  "include": [
-    ".",
-    "../playwright.config.ts"
-  ]
+  "include": [".", "../playwright.config.ts"]
 }

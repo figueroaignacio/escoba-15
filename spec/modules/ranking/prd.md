@@ -2,9 +2,9 @@
 title: ranking
 description: El ranking del desafío del día y de las corridas de la semana, con puntajes que rehace el servidor
 owner: Nacho
-version: "1.1"
+version: "1.2"
 updated: "2026-12-01"
-status: specified
+status: in_review
 ---
 
 # ranking · El ranking
@@ -57,12 +57,12 @@ que nadie hizo trampa.**
 
 | ID | Requirement | Reason | Roles | Criteria | Flows | Status |
 |---|---|---|---|---|---|---|
-| `FR-RNK-01` | The system shall keep one board per day for the daily, and one per week, Monday to Sunday in Buenos Aires, for runs | [`ENT-14`](../../foundations/domain/ranking-entry.md) | — | `AC1` | F2 | `specified` |
-| `FR-RNK-02` | When a player finishes a daily or a run, the system shall recompute the score on the server from the seed and the plays, and store it if it beats their entry on that board | [`DEC-02`](../../decisions/DEC-02-server-recomputes-scores.md); [`SEC-01`](../../foundations/security/README.md) | player | `AC1` · `AC2` | F2 | `specified` |
-| `FR-RNK-03` | The system shall show the top 50 of each board with position, nickname and score, and the player's own row | Se ve dónde está | guest · player | `AC1` | F1 | `specified` |
-| `FR-RNK-04` | The system shall hide deleted accounts and show erased ones as "anonymous player" | [`Privacy`](../../foundations/privacy/README.md) | guest · player | `AC1` | F1 | `specified` |
-| `FR-RNK-05` | While offline, the system shall keep the finished game and send it when the connection returns | Se juega en el subte | player | `AC1` | F2 | `specified` |
-| `NFR-RNK-01` | The system shall never store a score sent by a client | [`SEC-01`](../../foundations/security/README.md) | — | `AC1` | F2 | `specified` |
+| `FR-RNK-01` | The system shall keep one board per day for the daily, and one per week, Monday to Sunday in Buenos Aires, for runs | [`ENT-14`](../../foundations/domain/ranking-entry.md) | — | `AC1` | F2 | `in_review` |
+| `FR-RNK-02` | When a player finishes a daily or a run, the system shall recompute the score on the server from the seed and the plays, and store it if it beats their entry on that board | [`DEC-02`](../../decisions/DEC-02-server-recomputes-scores.md); [`SEC-01`](../../foundations/security/README.md) | player | `AC1` · `AC2` | F2 | `in_review` |
+| `FR-RNK-03` | The system shall show the top 50 of each board with position, nickname and score, and the player's own row | Se ve dónde está | guest · player | `AC1` | F1 | `in_review` |
+| `FR-RNK-04` | The system shall hide deleted accounts and show erased ones as "anonymous player" | [`Privacy`](../../foundations/privacy/README.md) | guest · player | `AC1` | F1 | `in_review` |
+| `FR-RNK-05` | While offline, the system shall keep the finished game and send it when the connection returns | Se juega en el subte | player | `AC1` | F2 | `in_review` |
+| `NFR-RNK-01` | The system shall never store a score sent by a client | [`SEC-01`](../../foundations/security/README.md) | — | `AC1` | F2 | `in_review` |
 
 ## Permissions
 

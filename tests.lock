@@ -1,4 +1,6 @@
 c92d8c6c7c1aa5219f51e18a4b033af7d96b25ab0687181f57494ae7a1f76881  apps/app/e2e/_tour.spec.ts
+96ce20142256ded2d2b2b3f1847f40836933aaaba0d58e37f3baa846d4f72161  apps/app/e2e/a11y.spec.ts
+9cc45a35b05c8bd6ee24cf1cb9b616b6f2feabf3e31e3faca8c76c17c2b622bf  apps/app/e2e/extra.spec.ts
 1d55c2a53de921b2036754e91712c43a1093e5d5266137075231727aa0486219  apps/app/e2e/fitness.spec.ts
 ad6c72232ccd7d7bbd89ecbbcaa39b93c5aaec8bdaff686000d865831e7b9424  apps/app/e2e/helpers.ts
 d637e23f70385b72e068799d02c148a8920b49f2b78848a625fdad363870dc25  apps/app/e2e/modes.spec.ts

@@ -2,9 +2,9 @@
 title: settings
 description: Ajustes: ayudas en la mesa, velocidad, música y efectos sintetizados, accesibilidad e idioma
 owner: Nacho
-version: "1.1"
+version: "1.2"
 updated: "2026-12-01"
-status: specified
+status: in_review
 ---
 
 # settings · Ajustes
@@ -54,16 +54,16 @@ música con archivos y voces.
 
 | ID | Requirement | Reason | Roles | Criteria | Flows | Status |
 |---|---|---|---|---|---|---|
-| `FR-SET-01` | The system shall let the player turn off the capture dot, the 15 bar and the score preview, each on its own | Las ayudas de `FR-GAM-06`, `FR-GAM-02` y `FR-RUN-04` | guest · player | `AC1` | F1 | `specified` |
-| `FR-SET-02` | The system shall let the player choose slow, normal or fast, which sets the rival's pause to 1000, 700 or 350 ms and the animations' speed | La pausa de `FR-GAM-07` | guest · player | `AC1` | F1 | `specified` |
-| `FR-SET-03` | The system shall play an original chiptune loop, synthesized in the browser, with its own volume from 0 to 100 | La "música de bodegón" del canvas | guest · player | `AC1` · `AC2` | F1 | `specified` |
-| `FR-SET-04` | The system shall play a synthesized sound when dealing, picking, capturing, sweeping, dropping, when the rival plays, when buying, and when a round is won or lost, with its own volume | Cada jugada se oye | guest · player | `AC1` | F1 | `specified` |
-| `FR-SET-05` | The system shall let the player mute and unmute all sound from the table in one action | Se juega en cualquier lado | guest · player | `AC1` | F2 | `specified` |
-| `FR-SET-06` | The system shall offer "less motion", on by default when the device asks for reduced motion, and the old-TV effect, on by default | [`ADR-02`](../../decisions/ADR-02-dom-table.md) | guest · player | `AC1` · `AC2` | F1 | `specified` |
-| `FR-SET-07` | The system shall let the player choose Spanish or English, starting from the browser's language | [`DEC-21`](https://github.com/openpedd/openpedd/blob/main/spec/decisions/DEC-21-i18n-from-day-one.md) | guest · player | `AC1` | F1 | `specified` |
-| `FR-SET-08` | When a setting changes, the system shall apply it at once and keep it for the next visit, and in the cloud for a player | No se configura dos veces | guest · player | `AC1` | F1 | `specified` |
-| `NFR-SET-01` | The system shall play no sound before the player's first interaction with the page | La política de los navegadores, y no asustar | — | `AC1` | F1 | `specified` |
-| `NFR-SET-02` | The system shall synthesize all sound in code, with no audio files | Sin descargas ni licencias | — | `AC1` | F1 | `specified` |
+| `FR-SET-01` | The system shall let the player turn off the capture dot, the 15 bar and the score preview, each on its own | Las ayudas de `FR-GAM-06`, `FR-GAM-02` y `FR-RUN-04` | guest · player | `AC1` | F1 | `in_review` |
+| `FR-SET-02` | The system shall let the player choose slow, normal or fast, which sets the rival's pause to 1000, 700 or 350 ms and the animations' speed | La pausa de `FR-GAM-07` | guest · player | `AC1` | F1 | `in_review` |
+| `FR-SET-03` | The system shall play an original chiptune loop, synthesized in the browser, with its own volume from 0 to 100 | La "música de bodegón" del canvas | guest · player | `AC1` · `AC2` | F1 | `in_review` |
+| `FR-SET-04` | The system shall play a synthesized sound when dealing, picking, capturing, sweeping, dropping, when the rival plays, when buying, and when a round is won or lost, with its own volume | Cada jugada se oye | guest · player | `AC1` | F1 | `in_review` |
+| `FR-SET-05` | The system shall let the player mute and unmute all sound from the table in one action | Se juega en cualquier lado | guest · player | `AC1` | F2 | `in_review` |
+| `FR-SET-06` | The system shall offer "less motion", on by default when the device asks for reduced motion, and the old-TV effect, on by default | [`ADR-02`](../../decisions/ADR-02-dom-table.md) | guest · player | `AC1` · `AC2` | F1 | `in_review` |
+| `FR-SET-07` | The system shall let the player choose Spanish or English, starting from the browser's language | [`DEC-21`](https://github.com/openpedd/openpedd/blob/main/spec/decisions/DEC-21-i18n-from-day-one.md) | guest · player | `AC1` | F1 | `in_review` |
+| `FR-SET-08` | When a setting changes, the system shall apply it at once and keep it for the next visit, and in the cloud for a player | No se configura dos veces | guest · player | `AC1` | F1 | `in_review` |
+| `NFR-SET-01` | The system shall play no sound before the player's first interaction with the page | La política de los navegadores, y no asustar | — | `AC1` | F1 | `in_review` |
+| `NFR-SET-02` | The system shall synthesize all sound in code, with no audio files | Sin descargas ni licencias | — | `AC1` | F1 | `in_review` |
 
 ## Permissions
 

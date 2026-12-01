@@ -2,9 +2,9 @@
 title: versus
 description: La partida entre dos personas: en el mismo dispositivo u online, clásica o con cábalas
 owner: Nacho
-version: "1.1"
+version: "1.2"
 updated: "2026-12-01"
-status: specified
+status: in_review
 ---
 
 # versus · Dos personas
@@ -86,15 +86,15 @@ torneos ([definición](../../changes/CHG-001/definition.md)).
 
 | ID | Requirement | Reason | Roles | Criteria | Flows | Status |
 |---|---|---|---|---|---|---|
-| `FR-VRS-01` | The system shall let two people play on one device, hiding both hands between turns until the next player confirms | Nadie ve la mano del otro | guest · player | `AC1` | F1 | `specified` |
-| `FR-VRS-02` | When a player creates an online match, the system shall give a link and a six-letter code that expire in 24 hours | [`DEC-01`](../../decisions/DEC-01-invitation-24h.md); [`ENT-12`](../../foundations/domain/invitation.md) | player | `AC1` | F2 | `specified` |
-| `FR-VRS-03` | When a player opens a valid link or code, the system shall join them to the match and start it | [`ENT-11`](../../foundations/domain/match.md) | player | `AC1` · `AC2` | F3 | `specified` |
-| `FR-VRS-04` | When two players look for a rival in the same mode, the system shall pair them in arrival order | Jugar sin conocer a nadie | player | `AC1` | F2 | `specified` |
-| `FR-VRS-05` | The system shall deal and validate every online play on the server with the engine, and send each player only their own view | El servidor manda ([`SEC-01`](../../foundations/security/README.md)) | player | `AC1` · `AC2` | F4 | `specified` |
-| `FR-VRS-06` | When a game of a classic match ends, the system shall give points by RULE-07, and end the match when a side reaches 15, the higher one winning if both do | [`RULE-07`](../../foundations/rules/game.md#rule-07) | guest · player | `AC1` | F1 · F4 | `specified` |
-| `FR-VRS-07` | In a charms match, the system shall let each player draft two charms from six at the start, score captures by RULE-08 and end after three games, the higher total winning | La partida con cábalas de la definición | guest · player | `AC1` | F1 · F4 | `specified` |
-| `FR-VRS-08` | When a player disconnects, the system shall wait 60 seconds and, if they do not return, mark the match abandoned with the other as winner | [`ENT-11`](../../foundations/domain/match.md) | player | `AC1` | F4 | `specified` |
-| `NFR-VRS-01` | The system shall show a play to the other player in under 500 ms on the same network | Se siente en vivo | — | `AC1` | F4 | `specified` |
+| `FR-VRS-01` | The system shall let two people play on one device, hiding both hands between turns until the next player confirms | Nadie ve la mano del otro | guest · player | `AC1` | F1 | `in_review` |
+| `FR-VRS-02` | When a player creates an online match, the system shall give a link and a six-letter code that expire in 24 hours | [`DEC-01`](../../decisions/DEC-01-invitation-24h.md); [`ENT-12`](../../foundations/domain/invitation.md) | player | `AC1` | F2 | `in_review` |
+| `FR-VRS-03` | When a player opens a valid link or code, the system shall join them to the match and start it | [`ENT-11`](../../foundations/domain/match.md) | player | `AC1` · `AC2` | F3 | `in_review` |
+| `FR-VRS-04` | When two players look for a rival in the same mode, the system shall pair them in arrival order | Jugar sin conocer a nadie | player | `AC1` | F2 | `in_review` |
+| `FR-VRS-05` | The system shall deal and validate every online play on the server with the engine, and send each player only their own view | El servidor manda ([`SEC-01`](../../foundations/security/README.md)) | player | `AC1` · `AC2` | F4 | `in_review` |
+| `FR-VRS-06` | When a game of a classic match ends, the system shall give points by RULE-07, and end the match when a side reaches 15, the higher one winning if both do | [`RULE-07`](../../foundations/rules/game.md#rule-07) | guest · player | `AC1` | F1 · F4 | `in_review` |
+| `FR-VRS-07` | In a charms match, the system shall let each player draft two charms from six at the start, score captures by RULE-08 and end after three games, the higher total winning | La partida con cábalas de la definición | guest · player | `AC1` | F1 · F4 | `in_review` |
+| `FR-VRS-08` | When a player disconnects, the system shall wait 60 seconds and, if they do not return, mark the match abandoned with the other as winner | [`ENT-11`](../../foundations/domain/match.md) | player | `AC1` | F4 | `in_review` |
+| `NFR-VRS-01` | The system shall show a play to the other player in under 500 ms on the same network | Se siente en vivo | — | `AC1` | F4 | `in_review` |
 
 ## Permissions
 
