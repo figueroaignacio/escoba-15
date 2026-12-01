@@ -16,8 +16,8 @@ reemplaza ese archivo por el motor. Baraja por defecto: Clásica.
 
 | # | Qué se propone | Por qué | Si decís que no | Decisión |
 |---|---|---|---|---|
-| 1 | Sumar al PRD los textos de carga, ayuda de teclado, nombre de cada naipe y dorso del rival, y al Glossary los palos y las figuras (`DLT-0003`) | Aparecieron al diseñar cada estado, y los naipes necesitan nombre para lectores de pantalla | Quedan en el código sin estar en el spec | |
-| 2 | Que el Brand System apunte a `packages/ui/src/theme.css`, sume `mult-deep` para texto blanco y liste las seis piezas (`DLT-0004`) | El código gana sobre una copia; el botón de tirar fallaba contraste AA | Dos fuentes de tokens, y el botón falla AA | |
+| 1 | Sumar al PRD los textos de carga, ayuda de teclado, nombre de cada naipe y dorso del rival, y al Glossary los palos y las figuras (`DLT-0003`) | Aparecieron al diseñar cada estado, y los naipes necesitan nombre para lectores de pantalla | Quedan en el código sin estar en el spec | Sí, se queda |
+| 2 | Que el Brand System apunte a `packages/ui/src/theme.css`, sume `mult-deep` para texto blanco y liste las seis piezas (`DLT-0004`) | El código gana sobre una copia; el botón de tirar fallaba contraste AA | Dos fuentes de tokens, y el botón falla AA | Sí, se queda |
 
 ## Inventario: cada estado, a un clic del menú de diseño
 
@@ -35,8 +35,8 @@ reemplaza ese archivo por el motor. Baraja por defecto: Clásica.
 | Cargando | Esqueleto con la misma forma de la mesa | — |
 | Error | "No pudimos repartir. Probá de nuevo" y reintentar | — |
 
-Dos disposiciones para elegir en el menú: **A**, marcador al costado (como el canvas); **B**, todo en
-columna. Por debajo de 768 px las dos son la misma columna.
+La mesa lleva el marcador al costado, como el canvas: Nacho eligió la disposición A sobre la B, todo en
+columna, el 2026-12-01. Por debajo de 768 px es una columna.
 
 ## Pasadas de cierre
 

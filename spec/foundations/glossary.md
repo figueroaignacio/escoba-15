@@ -2,7 +2,7 @@
 title: Glossary
 description: What each thing is called, and the names no longer used
 owner: Nacho
-version: "1.1"
+version: "1.2"
 updated: "2026-12-01"
 source: spec/foundations/glossary.md
 ---
@@ -63,6 +63,13 @@ Add a column when you add a locale, for example `es`.
 | `stock` | Lo que queda por repartir | ENT-10 | Stock | Mazo |
 | `capture` | Llevarse cartas que suman 15 | [`RULE-02`](rules/game.md#rule-02) | Capture | Levantar |
 | `drop` | Dejar una carta en la mesa sin levantar | [`RULE-02`](rules/game.md#rule-02) | Drop | Tirar |
+| `gold` | Palo de `Card` | [`ENT-01`](domain/card.md) | Coins | Oros |
+| `cup` | Palo de `Card` | [`ENT-01`](domain/card.md) | Cups | Copas |
+| `sword` | Palo de `Card` | [`ENT-01`](domain/card.md) | Swords | Espadas |
+| `club` | Palo de `Card` | [`ENT-01`](domain/card.md) | Clubs | Bastos |
+| `jack` | Figura, el 10 de `Card` | [`ENT-01`](domain/card.md) | Jack | Sota |
+| `knight` | Figura, el 11 de `Card` | [`ENT-01`](domain/card.md) | Knight | Caballo |
+| `king` | Figura, el 12 de `Card` | [`ENT-01`](domain/card.md) | King | Rey |
 
 ## Names no longer used
 

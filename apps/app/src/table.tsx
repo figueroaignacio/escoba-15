@@ -7,7 +7,6 @@ import { Island, Well } from '@escoba15/ui/island';
 import { Pill } from '@escoba15/ui/pill';
 import { SumBar } from '@escoba15/ui/sum-bar';
 import { useEffect, useState } from 'react';
-import type { Layout } from './dev-menu';
 import { cardLabel, type Translate } from './i18n';
 import { capture, cardValue, drop, parts, pickHand, pickTable, release, scenarios, sum, type CardView, type TableView } from './seam';
 
@@ -17,7 +16,6 @@ interface Props {
   onExit: () => void;
   t: Translate;
   deck: DeckStyle;
-  layout: Layout;
 }
 
 function statusText(v: TableView, t: Translate): string {
@@ -49,7 +47,7 @@ function useHandUnit(): number {
   return narrow ? 2 : 3;
 }
 
-export function Table({ view: v, onChange, onExit, t, deck, layout }: Props) {
+export function Table({ view: v, onChange, onExit, t, deck }: Props) {
   const handUnit = useHandUnit();
   const busy = v.status === 'rival' || v.status === 'loading' || v.status === 'error' || v.status === 'end';
   const label = (c: CardView) => cardLabel(t, c.suit, c.rank, cardValue(c));
@@ -71,15 +69,14 @@ export function Table({ view: v, onChange, onExit, t, deck, layout }: Props) {
   const tableMark = (c: CardView): CardMark =>
     v.rivalPlay?.takes.includes(c.id) ? 'rival' : v.chosen.includes(c.id) ? 'selected' : v.hints.includes(c.id) ? 'hint' : 'none';
 
-  const side = layout === 'side';
   const scoreboard = (
-    <Island className={side ? 'flex flex-col gap-3.5 self-start p-5 max-md:flex-row max-md:flex-wrap max-md:items-center max-md:p-3' : 'flex flex-wrap items-center gap-3 p-3'}>
+    <Island className="flex flex-col gap-3.5 self-start p-5 max-md:flex-row max-md:flex-wrap max-md:items-center max-md:p-3">
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">
         <p className="m-0 font-label text-xs tracking-wide text-muted">{t('game.rival')}</p>
         <span className="text-xl leading-tight font-bold">{v.rival.name}</span>
         <span className="text-sm text-muted">{v.rival.neighborhood}</span>
       </div>
-      <div className={side ? 'grid grid-cols-2 gap-2 max-md:flex-none' : 'grid flex-none grid-cols-2 gap-2'}>
+      <div className="grid grid-cols-2 gap-2 max-md:flex-none">
         <Well className="min-w-20 px-2 py-1.5 text-center">
           <p className="m-0 font-label text-xs leading-tight text-muted">{t('game.stock')}</p>
           <span className="text-xl font-bold">{v.stock}</span>
@@ -91,12 +88,12 @@ export function Table({ view: v, onChange, onExit, t, deck, layout }: Props) {
           </span>
         </Well>
       </div>
-      {side && <p className="m-0 text-[13px] leading-snug text-muted max-md:hidden">{t('game.keys')}</p>}
+      <p className="m-0 text-[13px] leading-snug text-muted max-md:hidden">{t('game.keys')}</p>
     </Island>
   );
 
   return (
-    <main className={`mx-auto grid min-h-dvh max-w-6xl gap-6 p-4 md:p-7 ${side ? 'md:grid-cols-[260px_minmax(0,1fr)] md:gap-9' : ''}`}>
+    <main className="mx-auto grid min-h-dvh max-w-6xl gap-6 p-4 md:grid-cols-[260px_minmax(0,1fr)] md:gap-9 md:p-7">
       <h1 className="sr-only">{t('app.title')}</h1>
       {scoreboard}
       <section className="flex min-w-0 flex-col gap-4">

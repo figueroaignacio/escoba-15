@@ -2,7 +2,7 @@
 title: game
 description: La mesa de la Escoba de 15, la base de todos los modos
 owner: Nacho
-version: "1.2"
+version: "1.3"
 updated: "2026-12-01"
 status: specified
 ---
@@ -134,6 +134,10 @@ Roles: `guest` · `player`, sobre su propio juego. Requirements: `FR-GAM-03` a `
 | Fin | Te llevaste lo que quedaba en la mesa | You took what was left on the table |
 | Fin de la partida libre | Vos: {cartas} cartas, {oros} oros, {sietes} sietes, {escobas} escobas | You: {cards} cards, {golds} golds, {sevens} sevens, {sweeps} sweeps |
 | Error al cargar | No pudimos repartir. Probá de nuevo | We couldn't deal. Try again |
+| Cargando | Repartiendo… | Dealing… |
+| Ayuda de teclado | Teclado: 1 · 2 · 3 elegís · Enter levantás · T tirás · Esc soltás | Keys: 1 · 2 · 3 pick · Enter captures · T drops · Esc lets go |
+| Nombre de un naipe | {número} de {palo}, vale {valor} | {rank} of {suit}, worth {value} |
+| Dorso del rival | Carta de {rival}, boca abajo | {rival}'s card, face down |
 
 Los botones: **Levantar** (`chips`) y **Tirar a la mesa** (`mult`), del [Brand System](../../foundations/brand/README.md).
 

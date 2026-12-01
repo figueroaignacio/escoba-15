@@ -1,7 +1,7 @@
 import type { Locale } from '@escoba15/i18n/locales';
 import type { DeckStyle } from '@escoba15/ui/card';
 import { useMemo, useState } from 'react';
-import { DevMenu, type Layout } from './dev-menu';
+import { DevMenu } from './dev-menu';
 import { translator } from './i18n';
 import { scenarios, startFreeGame, type ScenarioName, type TableView } from './seam';
 import { Start } from './start';
@@ -11,14 +11,13 @@ import { Table } from './table';
 export function App() {
   const [locale, setLocale] = useState<Locale>('es');
   const [deck, setDeck] = useState<DeckStyle>('classic');
-  const [layout, setLayout] = useState<Layout>('side');
   const [view, setView] = useState<TableView | null>(null);
   const t = useMemo(() => translator(locale), [locale]);
 
   return (
     <div className="felt min-h-dvh font-pixel text-on-felt" lang={locale}>
       {view ? (
-        <Table view={view} onChange={setView} onExit={() => setView(null)} t={t} deck={deck} layout={layout} />
+        <Table view={view} onChange={setView} onExit={() => setView(null)} t={t} deck={deck} />
       ) : (
         <Start t={t} deck={deck} onPlay={() => setView(startFreeGame())} />
       )}
@@ -27,10 +26,8 @@ export function App() {
         <DevMenu
           locale={locale}
           deck={deck}
-          layout={layout}
           onLocale={setLocale}
           onDeck={setDeck}
-          onLayout={setLayout}
           onScenario={(name: ScenarioName) => setView(scenarios[name]!())}
           onStart={() => setView(null)}
         />
