@@ -1,0 +1,10 @@
+{
+  "extends": "@escoba15/typescript-config/base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "lib": ["es2022"],
+    "types": []
+  },
+  "include": ["src", "test", "vitest.config.ts"]
+}

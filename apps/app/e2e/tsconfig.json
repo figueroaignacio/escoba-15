@@ -1,0 +1,17 @@
+{
+  "extends": "@escoba15/typescript-config/base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": [
+      "node"
+    ],
+    "lib": [
+      "es2022",
+      "DOM"
+    ]
+  },
+  "include": [
+    ".",
+    "../playwright.config.ts"
+  ]
+}

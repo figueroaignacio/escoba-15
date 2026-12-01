@@ -13,10 +13,11 @@
     "check-types": "turbo run check-types",
     "test": "turbo run test",
     "format": "prettier --write .",
-    "check": "node scripts/check-links.mjs && node scripts/check-size.mjs && node scripts/check-workspace.mjs",
+    "check": "node scripts/check-links.mjs && node scripts/check-size.mjs && node scripts/check-workspace.mjs && node scripts/check-tests-lock.mjs",
     "check:links": "node scripts/check-links.mjs",
     "check:size": "node scripts/check-size.mjs",
-    "check:workspace": "node scripts/check-workspace.mjs"
+    "check:workspace": "node scripts/check-workspace.mjs",
+    "check:tests": "node scripts/check-tests-lock.mjs"
   },
   "devDependencies": {
     "prettier": "catalog:",

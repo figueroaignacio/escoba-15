@@ -1,0 +1,11 @@
+1d55c2a53de921b2036754e91712c43a1093e5d5266137075231727aa0486219  apps/app/e2e/fitness.spec.ts
+804b2f6b0ea7180e05e63e463836d70f6009ff00fa77ec45711a8a71cfb9f5b4  apps/app/e2e/table.spec.ts
+278c2b8f9cb4181491c4eba63f5e21830042695a0349f0a3709f3b756a5c4f67  packages/game/test/deck.test.ts
+ed389d699bfff841870406434464c673479d6bcbff7b660397f2175f6c694ae9  packages/game/test/ff-01-determinism.test.ts
+db0d197530a1df0c385d2affc687500db3a38450f12b71e0ec91e283cefc0314  packages/game/test/ff-02-speed.test.ts
+b8274beb130456609d067fb715a211bbfa6df9a4ebf8026b3a58cb0dbf765fb6  packages/game/test/fixtures.ts
+b6241d3b6879111739d1aae88af71cbdf249b51221f1c4d513549a191c245fbb  packages/game/test/hints.test.ts
+04de913dbd304ad1634ec9e8b966e9a4ddeedcc653e068d0245744f816838246  packages/game/test/rival.test.ts
+72908c37d4526ca3d5c8c224a75acf96769eda2b4a9154832b4d7d37d4b950be  packages/game/test/rng.test.ts
+822cfffc9c1dfc5809c19f0fa50cd1b87d2cb6f39aa71990865fc85921ba076b  packages/game/test/state.test.ts
+625c0c31c6640c600ed5f0ddd96f864213f05e3b95e5ecd29da367dce3088087  packages/game/test/view.test.ts

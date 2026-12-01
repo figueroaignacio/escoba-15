@@ -1,0 +1,23 @@
+{
+  "name": "@escoba15/game",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "lint": "eslint . --max-warnings 0",
+    "check-types": "tsc --noEmit",
+    "test": "vitest run --coverage"
+  },
+  "devDependencies": {
+    "@escoba15/eslint-config": "workspace:*",
+    "@escoba15/typescript-config": "workspace:*",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

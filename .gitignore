@@ -8,3 +8,8 @@ storybook-static/
 .playwright-cli/
 .env*
 !.env.example
+test-results/
+playwright-report/
+coverage/
+reports/mutation/
+.stryker-tmp/

@@ -7,18 +7,23 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint . --max-warnings 0",
-    "check-types": "tsc --noEmit"
+    "check-types": "tsc --noEmit && tsc -p e2e --noEmit",
+    "test": "playwright test"
   },
   "dependencies": {
+    "@escoba15/game": "workspace:*",
     "@escoba15/i18n": "workspace:*",
     "@escoba15/ui": "workspace:*",
     "react": "catalog:",
     "react-dom": "catalog:"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@escoba15/eslint-config": "workspace:*",
     "@escoba15/typescript-config": "workspace:*",
+    "@playwright/test": "catalog:",
     "@tailwindcss/vite": "catalog:",
+    "@types/node": "^22.20.7",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "@vitejs/plugin-react": "catalog:",

@@ -52,3 +52,4 @@
 {"path": "foundations/glossary.md", "version": "1.2", "date": "2026-12-01", "change": "CHG-001", "story": null, "stage": "design", "summary": "design-merge: suma los cuatro palos y las tres figuras de Card; DLT-0003"}
 {"path": "foundations/brand/README.md", "version": "1.1", "date": "2026-12-01", "change": "CHG-001", "story": null, "stage": "design", "summary": "design-merge: los tokens apuntan a packages/ui/src/theme.css, suma mult-deep y el Catálogo de las seis piezas; DLT-0004"}
 {"path": "open/roadmap.md", "version": "1.2", "date": "2026-12-01", "change": "CHG-001", "story": null, "stage": "design", "summary": "Saca la marca en código, hecha en el diseño de CHG-001, y renumera los pasos"}
+{"path": "modules/game/prd.md", "version": "1.4", "date": "2026-12-01", "change": "CHG-001", "story": null, "stage": "plan", "summary": "plan: el PRD y sus requisitos pasan a building (con la arquitectura y el diseño cerrados quedaban en designed)"}
