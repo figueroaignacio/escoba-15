@@ -22,7 +22,7 @@
   --color-on-felt: #f4ecd8;
   --color-on-felt-muted: #c9dccf;
 
-  --font-pixel: 'Pixelify Sans', ui-monospace, monospace;
+  --font-pixel: 'Pixelify Sans Variable', 'Pixelify Sans', ui-monospace, monospace;
   --font-label: 'Silkscreen', ui-monospace, monospace;
 
   --animate-banner: banner 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) both;

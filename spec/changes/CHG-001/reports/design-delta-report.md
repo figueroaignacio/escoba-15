@@ -47,10 +47,13 @@ columna, el 2026-12-01. Por debajo de 768 px es una columna.
 | Escrituras | No hay: la mesa no escribe en ningún lado hasta `run`. El interruptor que hace fallar las escrituras queda para cuando haya una |
 | Refactor | Una sola costura; nada duplicado entre la app y `ui`; los textos, todos en `packages/i18n` |
 | Accesibilidad | axe sin violaciones en los 20 estados (11 en escritorio y 9 en celular, sin contar el inicio); se corrigieron el contraste del botón de tirar, los nombres de los naipes, los grupos y el título de la página |
+| Tipografías | Con Pixelify Sans y Silkscreen cargadas, en Chromium 1280 y 360 px, en es y en (44 estados): cada texto lo pinta una de las dos, sin respaldo; axe sin violaciones; cada botón de 44 px o más. Se arregló el scroll horizontal que hacía "¡ESCOBA!" a 360 px: la mesa recorta lo que se sale |
+| Terceros | Las fuentes se sirven desde `packages/ui/src/fonts.css` (Fontsource, OFL 1.1), ya no desde Google Fonts: la mesa no hace ningún pedido fuera de la app, como pide la [política de privacidad](../../../foundations/privacy/README.md) |
 
-**No corrió:** el `design-judge` independiente, la pasada con un pseudo-idioma de textos largos, y la
-revisión con las fuentes Pixelify y Silkscreen cargadas (en el entorno de prueba no hay salida a
-Google Fonts; las capturas usan la fuente de respaldo).
+**No corrió:** el `design-judge` independiente y la pasada con un pseudo-idioma de textos largos.
+
+**Para mirar:** a densidad 1, el "2" de Pixelify se confunde con un "8" en las esquinas de los naipes
+(el rey se lee "18") y en el marcador; a 2× y 3× se lee bien.
 
 ## Visto de paso
 

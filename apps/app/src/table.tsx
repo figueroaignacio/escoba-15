@@ -110,10 +110,11 @@ export function Table({ view: v, onChange, onExit, t, deck }: Props) {
               )}
         </div>
 
-        {/* La mesa. */}
+        {/* La mesa. Recorta lo que se sale: el cartel de escoba, girado, animado y con sombra, hacía
+            que Chromium contara un ancho de más y la página scrolleara de costado. */}
         <div
           role="group"
-          className="relative grid min-h-[200px] place-items-center bg-[radial-gradient(ellipse_at_50%_35%,var(--color-felt-light),#0c3d25_75%)] px-3 pt-8 pb-5 shadow-[inset_0_0_0_6px_#0a3020,inset_0_0_0_10px_#f2c14e55,0_-4px_0_0_var(--color-felt-deep),0_4px_0_0_var(--color-felt-deep),-4px_0_0_0_var(--color-felt-deep),4px_0_0_0_var(--color-felt-deep)]"
+          className="relative grid overflow-clip min-h-[200px] place-items-center bg-[radial-gradient(ellipse_at_50%_35%,var(--color-felt-light),#0c3d25_75%)] px-3 pt-8 pb-5 shadow-[inset_0_0_0_6px_#0a3020,inset_0_0_0_10px_#f2c14e55,0_-4px_0_0_var(--color-felt-deep),0_4px_0_0_var(--color-felt-deep),-4px_0_0_0_var(--color-felt-deep),4px_0_0_0_var(--color-felt-deep)]"
           aria-label={t('game.table')}
         >
           <span className="absolute top-3 left-1/2 -translate-x-1/2 font-label text-xs tracking-[3px] text-gold" aria-hidden="true">

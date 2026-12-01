@@ -1,0 +1,6 @@
+/* Las tipografías del Brand System, servidas desde la app: ningún pedido sale a un tercero.
+   Pixelify Sans en su versión variable (400 a 700) y Silkscreen en 400 y 700, licencia OFL 1.1. */
+
+@import '@fontsource-variable/pixelify-sans';
+@import '@fontsource/silkscreen/400.css';
+@import '@fontsource/silkscreen/700.css';
