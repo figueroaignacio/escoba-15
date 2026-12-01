@@ -33,3 +33,4 @@
 {"path": "modules/game/prd.md", "version": "1.0", "date": "2026-12-01", "change": "CHG-001", "story": null, "stage": "specify", "summary": "Escrito: La mesa de la Escoba de 15, la base de todos los modos"}
 {"path": "open/questions.md", "version": "1.1", "date": "2026-12-01", "change": "CHG-001", "story": null, "stage": "specify", "summary": "Índice actualizado: What is still to be decided. Each closes only with a DEC"}
 {"path": "open/roadmap.md", "version": "1.1", "date": "2026-12-01", "change": "CHG-001", "story": null, "stage": "specify", "summary": "Índice actualizado: What comes next, in order"}
+{"path": "modules/game/prd.md", "version": "1.1", "date": "2026-12-01", "change": "CHG-001", "story": null, "stage": "specify", "summary": "spec-approval: el PRD y sus requisitos pasan a specified"}

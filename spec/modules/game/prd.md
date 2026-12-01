@@ -2,9 +2,9 @@
 title: game
 description: La mesa de la Escoba de 15, la base de todos los modos
 owner: Nacho
-version: "1.0"
+version: "1.1"
 updated: "2026-12-01"
-status: draft
+status: specified
 ---
 
 # game · La mesa
@@ -75,18 +75,18 @@ feria y las cábalas, el juego online (lo sincroniza `versus`), las ayudas que s
 
 | ID | Requirement | Reason | Roles | Criteria | Flows | Status |
 |---|---|---|---|---|---|---|
-| `FR-GAM-01` | When the player picks a hand card, the system shall highlight every table card that belongs to some combination summing 15 with it, narrowing as table cards are picked | Nadie hace la cuenta de memoria | guest · player | `AC1` · `AC2` | F1 | `draft` |
-| `FR-GAM-02` | While a hand card is picked, the system shall show the sum in a 15-segment bar, with the cards added and how far it is from 15 | Se lee en un vistazo | guest · player | `AC1` | F1 | `draft` |
-| `FR-GAM-03` | When the picked cards sum exactly 15, the system shall enable the capture and show what it would add, as the mode scores it; otherwise it shall keep the capture disabled | [`RULE-02`](../../foundations/rules/game.md#rule-02); cada jugada se entiende antes de hacerla. Depende de `run` y `versus` para el puntaje | guest · player | `AC1` · `AC2` | F1 | `draft` |
-| `FR-GAM-04` | When the player confirms a capture, the system shall move the cards to their captured pile and, if the table is left empty, mark an escoba with a banner | [`RULE-03`](../../foundations/rules/game.md#rule-03) | guest · player | `AC1` · `AC2` | F1 | `draft` |
-| `FR-GAM-05` | When the player drops a hand card, the system shall place it on the table and pass the turn | [`RULE-02`](../../foundations/rules/game.md#rule-02) | guest · player | `AC1` | F1 | `draft` |
-| `FR-GAM-06` | The system shall mark each hand card that can capture something | Enseña sin decir qué jugar. `settings` la puede apagar | guest · player | `AC1` | F1 | `draft` |
-| `FR-GAM-07` | When it is the rival's turn, the system shall play by F2 and show its card and the table cards it takes for at least 700 ms before applying it | Se ve qué hizo el rival | guest · player | `AC1` · `AC2` | F2 | `draft` |
-| `FR-GAM-08` | The system shall deal and end the game by [`RULE-04`](../../foundations/rules/game.md#rule-04), [`RULE-05`](../../foundations/rules/game.md#rule-05) and [`RULE-06`](../../foundations/rules/game.md#rule-06), and return each side's captured cards and escobas to the mode | Todos los modos juegan igual | guest · player | `AC1` · `AC2` · `AC3` | F3 | `draft` |
-| `FR-GAM-09` | The system shall let the player pick cards, capture, drop and release with the keyboard: 1 to 3, Enter, T and Esc | Se juega sin mouse | guest · player | `AC1` | F1 | `draft` |
-| `NFR-GAM-01` | The system shall derive every deal from the game's seed alone, so the same seed and the same plays give the same game | El desafío del día y el online necesitan el mismo juego para todos | — | `AC1` | F3 | `draft` |
-| `NFR-GAM-02` | The system shall decide the rival's play in under 100 ms on a mid-range phone | Su pausa la pone `FR-GAM-07`, no el cálculo | — | `AC1` | F2 | `draft` |
-| `NFR-GAM-03` | The system shall fit the table, both hands and the actions in a 360 px wide screen, with 44 px touch targets | Se juega en el celular | — | `AC1` | F1 | `draft` |
+| `FR-GAM-01` | When the player picks a hand card, the system shall highlight every table card that belongs to some combination summing 15 with it, narrowing as table cards are picked | Nadie hace la cuenta de memoria | guest · player | `AC1` · `AC2` | F1 | `specified` |
+| `FR-GAM-02` | While a hand card is picked, the system shall show the sum in a 15-segment bar, with the cards added and how far it is from 15 | Se lee en un vistazo | guest · player | `AC1` | F1 | `specified` |
+| `FR-GAM-03` | When the picked cards sum exactly 15, the system shall enable the capture and show what it would add, as the mode scores it; otherwise it shall keep the capture disabled | [`RULE-02`](../../foundations/rules/game.md#rule-02); cada jugada se entiende antes de hacerla. Depende de `run` y `versus` para el puntaje | guest · player | `AC1` · `AC2` | F1 | `specified` |
+| `FR-GAM-04` | When the player confirms a capture, the system shall move the cards to their captured pile and, if the table is left empty, mark an escoba with a banner | [`RULE-03`](../../foundations/rules/game.md#rule-03) | guest · player | `AC1` · `AC2` | F1 | `specified` |
+| `FR-GAM-05` | When the player drops a hand card, the system shall place it on the table and pass the turn | [`RULE-02`](../../foundations/rules/game.md#rule-02) | guest · player | `AC1` | F1 | `specified` |
+| `FR-GAM-06` | The system shall mark each hand card that can capture something | Enseña sin decir qué jugar. `settings` la puede apagar | guest · player | `AC1` | F1 | `specified` |
+| `FR-GAM-07` | When it is the rival's turn, the system shall play by F2 and show its card and the table cards it takes for at least 700 ms before applying it | Se ve qué hizo el rival | guest · player | `AC1` · `AC2` | F2 | `specified` |
+| `FR-GAM-08` | The system shall deal and end the game by [`RULE-04`](../../foundations/rules/game.md#rule-04), [`RULE-05`](../../foundations/rules/game.md#rule-05) and [`RULE-06`](../../foundations/rules/game.md#rule-06), and return each side's captured cards and escobas to the mode | Todos los modos juegan igual | guest · player | `AC1` · `AC2` · `AC3` | F3 | `specified` |
+| `FR-GAM-09` | The system shall let the player pick cards, capture, drop and release with the keyboard: 1 to 3, Enter, T and Esc | Se juega sin mouse | guest · player | `AC1` | F1 | `specified` |
+| `NFR-GAM-01` | The system shall derive every deal from the game's seed alone, so the same seed and the same plays give the same game | El desafío del día y el online necesitan el mismo juego para todos | — | `AC1` | F3 | `specified` |
+| `NFR-GAM-02` | The system shall decide the rival's play in under 100 ms on a mid-range phone | Su pausa la pone `FR-GAM-07`, no el cálculo | — | `AC1` | F2 | `specified` |
+| `NFR-GAM-03` | The system shall fit the table, both hands and the actions in a 360 px wide screen, with 44 px touch targets | Se juega en el celular | — | `AC1` | F1 | `specified` |
 
 ## Permissions
 
