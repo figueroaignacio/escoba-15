@@ -2,7 +2,7 @@
 title: Tracking Plan
 description: Los eventos con que se mide cada métrica
 owner: Nacho
-version: "1.0"
+version: "1.1"
 updated: "2026-12-01"
 ---
 
@@ -37,3 +37,28 @@ Un juego llega a `finished` o `abandoned`.
 | `mode` | Como en `EVT-02` |
 | `outcome` | `finished` o `abandoned` |
 | `turns` | Cuántas cartas jugó el jugador |
+
+## EVT-04 · settings_changed [#evt-04]
+
+Un jugador cambia un ajuste ([`settings`](../../modules/settings/prd.md)).
+
+| Propiedad | Qué lleva |
+|---|---|
+| `setting` | El ajuste, por ejemplo `music_volume` |
+
+## EVT-05 · account_created [#evt-05]
+
+Un invitado crea su cuenta ([`ENT-03`](../domain/player.md)).
+
+| Propiedad | Qué lleva |
+|---|---|
+| `runs_finished` | Cuántas corridas había terminado como invitado |
+
+## EVT-06 · ranking_entered [#evt-06]
+
+Un puntaje entra a un ranking ([`ENT-14`](../domain/ranking-entry.md)).
+
+| Propiedad | Qué lleva |
+|---|---|
+| `board` | `daily` o `weekly` |
+| `rank` | El puesto |
