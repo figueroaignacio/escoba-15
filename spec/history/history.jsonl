@@ -78,3 +78,11 @@
 {"path": "decisions/DEC-02-server-recomputes-scores.md", "version": "1.0", "date": "2026-12-01", "change": "CHG-002", "story": null, "stage": "specify", "summary": "Escrito: el servidor rehace cada juego para el ranking; cierra Q-03"}
 {"path": "open/questions.md", "version": "1.2", "date": "2026-12-01", "change": "CHG-002", "story": null, "stage": "specify", "summary": "Saca Q-02 y Q-03, cerradas por DEC-01 y DEC-02"}
 {"path": "foundations/market/game-engines.md", "version": "1.1", "date": "2026-12-01", "change": "CHG-002", "story": null, "stage": "specify", "summary": "La referencia a Q-03 pasa a DEC-02"}
+{"path": "foundations/architecture/overview.md", "version": "1.1", "date": "2026-12-01", "change": "CHG-002", "story": null, "stage": "architect", "summary": "Suma Supabase local y las Edge Functions de CHG-002"}
+{"path": "foundations/architecture/game-engine.md", "version": "1.1", "date": "2026-12-01", "change": "CHG-002", "story": null, "stage": "architect", "summary": "Suma score, run, daily y match al motor"}
+{"path": "foundations/security/README.md", "version": "1.1", "date": "2026-12-01", "change": "CHG-002", "story": null, "stage": "architect", "summary": "Suma las tablas de CHG-002 con su política"}
+{"path": "decisions/ADR-06-supabase-local.md", "version": "1.0", "date": "2026-12-01", "change": "CHG-002", "story": null, "stage": "architect", "summary": "Escrito: Supabase local con stack propio y el progreso como un documento"}
+{"path": "decisions/ADR-07-edge-functions-engine.md", "version": "1.0", "date": "2026-12-01", "change": "CHG-002", "story": null, "stage": "architect", "summary": "Escrito: Las funciones del servidor corren el mismo motor"}
+{"path": "decisions/ADR-08-realtime-match.md", "version": "1.0", "date": "2026-12-01", "change": "CHG-002", "story": null, "stage": "architect", "summary": "Escrito: La partida online avisa por Realtime y cada lado pide su vista"}
+{"path": "decisions/ADR-09-synth-audio.md", "version": "1.0", "date": "2026-12-01", "change": "CHG-002", "story": null, "stage": "architect", "summary": "Escrito: Música y efectos sintetizados con Web Audio"}
+{"path": "decisions/ADR-10-hash-routes-progress.md", "version": "1.0", "date": "2026-12-01", "change": "CHG-002", "story": null, "stage": "architect", "summary": "Escrito: Rutas en el hash y el progreso con versión"}

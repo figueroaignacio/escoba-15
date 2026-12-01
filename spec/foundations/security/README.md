@@ -2,17 +2,23 @@
 title: Security Policy
 description: Las reglas de seguridad que valen siempre
 owner: Nacho
-version: "1.0"
+version: "1.1"
 updated: "2026-12-01"
 ---
 
-Hasta `account` no hay base de datos ni datos personales: todo corre en el navegador. Las tablas, con
-la política que protege cada una, se suman cuando llegan.
+Las tablas de Supabase ([`ADR-06`](../../decisions/ADR-06-supabase-local.md)), con la política que
+protege cada una.
 
 ## Tables
 
 | Table | Protected by | Roles | Rule |
 |---|---|---|---|
+| `profiles` | RLS | player | Lee y cambia solo la suya |
+| `progress` | RLS | player | Lee y escribe solo la suya |
+| `ranking_entries` | RLS, sin escritura desde el navegador | guest · player | Se lee por la vista `ranking_board`: apodo y puntaje; escribe solo `submit-score` |
+| `run_seeds` | Sin acceso desde el navegador | — | Las da y las marca usadas `run-seed` y `submit-score` |
+| `matches` | RLS | player | Ven la fila los dos jugadores: estado, turno, versión y puntos, sin cartas |
+| `match_states` · `invitations` · `match_queue` | Sin acceso desde el navegador | — | Las maneja solo `match` |
 
 ## SEC-01 · El servidor nunca cree un puntaje que manda el cliente [#sec-01]
 

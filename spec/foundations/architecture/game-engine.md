@@ -2,7 +2,7 @@
 title: El motor del juego
 description: ARCH-02 · Cómo está hecho packages/game, cómo se prueba y cómo falla
 owner: Nacho
-version: "1.0"
+version: "1.1"
 updated: "2026-12-01"
 ---
 
@@ -23,6 +23,10 @@ la app lo lee desde su fuente, por subpath.
 | `@escoba15/game/hints` | Las combinaciones que suman 15: búsqueda con poda, que corta una rama apenas la suma pasa de 15, filtrada por lo ya elegido | `FR-GAM-01`, `FR-GAM-02`, `FR-GAM-06` |
 | `@escoba15/game/rival` | La jugada del rival de F2: arma las levantadas posibles y elige por escoba, 7 de oros, sietes, oros y cantidad | `FR-GAM-07`, `NFR-GAM-02` |
 | `@escoba15/game/view` | Lo que ve cada lado: el estado sin la mano del otro ni el mazo | — |
+| `@escoba15/game/score` | El puntaje de una levantada por [`RULE-08`](../rules/game.md#rule-08): fichas × multi con la regla del barrio o del día y las cábalas | `FR-RUN-03`, `FR-DLY-03`, `FR-VRS-07` |
+| `@escoba15/game/run` | La corrida: rondas, metas, cobro, feria, compras y el resultado, como acciones sobre un estado que se rehace desde `{ seed, deck, actions[] }` | `FR-RUN-01` a `FR-RUN-11`, `NFR-RUN-01` |
+| `@escoba15/game/daily` | La semilla y la regla del día, y el juego del desafío con su puntaje | `FR-DLY-01` a `FR-DLY-05` |
+| `@escoba15/game/match` | La partida entre dos: juegos sucesivos, el que reparte alternado, los puntos de `RULE-07` o las cábalas elegidas | `FR-VRS-06`, `FR-VRS-07` |
 
 El estado es serializable a JSON y se guarda como `{ seed, moves[] }`: con eso se rehace entero.
 

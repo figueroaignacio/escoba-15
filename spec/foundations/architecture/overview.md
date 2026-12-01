@@ -2,7 +2,7 @@
 title: Panorama del sistema
 description: ARCH-01 · El sistema en su contexto y sus contenedores, como C4 los dibuja
 owner: Nacho
-version: "1.0"
+version: "1.1"
 updated: "2026-12-01"
 ---
 
@@ -19,8 +19,10 @@ flowchart LR
   APP --> GAME[packages/game<br>el motor, TypeScript puro]
   APP --> UI[packages/ui<br>naipes, islas, pills]
   APP --> I18N[packages/i18n<br>textos en y es]
-  APP -. desde account .-> SB[(Supabase<br>login, base, tiempo real)]
-  SB -. desde versus y ranking .-> GAME
+  APP --> SB[(Supabase local<br>auth, Postgres, Realtime)]
+  APP --> FN[Edge Functions<br>run-seed, submit-score, match]
+  FN --> GAME
+  FN --> SB
 ```
 
 | Contenedor | Qué es | Desde |
@@ -29,13 +31,14 @@ flowchart LR
 | `packages/game` | Las reglas, el reparto, el rival de la máquina y las ayudas ([`ARCH-02`](game-engine.md)) | `CHG-001` |
 | `packages/ui` | Las piezas del [Brand System](../brand/README.md), el naipe entre ellas ([`ADR-02`](../../decisions/ADR-02-dom-table.md)) | El cambio de marca |
 | `packages/i18n` | Las claves de cada texto, en inglés y español | `CHG-001` |
-| Supabase | Login con link por mail, Postgres con políticas por fila, Realtime; local en Docker | `account` |
+| Supabase | Login con link por mail, Postgres con políticas por fila, Realtime; local en Docker, con su stack propio ([`ADR-06`](../../decisions/ADR-06-supabase-local.md)) | `CHG-002` |
+| Edge Functions | Rehacen los puntajes del ranking y juegan las partidas online con el mismo motor ([`ADR-07`](../../decisions/ADR-07-edge-functions-engine.md), [`ADR-08`](../../decisions/ADR-08-realtime-match.md)) | `CHG-002` |
 
 ## Entornos
 
 | Entorno | Dónde | Qué corre |
 |---|---|---|
-| Local | La máquina de Nacho: `pnpm dev`, y `supabase start` desde `account` | Todo |
+| Local | La máquina de Nacho: `pnpm dev`, y `pnpm supabase:start` para la cuenta, el ranking y el online | Todo |
 | Producción | Sin decidir ([`Q-01`](../../open/questions.md)) | — |
 
 ## Decisiones
