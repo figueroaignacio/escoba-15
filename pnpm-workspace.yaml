@@ -33,4 +33,5 @@ catalog:
 minimumReleaseAge: 1440 # a version is installed one day after it is published, not before
 
 allowBuilds: # dependencies allowed to run their install scripts
+  supabase: true # downloads the CLI binary (ADR-06)
   esbuild: true

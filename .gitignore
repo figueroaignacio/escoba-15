@@ -13,3 +13,6 @@ playwright-report/
 coverage/
 reports/mutation/
 .stryker-tmp/
+supabase/functions/_shared/game/
+supabase/.temp/
+supabase/.branches/

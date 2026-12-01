@@ -17,10 +17,14 @@
     "check:links": "node scripts/check-links.mjs",
     "check:size": "node scripts/check-size.mjs",
     "check:workspace": "node scripts/check-workspace.mjs",
-    "check:tests": "node scripts/check-tests-lock.mjs"
+    "check:tests": "node scripts/check-tests-lock.mjs",
+    "supabase:start": "node scripts/sync-engine.mjs && supabase start",
+    "supabase:functions": "node scripts/sync-engine.mjs && supabase functions serve",
+    "supabase:stop": "supabase stop"
   },
   "devDependencies": {
     "prettier": "catalog:",
+    "supabase": "^3.4.0",
     "turbo": "catalog:"
   }
 }
