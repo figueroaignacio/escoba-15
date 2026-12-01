@@ -2,8 +2,8 @@
 title: Rules
 description: How rules are written
 owner: Nacho
-version: "1.2"
-updated: "2026-11-23"
+version: "1.3"
+updated: "2026-12-01"
 source: spec/foundations/rules/README.md@1.9
 ---
 
@@ -15,10 +15,9 @@ repeated here.
 This is where the product's cross-module **business rules** go: *"a trial falls to the free plan, it
 does not switch off"* applies to billing, the app and the emails at once.
 
-**Empty.** No rule is written yet ([`ENT-02`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/domain/foundation.md)).
-
 | File | Rules | About |
 |---|---|---|
+| [game.md](game.md) | `RULE-01` a `RULE-08` | Las reglas de la Escoba de 15 y cómo se puntúa, en todos los modos |
 
 ## How a rule is written
 

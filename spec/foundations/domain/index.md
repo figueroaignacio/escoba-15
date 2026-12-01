@@ -2,18 +2,30 @@
 title: Domain
 description: Every concept the product is made of, each defined once
 owner: Nacho
-version: "1.4"
-updated: "2026-11-30"
+version: "1.5"
+updated: "2026-12-01"
 source: spec/foundations/domain/index.md@1.5
 ---
 
 The domain names every concept the product works with. A PRD that needs one of these references
 it; it never redefines it ([`RULE-01`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/rules/writing.md#rule-01)). How an entity is written is [below](#how-an-entity-is-written).
 
-**Empty.** No entity is defined yet ([`ENT-02`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/domain/foundation.md)).
-
 | ID | Entity | What it is |
 |---|---|---|
+| [`ENT-01`](card.md) | Card | Un naipe de la baraja española de 40 cartas |
+| [`ENT-02`](deck.md) | Deck | Una de las tres barajas: el aspecto de las cartas |
+| [`ENT-03`](player.md) | Player | Quien juega, invitado o con cuenta |
+| [`ENT-04`](deck-unlock.md) | DeckUnlock | Qué baraja tiene desbloqueada cada jugador |
+| [`ENT-05`](run.md) | Run | Una corrida de cuatro barrios contra la máquina |
+| [`ENT-06`](round.md) | Round | Una ronda de la corrida, contra un rival |
+| [`ENT-07`](rival.md) | Rival | Un rival con su barrio, su meta y su regla |
+| [`ENT-08`](charm.md) | Charm | Una cábala: un modificador del puntaje |
+| [`ENT-09`](run-charm.md) | RunCharm | Una cábala en una corrida: ofrecida, comprada o vendida |
+| [`ENT-10`](game.md) | Game | Un juego: una pasada del mazo de 40 cartas |
+| [`ENT-11`](match.md) | Match | Una partida entre dos personas |
+| [`ENT-12`](invitation.md) | Invitation | Una invitación a una partida, por link o código |
+| [`ENT-13`](daily-challenge.md) | DailyChallenge | El desafío del día, igual para todos |
+| [`ENT-14`](ranking-entry.md) | RankingEntry | Un puntaje en el ranking |
 
 ## What is an entity [#what-is-an-entity]
 

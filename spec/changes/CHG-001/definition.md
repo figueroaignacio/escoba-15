@@ -1,7 +1,7 @@
 ---
 scope: product
 target: escoba15
-status: in progress
+status: confirmed
 updated: 2026-12-01
 ---
 

@@ -2,8 +2,8 @@
 title: Stages
 description: Who approved each stage of the work with the client, and when
 owner: Nacho
-version: "1.0"
-updated: "2026-11-24"
+version: "1.1"
+updated: "2026-12-01"
 source: spec/decisions/DEC-31-client-stages.md@1.2
 ---
 
@@ -17,3 +17,4 @@ the industry needs no approval.
 
 | Stage | Approved by | On | Notes |
 |---|---|---|---|
+| 2 | Nacho | 2026-12-01 | Definición del producto confirmada en la entrevista (`changes/CHG-001/definition.md`). Sin diagnóstico: no hay organización que mapear |

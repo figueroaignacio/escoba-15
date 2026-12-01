@@ -2,8 +2,8 @@
 title: Modules
 description: How a module and its PRDs are written
 owner: Nacho
-version: "1.3"
-updated: "2026-11-23"
+version: "1.4"
+updated: "2026-12-01"
 source: spec/modules/README.md@1.7
 ---
 
@@ -11,10 +11,20 @@ Each folder here is a [`Module`](https://github.com/openpedd/openpedd/blob/main/
 stands on its own. Its PRDs live inside it: `prd.md` first, and more PRDs by topic when it goes over
 budget (`modules/<module>/<topic>.md`).
 
-**Empty.** No module is defined yet.
+Los módulos van en el orden en que se definen y se construyen; cada PRD se escribe cuando su módulo
+es el próximo ([`RULE-30`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/rules/definition.md#rule-30)).
 
-| Module | Code | PRDs |
-|---|---|---|
+| # | Module | Code | What it does | Entities | PRDs |
+|---|---|---|---|---|---|
+| 1 | [game](game/prd.md) | `GAM` | Las reglas de la Escoba en la mesa: repartir, levantar, tirar, escoba y el rival de la máquina. Lo usan todos los modos | `ENT-01` · `ENT-10` | [prd](game/prd.md) |
+| 2 | tutorial | `TUT` | Aprender a jugar jugando, paso a paso | `ENT-10` | unmapped |
+| 3 | run | `RUN` | La corrida: barrios, rivales, puntaje con cábalas y la feria | `ENT-05` · `ENT-06` · `ENT-07` · `ENT-08` · `ENT-09` | unmapped |
+| 4 | daily | `DLY` | El desafío del día, igual para todos | `ENT-13` | unmapped |
+| 5 | settings | `SET` | Sonido, velocidad, ayudas en la mesa y accesibilidad | `ENT-03` | unmapped |
+| 6 | decks | `DCK` | Las tres barajas, qué se desbloquea y la colección de cábalas | `ENT-02` · `ENT-04` | unmapped |
+| 7 | account | `ACC` | Registro y login con link por mail, perfil, guardado en la nube y borrado | `ENT-03` | unmapped |
+| 8 | ranking | `RNK` | El ranking del desafío del día y de las corridas de la semana | `ENT-14` | unmapped |
+| 9 | versus | `VRS` | La partida entre dos personas: online o en el mismo dispositivo, por link, código o emparejamiento, clásica o con cábalas | `ENT-11` · `ENT-12` | unmapped |
 
 ## The sections of a PRD, in order
 

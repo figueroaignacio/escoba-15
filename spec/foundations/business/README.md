@@ -2,8 +2,8 @@
 title: Business
 description: How business documents are written — what we decided about the product as a business
 owner: Nacho
-version: "1.0"
-updated: "2026-11-20"
+version: "1.1"
+updated: "2026-12-01"
 source: spec/foundations/business/README.md@1.0
 ---
 
@@ -11,10 +11,16 @@ source: spec/foundations/business/README.md@1.0
 what is free and what is paid, how success is measured. What we measured outside goes in
 [Market](../market/README.md).
 
-**Empty.** No business document is written yet ([`ENT-02`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/domain/foundation.md)).
-
 | Document | ID | Holds |
 |---|---|---|
+| [Problema y objetivo](problem.md) | `BIZ-01` | Qué es el juego, para qué existe, qué queda afuera |
+| [Audiencia](audience.md) | `BIZ-02` | Las tres personas que lo juegan |
+| [Precio](pricing.md) | `BIZ-03` | Gratis, entero |
+| [Métrica norte](north-star.md) | `BIZ-04` | Corridas terminadas por semana |
+| [Stages](stages.md) | — | Quién aprobó cada etapa |
+
+No hay mapa del negocio: el juego no cambia cómo trabaja ninguna organización
+([`DEC-24`](https://github.com/openpedd/openpedd/blob/main/spec/decisions/DEC-24-business-map.md)).
 
 ## What a product's Business covers
 

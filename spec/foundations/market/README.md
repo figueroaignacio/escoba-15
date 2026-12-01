@@ -2,8 +2,8 @@
 title: Market
 description: How market documents are written — outside facts that expire
 owner: Nacho
-version: "1.2"
-updated: "2026-11-24"
+version: "1.3"
+updated: "2026-12-01"
 source: spec/foundations/market/README.md@1.18
 ---
 
@@ -11,10 +11,9 @@ source: spec/foundations/market/README.md@1.18
 charge, and **the prices of the providers the product runs on**, which `architect` costs its options with. **Business holds what we decided.** The difference matters because outside facts expire:
 a market document carries the date it was surveyed and is reviewed when it goes stale.
 
-**Empty.** No market document is written yet ([`ENT-02`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/domain/foundation.md)).
-
 | Document | ID | Holds |
 |---|---|---|
+| [Referencias](references.md) | `MKT-01` | Balatruco y Balatro, los juegos que inspiran a Escoba 15 |
 
 ## How a market document is written
 
