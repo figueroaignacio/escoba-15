@@ -106,7 +106,8 @@ test.describe('cuenta', () => {
     const a = await player(browser, 'borra');
     const d = dailyMoves();
     expect((await fn('submit-score', { kind: 'daily', date: baDate(), moves: d.moves }, a.token)).status).toBe(200);
-    const board = () => rest('/rest/v1/rpc/get_board', { body: { board_id: `daily:${baDate()}` } }).then((r) => (r.data as { nickname: string }[]).map((x) => x.nickname));
+    // Con la sesión del jugador, la tabla trae su fila aunque esté más abajo de los 50 (FR-RNK-03).
+    const board = () => rest('/rest/v1/rpc/get_board', { body: { board_id: `daily:${baDate()}` }, token: a.token }).then((r) => (r.data as { nickname: string }[]).map((x) => x.nickname));
     expect(await board()).toContain(a.nickname);
     await a.page.goto('/settings');
     await a.page.getByRole('button', { name: 'Borrar', exact: true }).click();
@@ -203,7 +204,7 @@ test.describe('ranking', () => {
     await expect.poll(() => a.page.evaluate(() => JSON.parse(localStorage.getItem('escoba15:progress')!).pending.length)).toBe(1);
     await a.ctx.setOffline(false);
     await a.page.evaluate(() => window.dispatchEvent(new Event('online')));
-    await expect.poll(async () => (await rest('/rest/v1/rpc/get_board', { body: { board_id: `daily:${baDate()}` } })).data.map((x: { nickname: string }) => x.nickname), { timeout: 15_000 }).toContain(a.nickname);
+    await expect.poll(async () => (await rest('/rest/v1/rpc/get_board', { body: { board_id: `daily:${baDate()}` }, token: a.token })).data.map((x: { nickname: string }) => x.nickname), { timeout: 15_000 }).toContain(a.nickname);
     await a.ctx.close();
   });
 });
