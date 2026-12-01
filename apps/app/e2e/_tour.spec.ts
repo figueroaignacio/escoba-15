@@ -10,22 +10,22 @@ const fair = runAtFair();
 const lost = runLost();
 const runWith = (r: { seed: string; actions: unknown[] }) => progress({ run: { seed: r.seed, deck: 'classic', actions: r.actions, ranked: false } });
 const shots: [string, string, object | null][] = [
-  ['home-fresh', '/#/', progress({ tutorialOffered: false, tutorialDone: false })],
-  ['home-run', '/#/', runWith(fair)],
-  ['new-run', '/#/nueva-corrida', progress()],
-  ['route', '/#/corrida', progress({ run: { seed: 'r1', deck: 'classic', actions: [], ranked: false } })],
-  ['run-table', '/#/corrida', progress({ run: { seed: 'r1', deck: 'classic', actions: [{ type: 'play' }], ranked: false } })],
-  ['fair', '/#/corrida', runWith(fair)],
-  ['lost', '/#/corrida', runWith(lost)],
-  ['tutorial', '/#/tutorial', progress()],
-  ['daily', '/#/desafio', progress()],
-  ['decks', '/#/barajas', progress()],
-  ['charms', '/#/cabalas', progress({ charmsSeen: ['mate', 'fernet', 'obelisco'] })],
-  ['settings', '/#/ajustes', progress()],
-  ['login', '/#/entrar', progress()],
-  ['ranking', '/#/ranking', progress()],
-  ['versus', '/#/dos', progress()],
-  ['versus-local', '/#/dos-aca', progress()],
+  ['home-fresh', '/', progress({ tutorialOffered: false, tutorialDone: false })],
+  ['home-run', '/', runWith(fair)],
+  ['new-run', '/nueva-corrida', progress()],
+  ['route', '/corrida', progress({ run: { seed: 'r1', deck: 'classic', actions: [], ranked: false } })],
+  ['run-table', '/corrida', progress({ run: { seed: 'r1', deck: 'classic', actions: [{ type: 'play' }], ranked: false } })],
+  ['fair', '/corrida', runWith(fair)],
+  ['lost', '/corrida', runWith(lost)],
+  ['tutorial', '/tutorial', progress()],
+  ['daily', '/desafio', progress()],
+  ['decks', '/barajas', progress()],
+  ['charms', '/cabalas', progress({ charmsSeen: ['mate', 'fernet', 'obelisco'] })],
+  ['settings', '/ajustes', progress()],
+  ['login', '/entrar', progress()],
+  ['ranking', '/ranking', progress()],
+  ['versus', '/dos', progress()],
+  ['versus-local', '/dos-aca', progress()],
 ];
 for (const [w, h] of [[1280, 800], [360, 740]] as const) {
   test.describe(`${w}`, () => {

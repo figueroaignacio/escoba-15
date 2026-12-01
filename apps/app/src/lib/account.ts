@@ -32,7 +32,7 @@ export const NICKNAME = /^[A-Za-z0-9_]{3,16}$/;
 export async function sendLink(email: string): Promise<'ok' | 'INVALID_EMAIL' | 'TOO_MANY_REQUESTS' | 'OFFLINE'> {
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return 'INVALID_EMAIL';
   try {
-    const { error } = await supabase.auth.signInWithOtp({ email, options: { emailRedirectTo: window.location.origin + window.location.pathname } });
+    const { error } = await supabase.auth.signInWithOtp({ email, options: { emailRedirectTo: window.location.origin + '/' } });
     if (!error) return 'ok';
     return error.status === 429 ? 'TOO_MANY_REQUESTS' : 'INVALID_EMAIL';
   } catch {
@@ -154,7 +154,7 @@ export function useAccount(): Account {
       void loadProfile(s);
     });
     // Limpia el ?code= del link del mail después de canjearlo.
-    if (new URLSearchParams(window.location.search).has('code')) window.history.replaceState(null, '', window.location.pathname + window.location.hash);
+    if (new URLSearchParams(window.location.search).has('code')) window.history.replaceState(null, '', window.location.pathname);
     return () => sub.subscription.unsubscribe();
   }, [loadProfile, replace]);
 

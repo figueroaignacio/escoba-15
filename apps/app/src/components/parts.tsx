@@ -2,7 +2,9 @@
 import type { GameState, Side } from '@escoba15/game/state';
 import { tally } from '@escoba15/game/state';
 import { Island, Well } from '@escoba15/ui/island';
+import { pillClass, type PillTone } from '@escoba15/ui/pill';
 import type { ReactNode } from 'react';
+import { Link, type LinkProps } from 'react-router';
 import type { Translate } from '../i18n';
 import { useProgress } from '../lib/progress';
 
@@ -23,15 +25,15 @@ export function SoundToggle({ t, className = '' }: { t: Translate; className?: s
 }
 
 /** Una pantalla que no es la mesa: volver, el título y su contenido. */
-export function Screen({ t, title, back = '#/', children, wide }: { t: Translate; title: string; back?: string | null; children: ReactNode; wide?: boolean }) {
+export function Screen({ t, title, back = '/', children, wide }: { t: Translate; title: string; back?: string | null; children: ReactNode; wide?: boolean }) {
   return (
     <main className={`mx-auto flex min-h-dvh flex-col gap-6 px-4 py-6 md:px-8 md:py-10 ${wide ? 'max-w-6xl' : 'max-w-4xl'}`}>
       <header className="flex flex-col gap-2">
         <div className="flex min-h-11 items-center justify-between gap-3">
         {back !== null ? (
-          <a href={back} className="inline-flex min-h-11 w-fit items-center text-[15px] text-on-felt-muted underline-offset-4 hover:underline">
+          <Link to={back} className="inline-flex min-h-11 w-fit items-center text-[15px] text-on-felt-muted underline-offset-4 hover:underline">
             ← {t('nav.back')}
-          </a>
+          </Link>
         ) : <span />}
           <SoundToggle t={t} />
         </div>
@@ -106,4 +108,9 @@ export function EndPanel({ t, game, me = 'player', youLabel, otherLabel, title, 
   );
 }
 
-export { Pill, PillLink } from '@escoba15/ui/pill';
+export { Pill } from '@escoba15/ui/pill';
+
+/** Un botón píldora que lleva a otra pantalla: un Link del router con el aspecto de Pill. */
+export function PillLink({ tone = 'ink', className = '', ...rest }: LinkProps & { tone?: PillTone }) {
+  return <Link className={`${pillClass(tone)} ${className}`} {...rest} />;
+}

@@ -37,7 +37,7 @@ async function player(browser: Browser, who: string) {
   const page = await ctx.newPage();
   const address = email(who);
   const nickname = nick(who);
-  await openWith(page, '/#/', progress());
+  await openWith(page, '/', progress());
   await signIn(page, address, nickname);
   const { token, id } = await tokenOf(page);
   return { ctx, page, address, nickname, token, id };
@@ -47,23 +47,23 @@ test.describe('cuenta', () => {
   test('FR-ACC-01.AC1 · FR-ACC-02.AC2 · FR-ACC-03.AC1 · entra con el link, elige apodo y su progreso de invitado pasa a la nube', async ({ page, browser }) => {
     const address = email('nacho');
     const nickname = nick('el_nacho');
-    await openWith(page, '/#/', progress({ decks: ['classic', 'fileteado'], stats: { runsWon: 3, runsFinished: 4, bestRun: 900, escobas: 5, streak: 2, level: 5 } }));
+    await openWith(page, '/', progress({ decks: ['classic', 'fileteado'], stats: { runsWon: 3, runsFinished: 4, bestRun: 900, escobas: 5, streak: 2, level: 5 } }));
     await signIn(page, address, nickname);
     await expect(page.getByRole('link', { name: new RegExp(nickname) })).toBeVisible();
     // Otro dispositivo, con la misma cuenta: llega lo jugado como invitado.
     const other = await browser.newContext({ locale: 'es-AR' });
     const p2 = await other.newPage();
-    await openWith(p2, '/#/', progress());
+    await openWith(p2, '/', progress());
     await signIn(p2, address);
     await expect(p2.locator('dl div', { hasText: 'Corridas ganadas' })).toContainText('3');
-    await p2.goto('/#/barajas');
+    await p2.goto('/barajas');
     await expect(p2.getByRole('button', { name: 'Elegir' })).toHaveCount(1);
     await other.close();
   });
 
   test('FR-ACC-01.AC2 · un link ya usado dice que venció y ofrece otro', async ({ page }) => {
     const address = email('reuso');
-    await openWith(page, '/#/', progress());
+    await openWith(page, '/', progress());
     const link = await signIn(page, address, nick('reuso'));
     await page.context().clearCookies();
     await page.evaluate(() => localStorage.clear());
@@ -73,8 +73,8 @@ test.describe('cuenta', () => {
 
   test('FR-ACC-02.AC1 · un apodo tomado no se puede elegir', async ({ page, browser }) => {
     const a = await player(browser, 'tano');
-    await openWith(page, '/#/', progress());
-    await page.goto('/#/entrar');
+    await openWith(page, '/', progress());
+    await page.goto('/entrar');
     const address = email('otro');
     await page.getByLabel('Mail').fill(address);
     await page.getByRole('button', { name: 'Mandame el link' }).click();
@@ -88,14 +88,15 @@ test.describe('cuenta', () => {
 
   test('FR-ACC-04.AC1 · FR-ACC-05.AC1 · cambia el apodo, y al salir queda como invitado sin lo de la cuenta', async ({ browser }) => {
     const a = await player(browser, 'cambia');
-    await a.page.goto('/#/ajustes');
+    await a.page.goto('/ajustes');
     await a.page.getByRole('button', { name: 'Editar' }).click();
     const nuevo = nick('nuevo');
     await a.page.getByLabel('Apodo, lo que ven los demás').fill(nuevo);
     await a.page.getByRole('button', { name: 'Guardar' }).click();
     await expect(a.page.getByText(nuevo)).toBeVisible();
     await a.page.getByRole('button', { name: 'Salir' }).click();
-    await a.page.goto('/#/');
+    await expect(a.page.getByRole('link', { name: 'Entrar' })).toBeVisible(); // la sesión ya se cerró
+    await a.page.goto('/');
     await expect(a.page.getByRole('link', { name: 'Entrar' })).toBeVisible();
     await expect(a.page.locator('dl div', { hasText: 'Corridas ganadas' })).toContainText('0');
     await a.ctx.close();
@@ -107,7 +108,7 @@ test.describe('cuenta', () => {
     expect((await fn('submit-score', { kind: 'daily', date: baDate(), moves: d.moves }, a.token)).status).toBe(200);
     const board = () => rest('/rest/v1/rpc/get_board', { body: { board_id: `daily:${baDate()}` } }).then((r) => (r.data as { nickname: string }[]).map((x) => x.nickname));
     expect(await board()).toContain(a.nickname);
-    await a.page.goto('/#/ajustes');
+    await a.page.goto('/ajustes');
     await a.page.getByRole('button', { name: 'Borrar', exact: true }).click();
     await a.page.getByLabel(/Escribí tu apodo/).fill(a.nickname);
     await a.page.getByRole('dialog').getByRole('button', { name: 'Borrar' }).click();
@@ -128,7 +129,7 @@ test.describe('cuenta', () => {
     expect(erased.data).toBeGreaterThanOrEqual(1);
     const user = await rest(`/auth/v1/admin/users/${a.id}`, { service: true });
     expect(user.status).toBe(404);
-    await a.page.goto('/#/ranking');
+    await a.page.goto('/ranking');
     await expect(a.page.getByText('jugador anónimo').first()).toBeVisible();
     await a.ctx.close();
   });
@@ -175,7 +176,7 @@ test.describe('ranking', () => {
     const floor = 1_000_000 + (top[0]?.score ?? 0);
     await rest('/rest/v1/ranking_entries', { body: Array.from({ length: 54 }, (_, i) => ({ player_id: null, board, score: floor + 100 + i })), service: true });
     await rest('/rest/v1/ranking_entries', { body: { player_id: a.id, board, score: floor + 50 }, service: true });
-    await a.page.goto('/#/ranking');
+    await a.page.goto('/ranking');
     await a.page.getByRole('tab', { name: 'Esta semana' }).click();
     const rows = a.page.getByRole('tabpanel').locator('tbody tr');
     await expect(rows).toHaveCount(51);
@@ -186,7 +187,7 @@ test.describe('ranking', () => {
 
   test('FR-RNK-05.AC1 · sin conexión, el desafío terminado entra al ranking cuando vuelve la conexión', async ({ browser }) => {
     const a = await player(browser, 'subte');
-    await a.page.goto('/#/desafio');
+    await a.page.goto('/desafio');
     await expect(a.page.getByText(/Regla de hoy/)).toBeVisible();
     await a.ctx.setOffline(true);
     const done = a.page.getByRole('heading', { name: /^Hiciste/ });
@@ -211,14 +212,14 @@ test.describe('online', () => {
   async function pair(browser: Browser) {
     const a = await player(browser, 'ana');
     const b = await player(browser, 'beto');
-    await a.page.goto('/#/dos');
+    await a.page.goto('/dos');
     await a.page.getByRole('button', { name: 'Armar partida' }).click();
     await expect(a.page.getByText('Tu código')).toBeVisible();
     const code = (await a.page.locator('p.tracking-\\[0\\.3em\\]').innerText()).trim();
-    await b.page.goto('/#/dos');
+    await b.page.goto('/dos');
     await b.page.getByLabel('Entrar con código').fill(code);
     await b.page.getByRole('button', { name: 'Entrar', exact: true }).click();
-    const id = await b.page.waitForURL(/#\/partida\//).then(() => b.page.url().split('/').pop()!);
+    const id = await b.page.waitForURL(/\/partida\//).then(() => b.page.url().split('/').pop()!);
     return { a, b, code, id };
   }
   const handOf = (p: Page) => p.getByRole('group', { name: 'Tu mano' }).getByRole('button');
@@ -262,7 +263,7 @@ test.describe('online', () => {
     const b = await player(browser, 'tarde');
     const made = (await fn('match', { action: 'create', mode: 'classic' }, a.token)).data;
     await rest(`/rest/v1/invitations?code=eq.${made.code}`, { method: 'PATCH', body: { expires_at: new Date(Date.now() - 25 * 3_600_000).toISOString() }, service: true });
-    await b.page.goto('/#/dos');
+    await b.page.goto('/dos');
     await b.page.getByLabel('Entrar con código').fill(made.code);
     await b.page.getByRole('button', { name: 'Entrar', exact: true }).click();
     await expect(b.page.getByText('Ese código venció o ya se usó')).toBeVisible();
@@ -274,13 +275,13 @@ test.describe('online', () => {
     const a = await player(browser, 'busca');
     const b = await player(browser, 'busca');
     await fn('match', { action: 'unqueue' }, a.token);
-    await a.page.goto('/#/dos');
+    await a.page.goto('/dos');
     await a.page.getByRole('button', { name: 'Buscar rival' }).click();
     await expect(a.page.getByText('Esperando rival…')).toBeVisible();
-    await b.page.goto('/#/dos');
+    await b.page.goto('/dos');
     await b.page.getByRole('button', { name: 'Buscar rival' }).click();
-    await b.page.waitForURL(/#\/partida\//);
-    await a.page.waitForURL(/#\/partida\//, { timeout: 10_000 });
+    await b.page.waitForURL(/\/partida\//);
+    await a.page.waitForURL(/\/partida\//, { timeout: 10_000 });
     expect(a.page.url().split('/').pop()).toBe(b.page.url().split('/').pop());
     await a.ctx.close();
     await b.ctx.close();

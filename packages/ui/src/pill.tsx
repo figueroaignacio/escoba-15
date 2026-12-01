@@ -1,4 +1,4 @@
-import type { AnchorHTMLAttributes, ButtonHTMLAttributes } from 'react';
+import type { ButtonHTMLAttributes } from 'react';
 
 export type PillTone = 'ink' | 'chips' | 'mult' | 'gold' | 'quiet';
 
@@ -29,11 +29,5 @@ export function Pill({ tone = 'ink', className = '', type = 'button', ...rest }:
   );
 }
 
-/** La misma píldora, como link: para ir a otra pantalla en vez de hacer una acción. */
-export function PillLink({ tone = 'ink', className = '', children, ...rest }: AnchorHTMLAttributes<HTMLAnchorElement> & { tone?: PillTone }) {
-  return (
-    <a className={`${base} active:translate-y-0.5 ${tones[tone]} ${className}`} {...rest}>
-      {children}
-    </a>
-  );
-}
+/** Las clases de la píldora, para un link de la app que se vea igual (el router vive en la app, ARCH-03). */
+export const pillClass = (tone: PillTone = 'ink') => `${base} active:translate-y-0.5 ${tones[tone]}`;

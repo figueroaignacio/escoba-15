@@ -46,7 +46,7 @@ export async function linkFor(address: string): Promise<string> {
 
 /** Entra con el link del mail y, la primera vez, elige nombre y apodo (account F1, F2). */
 export async function signIn(page: Page, address: string, nickname?: string): Promise<string> {
-  await page.goto('/#/entrar');
+  await page.goto('/entrar');
   await page.getByLabel('Mail').fill(address);
   // El servidor local a veces frena los mails cuando varios tests piden links juntos: se reintenta.
   for (let i = 0; i < 5; i++) {

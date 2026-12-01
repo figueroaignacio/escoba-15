@@ -1,11 +1,11 @@
 // Ajustes: ayudas, velocidad, sonido, accesibilidad, idioma y la cuenta.
 // @spec FR-SET-01 FR-SET-02 FR-SET-03 FR-SET-04 FR-SET-06 FR-SET-07 FR-SET-08 FR-ACC-04 FR-ACC-05 FR-ACC-06
 import { Island, Well } from '@escoba15/ui/island';
-import { Pill, PillLink } from '@escoba15/ui/pill';
+import { Pill } from '@escoba15/ui/pill';
 import { Range } from '@escoba15/ui/range';
 import { Toggle } from '@escoba15/ui/toggle';
 import { useState } from 'react';
-import { Screen } from '../components/parts';
+import { Screen, PillLink } from '../components/parts';
 import type { Translate } from '../i18n';
 import { deleteAccount, saveProfile, supabase, type Account } from '../lib/account';
 import { useProgress, type Settings as S, type Speed } from '../lib/progress';
@@ -71,7 +71,7 @@ function AccountPanel({ t, account }: { t: Translate; account: Account }) {
       <Island className="flex flex-col gap-3 p-6">
         <h2 className="m-0 font-label text-xs font-normal text-muted">{t('settings.account')}</h2>
         <p className="m-0 text-base">{t('account.guestLead')}</p>
-        <PillLink href="#/entrar">{t('home.signIn')}</PillLink>
+        <PillLink to="/entrar">{t('home.signIn')}</PillLink>
       </Island>
     );
   }

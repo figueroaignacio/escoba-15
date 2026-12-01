@@ -7,22 +7,22 @@ const fair = runAtFair();
 const lost = runLost();
 const runWith = (r: { seed: string; actions: unknown[] }) => progress({ run: { seed: r.seed, deck: 'classic', actions: r.actions, ranked: false } });
 const SCREENS: [string, string, object | null][] = [
-  ['inicio, primera vez', '/#/', progress({ tutorialOffered: false, tutorialDone: false })],
-  ['inicio con corrida', '/#/', runWith(fair)],
-  ['elegir baraja', '/#/nueva-corrida', progress()],
-  ['recorrido', '/#/corrida', progress({ run: { seed: 'r1', deck: 'classic', actions: [], ranked: false } })],
-  ['mesa de la corrida', '/#/corrida', progress({ run: { seed: 'r1', deck: 'classic', actions: [{ type: 'play' }], ranked: false } })],
-  ['feria', '/#/corrida', runWith(fair)],
-  ['resultado', '/#/corrida', runWith(lost)],
-  ['tutorial', '/#/tutorial', progress()],
-  ['desafío', '/#/desafio', progress()],
-  ['barajas', '/#/barajas', progress({ decks: ['classic', 'fileteado'] })],
-  ['cábalas', '/#/cabalas', progress({ charmsSeen: ['mate', 'fernet'] })],
-  ['ajustes', '/#/ajustes', progress()],
-  ['entrar', '/#/entrar', progress()],
-  ['ranking', '/#/ranking', progress()],
-  ['dos personas', '/#/dos', progress()],
-  ['en este dispositivo', '/#/dos-aca', progress()],
+  ['inicio, primera vez', '/', progress({ tutorialOffered: false, tutorialDone: false })],
+  ['inicio con corrida', '/', runWith(fair)],
+  ['elegir baraja', '/nueva-corrida', progress()],
+  ['recorrido', '/corrida', progress({ run: { seed: 'r1', deck: 'classic', actions: [], ranked: false } })],
+  ['mesa de la corrida', '/corrida', progress({ run: { seed: 'r1', deck: 'classic', actions: [{ type: 'play' }], ranked: false } })],
+  ['feria', '/corrida', runWith(fair)],
+  ['resultado', '/corrida', runWith(lost)],
+  ['tutorial', '/tutorial', progress()],
+  ['desafío', '/desafio', progress()],
+  ['barajas', '/barajas', progress({ decks: ['classic', 'fileteado'] })],
+  ['cábalas', '/cabalas', progress({ charmsSeen: ['mate', 'fernet'] })],
+  ['ajustes', '/ajustes', progress()],
+  ['entrar', '/entrar', progress()],
+  ['ranking', '/ranking', progress()],
+  ['dos personas', '/dos', progress()],
+  ['en este dispositivo', '/dos-aca', progress()],
 ];
 
 for (const [w, h] of [[1280, 800], [360, 740]] as const) {

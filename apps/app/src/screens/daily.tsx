@@ -1,11 +1,11 @@
 // El desafío del día: la semilla y la regla de la fecha, el puntaje y el ranking del día.
 // @spec FR-DLY-01 FR-DLY-02 FR-DLY-03 FR-DLY-04 FR-DLY-05 FR-RNK-02
 import { dailyApply, dailyPreview, dailyRivalMove, dailyRivalStep, dailyStart, type DailyState } from '@escoba15/game/daily';
-import { Pill, PillLink } from '@escoba15/ui/pill';
+import { Pill } from '@escoba15/ui/pill';
 import { Well } from '@escoba15/ui/island';
 import { useEffect, useState } from 'react';
 import { Board } from '../components/board';
-import { EndPanel, Scoreboard, Stat } from '../components/parts';
+import { EndPanel, Scoreboard, Stat, PillLink } from '../components/parts';
 import type { Translate } from '../i18n';
 import { submit, type Account, type SubmitResult } from '../lib/account';
 import { audio } from '../lib/audio';
@@ -79,11 +79,11 @@ export function Daily({ t, account }: { t: Translate; account: Account }) {
         {account.profile ? (
           entry && entry !== 'pending' ? <p className="m-0 bg-gold px-3 py-2 font-bold" role="status">{t('ranking.entered', { n: entry.rank })}</p> : <p className="m-0 text-sm text-muted">{t('ranking.sending')}</p>
         ) : (
-          <PillLink href="#/entrar" tone="quiet">{t('ranking.guestCta')}</PillLink>
+          <PillLink to="/entrar" tone="quiet">{t('ranking.guestCta')}</PillLink>
         )}
         <div className="flex flex-wrap gap-3">
           <Pill tone="gold" onClick={() => { setEntry(null); setS(start()); }}>{t('daily.again')}</Pill>
-          <PillLink href="#/ranking" tone="ink">{t('ranking.title')}</PillLink>
+          <PillLink to="/ranking" tone="ink">{t('ranking.title')}</PillLink>
         </div>
       </EndPanel>
     ) : null;

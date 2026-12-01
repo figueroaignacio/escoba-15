@@ -6,11 +6,11 @@ import { Island, Well } from '@escoba15/ui/island';
 import { Pill } from '@escoba15/ui/pill';
 import { useState } from 'react';
 import { Screen } from '../components/parts';
+import { Link, useNavigate } from 'react-router';
 import type { Translate } from '../i18n';
 import type { Account } from '../lib/account';
 import { requestRunSeed } from '../lib/account';
 import { useProgress } from '../lib/progress';
-import { go } from '../lib/route';
 import { newSeed } from '../seam';
 
 const DECKS: { id: DeckStyle; felt: string }[] = [
@@ -60,6 +60,7 @@ function DeckCards({ t, onChoose, choosing }: { t: Translate; onChoose: (d: Deck
 
 /** Elegir baraja y arrancar la corrida (run F1). Con cuenta, la semilla la da el servidor (SEC-01). */
 export function NewRun({ t, account }: { t: Translate; account: Account }) {
+  const go = useNavigate();
   const { progress, update } = useProgress();
   const [deck, setDeck] = useState<DeckStyle>(progress.deck);
   const [busy, setBusy] = useState(false);
@@ -68,7 +69,7 @@ export function NewRun({ t, account }: { t: Translate; account: Account }) {
     const server = account.session ? await requestRunSeed() : null;
     const seed = server ?? newSeed();
     update((p) => ({ ...p, deck, run: { seed, deck, actions: [], ranked: !!server } }));
-    go('#/corrida');
+    go('/corrida');
   };
   const inProgress = progress.run && !progress.run.counted;
   return (
@@ -78,7 +79,7 @@ export function NewRun({ t, account }: { t: Translate; account: Account }) {
       <div className="flex flex-wrap items-center justify-end gap-5">
         <span className="text-base text-on-felt-muted">{t('decks.firstRival')}</span>
         {inProgress ? (
-          <Pill tone="gold" onClick={() => go('#/corrida')}>{t('home.continue')}</Pill>
+          <Pill tone="gold" onClick={() => go('/corrida')}>{t('home.continue')}</Pill>
         ) : (
           <Pill tone="gold" disabled={busy} onClick={startRun}>{t('decks.start')}</Pill>
         )}
@@ -93,8 +94,8 @@ export function Decks({ t, tab }: { t: Translate; tab: 'decks' | 'charms' }) {
   return (
     <Screen t={t} title={tab === 'decks' ? t('decks.title') : t('charms.title')} wide>
       <nav className="flex gap-3" aria-label={t('decks.tabs')}>
-        <a href="#/barajas" aria-current={tab === 'decks' ? 'page' : undefined} className={`min-h-11 px-4 py-2.5 font-label text-sm no-underline ${tab === 'decks' ? 'bg-island text-ink' : 'text-on-felt'}`}>{t('decks.title')}</a>
-        <a href="#/cabalas" aria-current={tab === 'charms' ? 'page' : undefined} className={`min-h-11 px-4 py-2.5 font-label text-sm no-underline ${tab === 'charms' ? 'bg-island text-ink' : 'text-on-felt'}`}>{t('charms.title')}</a>
+        <Link to="/barajas" aria-current={tab === 'decks' ? 'page' : undefined} className={`min-h-11 px-4 py-2.5 font-label text-sm no-underline ${tab === 'decks' ? 'bg-island text-ink' : 'text-on-felt'}`}>{t('decks.title')}</Link>
+        <Link to="/cabalas" aria-current={tab === 'charms' ? 'page' : undefined} className={`min-h-11 px-4 py-2.5 font-label text-sm no-underline ${tab === 'charms' ? 'bg-island text-ink' : 'text-on-felt'}`}>{t('charms.title')}</Link>
       </nav>
       {tab === 'decks' ? (
         <>

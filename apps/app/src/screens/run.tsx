@@ -9,17 +9,18 @@ import { useEffect, useState } from 'react';
 import { Board } from '../components/board';
 import { Confirm } from '../components/confirm';
 import { Scoreboard, Screen, Stat } from '../components/parts';
+import { useNavigate } from 'react-router';
 import type { Translate } from '../i18n';
 import { audio } from '../lib/audio';
 import { rivalPause, useProgress } from '../lib/progress';
 import { formatNumber } from '../lib/format';
-import { go } from '../lib/route';
 import { countRun, replay } from '../lib/run-store';
 import { SWEEP_PAUSE_MS } from './free-game';
 
 const fmt = formatNumber;
 
 export function RunScreen({ t }: { t: Translate }) {
+  const go = useNavigate();
   const { progress, update } = useProgress();
   const [s, setS] = useState<RunState | null>(() => replay(progress.run));
   const [banner, setBanner] = useState(false);
@@ -28,8 +29,8 @@ export function RunScreen({ t }: { t: Translate }) {
   const settings = progress.settings;
 
   useEffect(() => {
-    if (!s) go('#/nueva-corrida');
-  }, [s]);
+    if (!s) go('/nueva-corrida');
+  }, [s, go]);
 
   /** Guarda las acciones, y al terminar suma estadísticas y desbloqueos una vez. */
   const persist = (next: RunState) => {
@@ -99,7 +100,7 @@ export function RunScreen({ t }: { t: Translate }) {
 
   if (s.phase === 'route') return <Route t={t} s={s} onPlay={() => act({ type: 'play' })} onAbandon={() => act({ type: 'abandon' })} />;
   if (s.phase === 'fair') return <Fair t={t} s={s} error={error} act={act} />;
-  if (s.phase === 'over') return <Result t={t} s={s} onAgain={() => { update((p) => ({ ...p, run: null })); go('#/nueva-corrida'); }} onHome={() => { update((p) => ({ ...p, run: null })); go('#/'); }} />;
+  if (s.phase === 'over') return <Result t={t} s={s} onAgain={() => { update((p) => ({ ...p, run: null })); go('/nueva-corrida'); }} onHome={() => { update((p) => ({ ...p, run: null })); go('/'); }} />;
 
   const last = s.last?.capture?.side === 'player' ? s.last.capture : null;
   const charmRow = (

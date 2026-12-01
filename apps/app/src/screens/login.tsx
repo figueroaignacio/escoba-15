@@ -2,8 +2,10 @@
 // @spec FR-ACC-01 FR-ACC-02
 import { Card } from '@escoba15/ui/card';
 import { Island } from '@escoba15/ui/island';
-import { Pill, PillLink } from '@escoba15/ui/pill';
+import { Pill } from '@escoba15/ui/pill';
 import { useState } from 'react';
+import { useNavigate } from 'react-router';
+import { PillLink } from '../components/parts';
 import type { Translate } from '../i18n';
 import { NICKNAME, saveProfile, sendLink, type Account } from '../lib/account';
 
@@ -43,6 +45,7 @@ export function ProfileForm({ t, initial, submitLabel, onSubmit }: { t: Translat
 }
 
 export function Login({ t, account }: { t: Translate; account: Account }) {
+  const go = useNavigate();
   const [email, setEmail] = useState('');
   const [state, setState] = useState<'idle' | 'sent' | string>('idle');
   const [expired] = useState(() => {
@@ -79,7 +82,7 @@ export function Login({ t, account }: { t: Translate; account: Account }) {
                 const r = await saveProfile(account.session!.user.id, name, nickname, true);
                 if (r === 'ok') {
                   await account.reloadProfile();
-                  window.location.hash = '#/';
+                  go('/');
                 }
                 return r;
               }}
@@ -89,7 +92,7 @@ export function Login({ t, account }: { t: Translate; account: Account }) {
           <>
             <h1 className="m-0 text-3xl font-bold">{t('login.already', { nickname: account.profile.nickname })}</h1>
             {account.restored && <p className="m-0 bg-gold px-3 py-2 font-bold" role="status">{t('account.restored')}</p>}
-            <PillLink href="#/" tone="gold">{t('login.toTable')}</PillLink>
+            <PillLink to="/" tone="gold">{t('login.toTable')}</PillLink>
           </>
         ) : state === 'sent' ? (
           <div className="flex flex-col gap-3" role="status">
@@ -123,7 +126,7 @@ export function Login({ t, account }: { t: Translate; account: Account }) {
               <span className="font-label text-xs text-muted">{t('login.or')}</span>
               <span className="h-1 flex-1 bg-well" />
             </div>
-            <PillLink href="#/" tone="quiet">{t('login.guest')}</PillLink>
+            <PillLink to="/" tone="quiet">{t('login.guest')}</PillLink>
           </form>
         )}
       </Island>

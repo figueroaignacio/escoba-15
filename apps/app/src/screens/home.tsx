@@ -4,10 +4,11 @@ import { dailyTwist } from '@escoba15/game/daily';
 import { cardId, value } from '@escoba15/game/deck';
 import { RIVALS } from '@escoba15/game/run';
 import { CHARMS } from '@escoba15/game/score';
-import { SoundToggle } from '../components/parts';
+import { SoundToggle, PillLink } from '../components/parts';
 import { Card } from '@escoba15/ui/card';
 import { Island, Well } from '@escoba15/ui/island';
-import { Pill, PillLink } from '@escoba15/ui/pill';
+import { Pill } from '@escoba15/ui/pill';
+import { Link, useNavigate } from 'react-router';
 import { cardLabel, type Translate } from '../i18n';
 import type { Account } from '../lib/account';
 import { useProgress } from '../lib/progress';
@@ -15,22 +16,22 @@ import { abandonRun, useCurrentRun } from '../lib/run-store';
 import { Confirm } from '../components/confirm';
 import { useState } from 'react';
 import { formatNumber } from '../lib/format';
-import { go } from '../lib/route';
 import { baDate } from '../lib/time';
 
-function MenuLink({ href, title, sub, badge }: { href: string; title: string; sub: string; badge?: string }) {
+function MenuLink({ to, title, sub, badge }: { to: string; title: string; sub: string; badge?: string }) {
   return (
-    <a href={href} className="flex min-h-11 items-center justify-between gap-3 bg-card px-4 py-3 text-ink no-underline shadow-[0_-4px_0_0_#1414141f,0_4px_0_0_#1414141f,-4px_0_0_0_#1414141f,4px_0_0_0_#1414141f,0_8px_0_0_#14141414] hover:bg-white focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-white">
+    <Link to={to} className="flex min-h-11 items-center justify-between gap-3 bg-card px-4 py-3 text-ink no-underline shadow-[0_-4px_0_0_#1414141f,0_4px_0_0_#1414141f,-4px_0_0_0_#1414141f,4px_0_0_0_#1414141f,0_8px_0_0_#14141414] hover:bg-white focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-white">
       <span className="flex flex-col gap-1">
         <span className="text-xl font-bold">{title}</span>
         <span className="text-sm text-muted">{sub}</span>
       </span>
       {badge && <span className="flex-none bg-mult-deep px-2.5 py-1.5 font-label text-xs text-white">{badge}</span>}
-    </a>
+    </Link>
   );
 }
 
 export function Home({ t, account }: { t: Translate; account: Account }) {
+  const go = useNavigate();
   const { progress, update } = useProgress();
   const run = useCurrentRun();
   const today = baDate();
@@ -47,7 +48,7 @@ export function Home({ t, account }: { t: Translate; account: Account }) {
           ESCOBA<span className="text-gold"> 15</span>
         </h1>
         {account.profile ? (
-          <a href="#/ajustes" className="flex min-h-11 items-center gap-3 bg-island py-2 pr-4 pl-2 text-ink no-underline pixel-island">
+          <Link to="/ajustes" className="flex min-h-11 items-center gap-3 bg-island py-2 pr-4 pl-2 text-ink no-underline pixel-island">
             <span className="grid size-9 place-items-center bg-mult-deep text-[15px] font-bold text-white" aria-hidden="true">
               {account.profile.nickname.slice(0, 2).toUpperCase()}
             </span>
@@ -55,11 +56,11 @@ export function Home({ t, account }: { t: Translate; account: Account }) {
               <span className="text-[15px] font-medium">{account.profile.nickname}</span>
               <span className="font-label text-xs text-muted">{t('home.level', { level: st.level })}</span>
             </span>
-          </a>
+          </Link>
         ) : (
           <span className="flex items-center gap-3">
             <SoundToggle t={t} />
-            <PillLink href="#/entrar" tone="quiet">{t('home.signIn')}</PillLink>
+            <PillLink to="/entrar" tone="quiet">{t('home.signIn')}</PillLink>
           </span>
         )}
       </header>
@@ -71,7 +72,7 @@ export function Home({ t, account }: { t: Translate; account: Account }) {
             <p className="m-0 text-base text-muted">{t('tutorial.offerLead')}</p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <PillLink href="#/tutorial" tone="gold" onClick={dismiss}>{t('tutorial.learn')}</PillLink>
+            <PillLink to="/tutorial" tone="gold" onClick={dismiss}>{t('tutorial.learn')}</PillLink>
             <Pill tone="quiet" onClick={dismiss}>{t('tutorial.skip')}</Pill>
           </div>
         </Island>
@@ -123,7 +124,7 @@ export function Home({ t, account }: { t: Translate; account: Account }) {
                 </div>
               </div>
               <div className="mt-auto flex flex-wrap gap-3.5">
-                <PillLink href="#/corrida" className="px-9">{t('home.continue')}</PillLink>
+                <PillLink to="/corrida" className="px-9">{t('home.continue')}</PillLink>
                 <Pill tone="quiet" onClick={() => setAbandoning(true)}>{t('home.abandon')}</Pill>
                 {abandoning && (
                   <Confirm t={t} title={t('run.abandonTitle')} body={t('run.abandonBody')} confirm={t('home.abandon')} onCancel={() => setAbandoning(false)} onConfirm={() => { update((p) => abandonRun(p)); setAbandoning(false); }} />
@@ -138,8 +139,8 @@ export function Home({ t, account }: { t: Translate; account: Account }) {
                 <p className="m-0 text-[17px] text-[#3d3a30]">{t('home.startLead')}</p>
               </div>
               <div className="mt-auto flex flex-wrap gap-3.5">
-                <PillLink href="#/nueva-corrida" tone="gold" className="px-9">{t('home.newRun')}</PillLink>
-                <Pill tone="quiet" onClick={() => go('#/libre')}>{t('start.play')}</Pill>
+                <PillLink to="/nueva-corrida" tone="gold" className="px-9">{t('home.newRun')}</PillLink>
+                <Pill tone="quiet" onClick={() => go('/libre')}>{t('start.play')}</Pill>
               </div>
             </>
           )}
@@ -148,15 +149,15 @@ export function Home({ t, account }: { t: Translate; account: Account }) {
         <Island className="flex flex-col gap-3.5 p-6">
           <p className="m-0 font-label text-xs text-muted">{t('home.menu')}</p>
           <nav className="flex flex-col gap-3.5" aria-label={t('home.menu')}>
-            <MenuLink href="#/nueva-corrida" title={t('home.newRun')} sub={t('home.newRunSub')} />
-            <MenuLink href="#/desafio" title={t('daily.title')} sub={t('daily.today', { rule: t(`twist.${twist}`) })} badge={progress.daily?.date === today ? undefined : t('home.new')} />
-            <MenuLink href="#/libre" title={t('start.play')} sub={t('start.rival', { rival: 'Tano Ricci', neighborhood: 'Boedo' })} />
-            <MenuLink href="#/dos" title={t('versus.title')} sub={t('versus.sub')} />
-            <MenuLink href="#/tutorial" title={t('tutorial.learn')} sub={progress.tutorialDone ? t('tutorial.again') : t('tutorial.offerLead')} />
-            <MenuLink href="#/barajas" title={t('decks.title')} sub={t('decks.unlocked', { n: progress.decks.length })} />
-            <MenuLink href="#/cabalas" title={t('charms.title')} sub={t('charms.found', { n: progress.charmsSeen.length, total: CHARMS.length })} />
-            <MenuLink href="#/ranking" title={t('ranking.title')} sub={t('ranking.sub')} />
-            <MenuLink href="#/ajustes" title={t('settings.title')} sub={t('settings.sub')} />
+            <MenuLink to="/nueva-corrida" title={t('home.newRun')} sub={t('home.newRunSub')} />
+            <MenuLink to="/desafio" title={t('daily.title')} sub={t('daily.today', { rule: t(`twist.${twist}`) })} badge={progress.daily?.date === today ? undefined : t('home.new')} />
+            <MenuLink to="/libre" title={t('start.play')} sub={t('start.rival', { rival: 'Tano Ricci', neighborhood: 'Boedo' })} />
+            <MenuLink to="/dos" title={t('versus.title')} sub={t('versus.sub')} />
+            <MenuLink to="/tutorial" title={t('tutorial.learn')} sub={progress.tutorialDone ? t('tutorial.again') : t('tutorial.offerLead')} />
+            <MenuLink to="/barajas" title={t('decks.title')} sub={t('decks.unlocked', { n: progress.decks.length })} />
+            <MenuLink to="/cabalas" title={t('charms.title')} sub={t('charms.found', { n: progress.charmsSeen.length, total: CHARMS.length })} />
+            <MenuLink to="/ranking" title={t('ranking.title')} sub={t('ranking.sub')} />
+            <MenuLink to="/ajustes" title={t('settings.title')} sub={t('settings.sub')} />
           </nav>
         </Island>
       </div>

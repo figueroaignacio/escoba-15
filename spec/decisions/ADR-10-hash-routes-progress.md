@@ -2,13 +2,13 @@
 title: "ADR-10 · Las pantallas se eligen por el hash, y el progreso es un documento con versión"
 description: Navegación sin librería, con rutas en el hash; el progreso del jugador en localStorage y en la nube
 owner: Nacho
-version: "1.0"
+version: "1.1"
 updated: "2026-12-01"
 ---
 
 # ADR-10 · Las pantallas se eligen por el hash, y el progreso es un documento con versión
 
-**Status:** accepted · **Date:** 2026-12-01 · **Answers:** `FR-RUN-10` · `FR-ACC-03` · `NFR-SYS-02`
+**Status:** accepted; las rutas, superseded by [`ADR-11`](ADR-11-react-router.md) · **Date:** 2026-12-01 · **Answers:** `FR-RUN-10` · `FR-ACC-03` · `NFR-SYS-02`
 
 | Option | Cost | Risk | Meets |
 |---|---|---|---|

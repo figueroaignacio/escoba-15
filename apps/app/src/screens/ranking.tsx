@@ -1,9 +1,8 @@
 // El ranking: el desafío de hoy y las corridas de esta semana (ranking F1).
 // @spec FR-RNK-03 FR-RNK-04
 import { Island } from '@escoba15/ui/island';
-import { PillLink } from '@escoba15/ui/pill';
 import { useEffect, useState } from 'react';
-import { Screen } from '../components/parts';
+import { Screen, PillLink } from '../components/parts';
 import type { Translate } from '../i18n';
 import { getBoard, type Account, type BoardRow } from '../lib/account';
 import { formatNumber } from '../lib/format';
@@ -57,7 +56,7 @@ export function Ranking({ t, account }: { t: Translate; account: Account }) {
       {!account.profile && (
         <Island className="flex flex-wrap items-center justify-between gap-3 p-5">
           <p className="m-0 text-base">{t('ranking.guest')}</p>
-          <PillLink href="#/entrar" tone="gold">{t('home.signIn')}</PillLink>
+          <PillLink to="/entrar" tone="gold">{t('home.signIn')}</PillLink>
         </Island>
       )}
     </Screen>

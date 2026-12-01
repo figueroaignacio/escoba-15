@@ -4,14 +4,14 @@ import type { CardId } from '@escoba15/game/deck';
 import { rivalMove } from '@escoba15/game/rival';
 import { apply, type GameState, type Move } from '@escoba15/game/state';
 import { Island } from '@escoba15/ui/island';
-import { Pill, PillLink } from '@escoba15/ui/pill';
+import { Pill } from '@escoba15/ui/pill';
 import { useEffect, useState } from 'react';
 import { Board, type Gate } from '../components/board';
-import { Scoreboard } from '../components/parts';
+import { Scoreboard, PillLink } from '../components/parts';
+import { useNavigate } from 'react-router';
 import type { Translate } from '../i18n';
 import { audio } from '../lib/audio';
 import { useProgress } from '../lib/progress';
-import { go } from '../lib/route';
 import { position } from '../seam';
 import { SWEEP_PAUSE_MS } from './free-game';
 
@@ -44,6 +44,7 @@ const STEPS: Step[] = [
 ];
 
 export function Tutorial({ t }: { t: Translate }) {
+  const go = useNavigate();
   const { progress, update } = useProgress();
   const [step, setStep] = useState(0);
   const [game, setGame] = useState<GameState>(() => STEPS[0]!.game!());
@@ -110,8 +111,8 @@ export function Tutorial({ t }: { t: Translate }) {
       <main className="mx-auto flex min-h-dvh max-w-2xl flex-col items-center justify-center gap-6 px-5 text-center">
         <h1 className="pixel-title m-0 text-[clamp(40px,9vw,64px)] font-bold">{t('tutorial.done')}</h1>
         <div className="flex flex-wrap justify-center gap-3">
-          <PillLink href="#/nueva-corrida" tone="gold">{t('tutorial.playRun')}</PillLink>
-          <PillLink href="#/libre" tone="quiet">{t('tutorial.playFree')}</PillLink>
+          <PillLink to="/nueva-corrida" tone="gold">{t('tutorial.playRun')}</PillLink>
+          <PillLink to="/libre" tone="quiet">{t('tutorial.playFree')}</PillLink>
         </div>
       </main>
     );
@@ -143,7 +144,7 @@ export function Tutorial({ t }: { t: Translate }) {
           </div>
           <div className="flex flex-wrap gap-2.5">
             {S.next && <Pill tone="gold" onClick={() => goTo(step + 1, game)}>{t('tutorial.next')}</Pill>}
-            <Pill tone="quiet" onClick={() => { update((p) => ({ ...p, tutorialOffered: true })); go('#/'); }}>{t('tutorial.skip')}</Pill>
+            <Pill tone="quiet" onClick={() => { update((p) => ({ ...p, tutorialOffered: true })); go('/'); }}>{t('tutorial.skip')}</Pill>
           </div>
         </Island>
       }

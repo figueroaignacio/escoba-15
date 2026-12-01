@@ -31,7 +31,7 @@ pasan también sobre el build de producción. Navegador: el Chromium de Playwrig
 
 | Lo que pide | Resultado |
 |---|---|
-| Menos de 200 KB de JavaScript comprimido (`NFR-SYS-02`) | 164 KB, con `supabase-js` |
+| Menos de 200 KB de JavaScript comprimido (`NFR-SYS-02`) | 177 KB, con `supabase-js` y React Router ([`ADR-11`](../../../decisions/ADR-11-react-router.md)) |
 | WCAG 2.2 AA (`NFR-SYS-03`) | axe sin violaciones en las 16 pantallas nuevas a 1280 y 360 px, y en los 22 estados de la mesa |
 | Sin claves faltantes en `en` ni `es` (`NFR-SYS-04`) | 360 claves en los dos |
 | 90 % de cobertura y mutación sobre 70 % en el motor (`NFR-SYS-06`) | 97,3 % de líneas; mutación 70,9 % con Stryker, justo arriba del piso: lo más flojo es `daily` (53,7 %) y `match` (66 %) |
