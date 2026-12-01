@@ -360,5 +360,14 @@
   "home.atFairLine": "You beat {rival}. You have ${money} to spend before facing {next}.",
   "card.canCapture": "Can capture something",
   "card.hint": "Fits a sum of 15",
-  "card.rivalTakes": "{rival} takes it"
+  "card.rivalTakes": "{rival} takes it",
+  "game.captureFor": "Capture +{points}",
+  "home.charmsCount": "Charms · {n} of {total}",
+  "home.playNow": "Play now",
+  "home.dailyHint": "Same deck for everyone · about 5 minutes",
+  "home.freeTitle": "A free hand",
+  "home.freeHint": "To practice, no target",
+  "home.versusHint": "Classic or with charms",
+  "home.more": "More",
+  "run.abandonShort": "Abandon"
 }

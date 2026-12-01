@@ -360,5 +360,14 @@
   "home.atFairLine": "Le ganaste a {rival}. Tenés $ {money} para gastar antes de enfrentar a {next}.",
   "card.canCapture": "Puede levantar algo",
   "card.hint": "Entra en una suma de 15",
-  "card.rivalTakes": "Se la lleva {rival}"
+  "card.rivalTakes": "Se la lleva {rival}",
+  "game.captureFor": "Levantar +{points}",
+  "home.charmsCount": "Cábalas · {n} de {total}",
+  "home.playNow": "Jugá ahora",
+  "home.dailyHint": "Mismo mazo para todos · unos 5 minutos",
+  "home.freeTitle": "Una mano libre",
+  "home.freeHint": "Para practicar, sin meta",
+  "home.versusHint": "Clásica o con cábalas",
+  "home.more": "Más",
+  "run.abandonShort": "Abandonar"
 }

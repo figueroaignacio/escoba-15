@@ -106,11 +106,11 @@ export function Daily({ t, account }: { t: Translate; account: Account }) {
       above={<p className="m-0 bg-island px-4 py-2.5 text-center text-base font-bold text-ink pixel-island" role="note">{t('daily.rule', { rule })}</p>}
       aside={
         <Scoreboard t={t} game={s.game} title={t('daily.title')} name="Tano Ricci" sub={s.date}>
-          <Well className="flex flex-col items-center gap-1 p-2.5">
-            <span className="text-3xl font-bold">{s.score}</span>
+          <Well className="flex items-center gap-2.5 px-3 py-1.5">
+            <span className="text-2xl font-bold">{s.score}</span>
             <p className="m-0 text-center text-sm" aria-live="polite">{last ? t('run.captured', { points: last.points }) : t('daily.points')}</p>
           </Well>
-          <div className="grid grid-cols-2 gap-2">
+          <div className="flex gap-2">
             <Stat label={t('daily.bestShort')} value={best} />
             <Stat label={t('daily.nextShort')} value={`${hoursToNextDay()} h`} />
           </div>

@@ -245,19 +245,15 @@ export function VersusLocal({ t }: { t: Translate }) {
         }
         aside={
           <Scoreboard t={t} game={m.game} me={turn} title={t('versus.turnOf')} name={sideName(turn)} sub={t('versus.gameN', { n: m.number })}>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="flex gap-2">
               <Stat label={names[0]} value={m.points.player} />
               <Stat label={names[1]} value={m.points.rival} />
             </div>
+            {!finished && <Pill tone="quiet" className="min-h-11 px-4 text-base" onClick={() => setLeaving(true)}>{t('versus.leave')}</Pill>}
           </Scoreboard>
         }
       />
-      {!finished && (
-        <div className="mx-auto flex max-w-6xl justify-end px-4 pb-6 md:px-7">
-          <Pill tone="quiet" onClick={() => setLeaving(true)}>{t('versus.leave')}</Pill>
-          {leaving && <Confirm t={t} title={t('versus.leaveTitle')} body={t('versus.leaveBodyLocal')} confirm={t('versus.leave')} onConfirm={() => go('/versus')} onCancel={() => setLeaving(false)} />}
-        </div>
-      )}
+      {leaving && <Confirm t={t} title={t('versus.leaveTitle')} body={t('versus.leaveBodyLocal')} confirm={t('versus.leave')} onConfirm={() => go('/versus')} onCancel={() => setLeaving(false)} />}
     </>
   );
 }
@@ -409,19 +405,15 @@ export function MatchOnline({ t, id, account }: { t: Translate; id: string; acco
         inside={over ? <MatchEnd t={t} names={[v.names.me ?? '', otherName]} points={[v.points.me, v.points.other]} winner={v.winner} game={null} /> : null}
         aside={
           <Scoreboard t={t} game={game} me={v.side} title={t('versus.against')} name={otherName} sub={t('versus.gameN', { n: v.number })}>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="flex gap-2">
               <Stat label={t('game.you')} value={v.points.me} />
               <Stat label={otherName} value={v.points.other} />
             </div>
+            {!over && <Pill tone="quiet" className="min-h-11 px-4 text-base" onClick={() => setLeaving(true)}>{t('versus.leave')}</Pill>}
           </Scoreboard>
         }
       />
-      {!over && (
-        <div className="mx-auto flex max-w-6xl justify-end px-4 pb-6 md:px-7">
-          <Pill tone="quiet" onClick={() => setLeaving(true)}>{t('versus.leave')}</Pill>
-          {leaving && <Confirm t={t} title={t('versus.leaveTitle')} body={t('versus.leaveBody')} confirm={t('versus.leave')} onConfirm={async () => { await call({ action: 'leave' }); setLeaving(false); void refresh(); }} onCancel={() => setLeaving(false)} />}
-        </div>
-      )}
+      {leaving && <Confirm t={t} title={t('versus.leaveTitle')} body={t('versus.leaveBody')} confirm={t('versus.leave')} onConfirm={async () => { await call({ action: 'leave' }); setLeaving(false); void refresh(); }} onCancel={() => setLeaving(false)} />}
       {error && <p role="alert" className="mx-auto max-w-6xl px-4 font-bold text-[#ffb4a8]">{t(`error.${error}`)}</p>}
     </>
   );

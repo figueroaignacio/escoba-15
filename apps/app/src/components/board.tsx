@@ -148,9 +148,10 @@ export function Board(p: BoardProps) {
   };
 
   return (
-    <main className="mx-auto grid min-h-dvh max-w-6xl gap-6 p-4 md:grid-cols-[260px_minmax(0,1fr)] md:gap-9 md:p-7">
+    // A · la mesa primero: el marcador es una barra arriba y, en el celular, las acciones quedan fijas abajo.
+    <main className="mx-auto flex min-h-dvh max-w-6xl flex-col gap-4 p-4 pb-32 md:gap-5 md:p-7">
       <h1 className="sr-only">{t('app.title')}</h1>
-      <Island className="flex flex-col gap-3.5 self-start p-5 max-md:flex-row max-md:flex-wrap max-md:items-center max-md:p-3">{p.aside}</Island>
+      <Island className="flex flex-wrap items-center gap-x-5 gap-y-3 p-3 md:px-5 md:py-3.5">{p.aside}</Island>
       <section className="flex min-w-0 flex-col gap-4">
         {p.above}
         {/* La mano del otro: boca abajo, o la carta que juega (FR-GAM-07). */}
@@ -222,13 +223,16 @@ export function Board(p: BoardProps) {
         )}
 
         {!p.inside && (
-          <div className="grid grid-cols-2 gap-3 pb-6 sm:flex sm:justify-center sm:gap-4">
-            <Pill tone="chips" disabled={busy || total !== 15} onClick={capture}>
-              {t('game.capture')}
-            </Pill>
-            <Pill tone="mult" disabled={busy || !pick.picked} onClick={drop}>
-              {t('game.drop')}
-            </Pill>
+          <div className="flex flex-col items-center gap-3">
+            <div className="grid w-full grid-cols-[3fr_2fr] gap-3 max-md:fixed max-md:inset-x-0 max-md:bottom-0 max-md:z-30 max-md:bg-felt-deep max-md:px-3.5 max-md:pt-3 max-md:pb-5 max-md:shadow-[0_-4px_0_0_#00000066] md:flex md:w-auto md:justify-center md:gap-4">
+              <Pill tone="chips" className="md:min-h-15 md:px-8 md:text-[22px]" disabled={busy || total !== 15} onClick={capture}>
+                {scored ? t('game.captureFor', { points: scored.points }) : t('game.capture')}
+              </Pill>
+              <Pill tone="mult" disabled={busy || !pick.picked} onClick={drop}>
+                {t('game.drop')}
+              </Pill>
+            </div>
+            <p className="m-0 text-[13px] text-on-felt-muted max-md:hidden">{t('game.keys')}</p>
           </div>
         )}
       </section>

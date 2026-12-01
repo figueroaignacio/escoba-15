@@ -47,9 +47,9 @@ export function Screen({ t, title, back = '/', children, wide }: { t: Translate;
 /** Un dato chico dentro de un pozo: Mazo, Escobas, Plata. */
 export function Stat({ label, value, aria }: { label: string; value: ReactNode; aria?: string }) {
   return (
-    <Well className="min-w-20 px-2 py-1.5 text-center" aria-label={aria}>
+    <Well className="min-w-18 px-2 py-1 text-center" aria-label={aria}>
       <p className="m-0 font-label text-xs leading-tight text-muted">{label}</p>
-      <span className="text-xl font-bold">{value}</span>
+      <span className="text-lg font-bold">{value}</span>
     </Well>
   );
 }
@@ -58,20 +58,20 @@ export function Stat({ label, value, aria }: { label: string; value: ReactNode; 
 export function Scoreboard({ t, game, me = 'player', title, name, sub, children }: { t: Translate; game: GameState | null; me?: Side; title: string; name: string; sub: string; children?: ReactNode }) {
   const other: Side = me === 'player' ? 'rival' : 'player';
   const sweeps = { you: game?.escobas[me] ?? 0, rival: game?.escobas[other] ?? 0 };
+  // La barra de arriba de la mesa (A): quién juega, lo de cada modo, el mazo, las escobas y el sonido.
   return (
     <>
-      <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+      <div className="flex min-w-36 flex-col gap-0.5">
         <p className="m-0 font-label text-xs tracking-wide text-muted">{title}</p>
         <span className="text-xl leading-tight font-bold">{name}</span>
         <span className="text-sm text-muted">{sub}</span>
       </div>
-      <div className="grid grid-cols-2 gap-2 max-md:flex-none">
+      {children}
+      <div className="ml-auto flex items-center gap-2">
         <Stat label={t('game.stock')} value={game?.stock.length ?? 0} />
         <Stat label={t('game.sweeps')} value={`${sweeps.you} · ${sweeps.rival}`} aria={`${t('game.sweeps')}: ${t('game.you')} ${sweeps.you}, ${name} ${sweeps.rival}`} />
+        <SoundToggle t={t} />
       </div>
-      {children}
-      <p className="m-0 text-[13px] leading-snug text-muted max-md:hidden">{t('game.keys')}</p>
-      <SoundToggle t={t} className="self-start" />
     </>
   );
 }
