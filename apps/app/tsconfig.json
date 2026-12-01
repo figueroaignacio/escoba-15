@@ -1,0 +1,7 @@
+{
+  "extends": "@escoba15/typescript-config/vite-app.json",
+  "include": [
+    "src",
+    "vite.config.ts"
+  ]
+}

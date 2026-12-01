@@ -12,8 +12,8 @@ updated: "2026-12-01"
 
 | # | Qué se propone | Por qué | Si decís que no | Decisión |
 |---|---|---|---|---|
-| 1 | Una **partida libre** contra el primer rival, sin puntaje ni meta, que se abre desde la app; y la vista previa del puntaje solo cuando el modo puntúa (`DLT-0001`) | En este cambio ningún modo empieza un juego: la mesa quedaría sin pantalla para abrirla | El cambio termina con el motor probado pero sin nada para jugar | |
-| 2 | Medir que el rival decide rápido **con la CPU de Chrome limitada seis veces, y en menos de 10 ms en Node** (`DLT-0002`) | "Un celular de gama media" no se mide en CI. La relación diez a uno es una estimación | Se prueba a mano en `verify` | |
+| 1 | Una **partida libre** contra el primer rival, sin puntaje ni meta, que se abre desde la app; y la vista previa del puntaje solo cuando el modo puntúa (`DLT-0001`) | En este cambio ningún modo empieza un juego: la mesa quedaría sin pantalla para abrirla | El cambio termina con el motor probado pero sin nada para jugar | Sí, se queda |
+| 2 | Medir que el rival decide rápido **con la CPU de Chrome limitada seis veces, y en menos de 10 ms en Node** (`DLT-0002`) | "Un celular de gama media" no se mide en CI. La relación diez a uno es una estimación | Se prueba a mano en `verify` | Sí, se queda |
 
 ## Ya decidido
 

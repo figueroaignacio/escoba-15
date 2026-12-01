@@ -27,10 +27,10 @@ run:                                    # how to run it locally
   command: pnpm dev                     # turbo runs every app's dev task (DEC-41)
   test_user: E2E_TEST_USER              # the name of the test user's variable, never its value
 
-tools: {}                               # the tool chosen for each capability a stage needs; pedd doctor lists them
+tools:                                  # the tool chosen for each capability a stage needs; pedd doctor lists them
+  design_system: storybook              # packages/ui, with Tailwind (ADR-05)
+  browser: google-chrome
 #  research: <tool>                     # e.g. firecrawl
-#  design_system: <tool>
-#  browser: <tool>
 #  e2e: <tool>
 #  mutation: <tool>
 #  flags: <tool>

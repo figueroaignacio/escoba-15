@@ -1,0 +1,8 @@
+@import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=Silkscreen:wght@400;700&display=swap');
+@import 'tailwindcss';
+@import '@escoba15/ui/theme.css';
+@source '../../../packages/ui/src';
+
+body {
+  margin: 0;
+}

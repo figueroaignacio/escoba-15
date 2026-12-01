@@ -7,19 +7,30 @@
     "**/*.css"
   ],
   "exports": {
-    "./*": "./src/*.tsx"
+    "./*": "./src/*.tsx",
+    "./theme.css": "./src/theme.css"
   },
   "scripts": {
+    "dev": "storybook dev -p 6006 --no-open",
+    "storybook": "storybook build -o storybook-static",
     "lint": "eslint . --max-warnings 0",
     "check-types": "tsc --noEmit"
   },
   "devDependencies": {
     "@escoba15/eslint-config": "workspace:*",
     "@escoba15/typescript-config": "workspace:*",
+    "@storybook/addon-a11y": "^10.6.9",
+    "@storybook/react-vite": "^10.6.9",
+    "@tailwindcss/vite": "catalog:",
     "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
     "eslint": "catalog:",
     "react": "catalog:",
-    "typescript": "catalog:"
+    "react-dom": "catalog:",
+    "storybook": "^10.6.9",
+    "tailwindcss": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:"
   },
   "peerDependencies": {
     "react": "catalog:"

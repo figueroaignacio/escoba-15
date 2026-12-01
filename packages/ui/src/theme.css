@@ -1,0 +1,94 @@
+/* NachUI en pixel como tema de Tailwind (ADR-05): los tokens del Brand System
+   (spec/foundations/brand/README.md) y las utilidades de pixel que no salen de una clase sola.
+   La app lo importa después de "tailwindcss". */
+
+@theme {
+  --color-ink: #141414;
+  --color-island: #f4ecd8;
+  --color-card: #fffaf0;
+  --color-well: #e6d9bb;
+  --color-well-deep: #d3c5a3;
+  --color-felt: #0f4a2e;
+  --color-felt-deep: #0a2a1a;
+  --color-felt-light: #18693f;
+  --color-chips: #4fb3e8;
+  --color-chips-ink: #06233a;
+  --color-mult: #e2483d;
+  --color-mult-deep: #b8322a; /* para texto blanco: 5,8:1 */
+  --color-gold: #f2c14e;
+  --color-gold-deep: #a8740c;
+  --color-link: #706d00;
+  --color-muted: #5a5446;
+  --color-on-felt: #f4ecd8;
+  --color-on-felt-muted: #c9dccf;
+
+  --font-pixel: 'Pixelify Sans', ui-monospace, monospace;
+  --font-label: 'Silkscreen', ui-monospace, monospace;
+
+  --animate-banner: banner 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  @keyframes banner {
+    from {
+      transform: scale(2.4) rotate(-12deg);
+      opacity: 0;
+    }
+  }
+}
+
+/* La isla: anillo escalonado de 4 px y sombra dura. */
+@utility pixel-island {
+  box-shadow:
+    0 -4px 0 0 var(--color-felt-deep),
+    0 4px 0 0 var(--color-felt-deep),
+    -4px 0 0 0 var(--color-felt-deep),
+    4px 0 0 0 var(--color-felt-deep),
+    4px 12px 0 0 #00000059;
+}
+
+/* El pozo: hundido, sin borde. */
+@utility pixel-well {
+  box-shadow: inset 4px 4px 0 0 #00000024;
+}
+
+/* La píldora: escalones de 4 px en las puntas, y el labio de abajo. */
+@utility pixel-pill {
+  clip-path: polygon(12px 0, calc(100% - 12px) 0, calc(100% - 12px) 4px, calc(100% - 8px) 4px, calc(100% - 8px) 8px, calc(100% - 4px) 8px, calc(100% - 4px) 12px, 100% 12px, 100% calc(100% - 12px), calc(100% - 4px) calc(100% - 12px), calc(100% - 4px) calc(100% - 8px), calc(100% - 8px) calc(100% - 8px), calc(100% - 8px) calc(100% - 4px), calc(100% - 12px) calc(100% - 4px), calc(100% - 12px) 100%, 12px 100%, 12px calc(100% - 4px), 8px calc(100% - 4px), 8px calc(100% - 8px), 4px calc(100% - 8px), 4px calc(100% - 12px), 0 calc(100% - 12px), 0 12px, 4px 12px, 4px 8px, 8px 8px, 8px 4px, 12px 4px);
+  box-shadow: inset 0 -6px 0 0 #00000059;
+}
+
+/* El contorno de 2 px de un segmento o un cuadrito. */
+@utility pixel-outline-2 {
+  box-shadow:
+    0 -2px 0 0 var(--color-ink),
+    0 2px 0 0 var(--color-ink),
+    -2px 0 0 0 var(--color-ink),
+    2px 0 0 0 var(--color-ink);
+}
+
+/* El paño: verde con un damero de 8 px. */
+@utility felt {
+  background-color: var(--color-felt);
+  background-image:
+    radial-gradient(ellipse at 50% 30%, #1b6b43 0, transparent 65%),
+    repeating-conic-gradient(#ffffff0a 0 25%, transparent 0 50%);
+  background-size:
+    auto,
+    8px 8px;
+}
+
+/* El texto con sombra escalonada de los títulos. */
+@utility pixel-title {
+  text-shadow:
+    4px 4px 0 var(--color-mult),
+    8px 8px 0 var(--color-ink);
+}
+
+@layer base {
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}

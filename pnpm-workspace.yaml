@@ -27,5 +27,10 @@ catalog:
   '@vitejs/plugin-react': ^6.3.0
   vitest: ^5.1.2
   '@playwright/test': ^1.65.1
+  tailwindcss: ^4.3.5
+  '@tailwindcss/vite': ^4.3.5
 
 minimumReleaseAge: 1440 # a version is installed one day after it is published, not before
+
+allowBuilds: # dependencies allowed to run their install scripts
+  esbuild: true
