@@ -1,5 +1,13 @@
-import type { CSSProperties, ReactNode } from 'react';
-import { cardSize, cardSprites, framePauses, palettes, type DeckStyle, type Rank, type Suit } from './card-art';
+import { useId, type CSSProperties, type ReactNode } from 'react';
+import {
+  cardSize,
+  cardSprites,
+  framePauses,
+  palettes,
+  type DeckStyle,
+  type Rank,
+  type Suit,
+} from './card-art';
 
 export type { DeckStyle, Rank, Suit };
 
@@ -20,6 +28,8 @@ export interface CardProps {
   showValue?: boolean;
   /** Lo que lee un lector de pantalla: "Rey de bastos, vale 10". Lo traduce la app. */
   label: string;
+  /** Lo que dicen las marcas, para lectores de pantalla: "puede levantar". No cambia el nombre. */
+  description?: string;
   /** Con `onClick` el naipe es un botón; sin él, una imagen. */
   onClick?: () => void;
   disabled?: boolean;
@@ -41,7 +51,21 @@ const markRing: Record<CardMark, string> = {
  * resúmenes. No lo uses para iconos de palo sueltos: para eso está el pip dentro del naipe.
  * El estado visual (`mark`) lo decide la app con lo que devuelve el motor; el naipe no sabe reglas.
  */
-export function Card({ suit, rank, deck = 'classic', unit: u = 2, faceDown = false, mark = 'none', showValue = true, label, onClick, disabled, dot }: CardProps) {
+export function Card({
+  suit,
+  rank,
+  deck = 'classic',
+  unit: u = 2,
+  faceDown = false,
+  mark = 'none',
+  showValue = true,
+  label,
+  description,
+  onClick,
+  disabled,
+  dot,
+}: CardProps) {
+  const descId = useId();
   const { w, h } = cardSize(u);
   const p = palettes[deck];
   const outline = p.outline;
@@ -60,30 +84,70 @@ export function Card({ suit, rank, deck = 'classic', unit: u = 2, faceDown = fal
   const numStyle: CSSProperties = { fontSize: 5.5 * u, color: p.num[suit] };
 
   const face: ReactNode = faceDown ? (
-    <span className="absolute after:absolute after:top-1/2 after:left-1/2 after:aspect-square after:w-[46%] after:-translate-1/2 after:rounded-full after:bg-[radial-gradient(circle,var(--color-gold)_0_45%,#c48a0c_46%_62%,transparent_63%)] after:content-['']" style={{ inset: 2 * u, background: p.back, boxShadow: `inset 0 0 0 ${u}px ${outline}` }} />
+    <span
+      className="absolute after:absolute after:top-1/2 after:left-1/2 after:aspect-square after:w-[46%] after:-translate-1/2 after:rounded-full after:bg-[radial-gradient(circle,var(--color-gold)_0_45%,#c48a0c_46%_62%,transparent_63%)] after:content-['']"
+      style={{ inset: 2 * u, background: p.back, boxShadow: `inset 0 0 0 ${u}px ${outline}` }}
+    />
   ) : (
     <>
-      <span className="absolute" style={{ inset: 2 * u, border: `${u}px ${deck === 'bodegon' ? 'dashed' : 'solid'} ${frameColor}` }}>
-        {deck === 'fileteado' && <span className="absolute opacity-80" style={{ inset: 1.5 * u, border: `${Math.max(1, u / 2)}px solid ${p.suit[suit]}` }} />}
+      <span
+        className="absolute"
+        style={{ inset: 2 * u, border: `${u}px ${deck === 'bodegon' ? 'dashed' : 'solid'} ${frameColor}` }}
+      >
+        {deck === 'fileteado' && (
+          <span
+            className="absolute opacity-80"
+            style={{ inset: 1.5 * u, border: `${Math.max(1, u / 2)}px solid ${p.suit[suit]}` }}
+          />
+        )}
       </span>
       {deck === 'classic' &&
-        framePauses(suit, u).map((g, i) => <span key={i} className="absolute" style={{ left: g.x, top: g.y, width: 2 * u, height: u, background: p.paper }} />)}
+        framePauses(suit, u).map((g, i) => (
+          <span
+            key={i}
+            className="absolute"
+            style={{ left: g.x, top: g.y, width: 2 * u, height: u, background: p.paper }}
+          />
+        ))}
       {/* Los números van por CSS, no como texto: el nombre accesible es `label` (axe, label-content-name-mismatch). */}
-      <span data-text={rank} className="absolute leading-none font-bold before:content-[attr(data-text)]" style={{ ...numStyle, left: 4 * u, top: 4 * u }} />
-      <span data-text={rank} className="absolute rotate-180 leading-none font-bold before:content-[attr(data-text)]" style={{ ...numStyle, right: 4 * u, bottom: 4 * u }} />
+      <span
+        data-text={rank}
+        className="absolute leading-none font-bold before:content-[attr(data-text)]"
+        style={{ ...numStyle, left: 4 * u, top: 4 * u }}
+      />
+      <span
+        data-text={rank}
+        className="absolute rotate-180 leading-none font-bold before:content-[attr(data-text)]"
+        style={{ ...numStyle, right: 4 * u, bottom: 4 * u }}
+      />
       {cardSprites(deck, suit, rank, u).map((s, i) => (
         <span key={i} className="absolute" style={{ left: s.x, top: s.y, width: s.w, height: s.h }}>
-          <span className="absolute top-0 left-0" style={{ width: s.unit, height: s.unit, boxShadow: s.shadow }} />
+          <span
+            className="absolute top-0 left-0"
+            style={{ width: s.unit, height: s.unit, boxShadow: s.shadow }}
+          />
         </span>
       ))}
       {showValue && rank >= 10 && (
-        <span data-text={`=${rank - 2}`} className="absolute leading-tight text-white before:content-[attr(data-text)]" style={{ left: 3 * u, bottom: 3 * u, padding: `0 ${1.2 * u}px`, fontSize: Math.max(12, 4.2 * u), background: p.num[suit] }} />
+        <span
+          data-text={`=${rank - 2}`}
+          className="absolute leading-tight text-white before:content-[attr(data-text)]"
+          style={{
+            left: 3 * u,
+            bottom: 3 * u,
+            padding: `0 ${1.2 * u}px`,
+            fontSize: Math.max(12, 4.2 * u),
+            background: p.num[suit],
+          }}
+        />
       )}
     </>
   );
 
   const box = `relative inline-block flex-none p-0 font-pixel transition-transform duration-150 ${mark === 'selected' ? '-translate-y-3' : ''} ${
-    dot ? "after:absolute after:-top-3.5 after:left-1/2 after:size-2.5 after:-translate-x-1/2 after:bg-gold after:shadow-[0_0_0_2px_var(--color-ink)] after:content-['']" : ''
+    dot
+      ? "after:absolute after:-top-3.5 after:left-1/2 after:size-2.5 after:-translate-x-1/2 after:bg-gold after:shadow-[0_0_0_2px_var(--color-ink)] after:content-['']"
+      : ''
   }`;
   const size: CSSProperties = { width: w + 2 * u, height: h + 3 * u };
   const inner = (
@@ -93,18 +157,27 @@ export function Card({ suit, rank, deck = 'classic', unit: u = 2, faceDown = fal
   );
 
   if (onClick) {
+    // La descripción va al lado del botón, no adentro: el nombre y el texto del naipe no cambian.
     return (
-      <button
-        type="button"
-        className={`${box} min-h-11 min-w-11 cursor-pointer border-0 bg-transparent focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-white disabled:cursor-default ${mark === 'selected' ? '' : 'enabled:hover:-translate-y-1 enabled:hover:-rotate-2'}`}
-        style={size}
-        onClick={onClick}
-        disabled={disabled}
-        aria-pressed={mark === 'selected'}
-        aria-label={label}
-      >
-        {inner}
-      </button>
+      <>
+        <button
+          type="button"
+          className={`${box} min-h-11 min-w-11 cursor-pointer border-0 bg-transparent focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-white disabled:cursor-default ${mark === 'selected' ? '' : 'enabled:hover:-translate-y-1 enabled:hover:-rotate-2'}`}
+          style={size}
+          onClick={onClick}
+          disabled={disabled}
+          aria-pressed={mark === 'selected'}
+          aria-label={label}
+          aria-describedby={description ? descId : undefined}
+        >
+          {inner}
+        </button>
+        {description && (
+          <span id={descId} className="sr-only">
+            {description}
+          </span>
+        )}
+      </>
     );
   }
   return (

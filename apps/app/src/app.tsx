@@ -25,7 +25,10 @@ const seed = params.get('seed') ?? undefined;
 // eslint-disable-next-line turbo/no-undeclared-env-vars -- DEV is Vite's build mode, not an environment variable
 const scenario = import.meta.env.DEV ? (params.get('scenario') as ScenarioName | null) : null;
 /** El link del mail venció: lo dice la pantalla de entrar (FR-ACC-01.AC2). */
-if (params.get('error_code') || window.location.hash.includes('error_code=')) window.location.hash = '#/entrar';
+if (params.get('error_code') || window.location.hash.includes('error_code=')) {
+  sessionStorage.setItem('escoba15:linkExpired', '1');
+  window.history.replaceState(null, '', window.location.pathname + '#/entrar');
+}
 
 function Shell() {
   const { progress } = useProgress();
@@ -68,27 +71,10 @@ function Shell() {
   return (
     <div className="felt min-h-dvh font-pixel text-on-felt" lang={s.locale}>
       {screen}
-      <SoundButton t={t} />
-      {s.crt && <div className="pointer-events-none fixed inset-0 z-40 bg-[repeating-linear-gradient(0deg,transparent_0_3px,#0000001a_3px_4px),radial-gradient(ellipse_at_center,transparent_60%,#00000066_100%)]" aria-hidden="true" />}
+      {s.crt && <div data-crt className="pointer-events-none fixed inset-0 z-40 bg-[repeating-linear-gradient(0deg,transparent_0_3px,#0000001a_3px_4px),radial-gradient(ellipse_at_center,transparent_60%,#00000066_100%)]" aria-hidden="true" />}
       {/* eslint-disable-next-line turbo/no-undeclared-env-vars -- DEV is Vite's build mode, not an environment variable */}
       {import.meta.env.DEV && <DevMenu onScenario={(name) => setDev((d) => ({ view: scenarios[name](), n: (d?.n ?? 0) + 1 }))} onStart={() => { setDev(null); go('#/'); }} />}
     </div>
-  );
-}
-
-/** Silenciar en una acción, desde cualquier pantalla (FR-SET-05). */
-function SoundButton({ t }: { t: ReturnType<typeof translator> }) {
-  const { progress, update } = useProgress();
-  const muted = progress.settings.muted;
-  return (
-    <button
-      type="button"
-      aria-pressed={muted}
-      onClick={() => update((p) => ({ ...p, settings: { ...p.settings, muted: !p.settings.muted } }))}
-      className="fixed top-3 right-3 z-50 grid min-h-11 min-w-11 cursor-pointer place-items-center border-0 bg-island px-3 font-label text-xs text-ink pixel-island focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-white max-md:top-auto max-md:right-auto max-md:bottom-3 max-md:left-3"
-    >
-      {muted ? t('sound.off') : t('sound.on')}
-    </button>
   );
 }
 

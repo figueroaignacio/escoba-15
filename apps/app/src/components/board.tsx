@@ -187,7 +187,7 @@ export function Board(p: BoardProps) {
           {!p.inside && !p.loading && !p.banner && table.length > 0 && (
             <div className="flex flex-wrap justify-center gap-3">
               {table.map((c) => (
-                <Card key={cardId(c)} {...c} deck={deck} unit={2} mark={tableMark(c)} label={label(c)} disabled={busy || !pick.picked} onClick={() => pickTable(cardId(c))} />
+                <Card key={cardId(c)} {...c} deck={deck} unit={2} mark={tableMark(c)} label={label(c)} description={tableMark(c) === 'hint' ? t('card.hint') : tableMark(c) === 'rival' ? t('card.rivalTakes', { rival: p.other }) : undefined} disabled={busy || !pick.picked} onClick={() => pickTable(cardId(c))} />
               ))}
             </div>
           )}
@@ -212,6 +212,7 @@ export function Board(p: BoardProps) {
                       mark={pick.picked === cardId(c) ? 'selected' : 'none'}
                       dot={helps.dot && can.includes(cardId(c))}
                       label={label(c)}
+                      description={helps.dot && can.includes(cardId(c)) ? t('card.canCapture') : undefined}
                       disabled={busy}
                       onClick={() => pickHand(cardId(c))}
                     />

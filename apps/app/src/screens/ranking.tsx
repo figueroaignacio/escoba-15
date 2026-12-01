@@ -6,18 +6,12 @@ import { useEffect, useState } from 'react';
 import { Screen } from '../components/parts';
 import type { Translate } from '../i18n';
 import { getBoard, type Account, type BoardRow } from '../lib/account';
-import { baDate } from '../lib/time';
-
-/** El lunes de esta semana en Buenos Aires. */
-function monday(): string {
-  const d = new Date(`${baDate()}T12:00:00Z`);
-  const dow = (d.getUTCDay() + 6) % 7;
-  return new Date(d.getTime() - dow * 86_400_000).toISOString().slice(0, 10);
-}
+import { formatNumber } from '../lib/format';
+import { baDate, baMonday } from '../lib/time';
 
 export function Ranking({ t, account }: { t: Translate; account: Account }) {
   const [tab, setTab] = useState<'daily' | 'weekly'>('daily');
-  const board = tab === 'daily' ? `daily:${baDate()}` : `weekly:${monday()}`;
+  const board = tab === 'daily' ? `daily:${baDate()}` : `weekly:${baMonday()}`;
   const [data, setData] = useState<{ board: string; rows: BoardRow[] | null } | null>(null);
   const rows = data?.board === board ? data.rows : 'loading';
   useEffect(() => {
@@ -53,7 +47,7 @@ export function Ranking({ t, account }: { t: Translate; account: Account }) {
                 <tr key={`${r.rank}-${r.nickname}`} className={`border-t-4 border-well ${r.mine ? 'bg-gold font-bold' : ''}`} aria-current={r.mine ? 'true' : undefined}>
                   <td className="px-1 py-2">{r.rank}</td>
                   <td className="py-2">{r.nickname ?? t('ranking.anonymous')}{r.mine && <span className="sr-only">{t('ranking.you', { n: r.rank })}</span>}</td>
-                  <td className="px-1 py-2 text-right">{r.score.toLocaleString()}</td>
+                  <td className="px-1 py-2 text-right">{formatNumber(r.score, document.documentElement.lang)}</td>
                 </tr>
               ))}
             </tbody>

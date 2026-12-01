@@ -18,7 +18,7 @@ export function Settings({ t, account }: { t: Translate; account: Account }) {
   return (
     <Screen t={t} title={t('settings.title')} wide>
       <div className="grid gap-7 lg:grid-cols-2">
-        <Island className="flex flex-col p-6">
+        <Island className="flex flex-col self-start p-6">
           <h2 className="m-0 mb-3 font-label text-xs font-normal text-muted">{t('settings.helps')}</h2>
           <Toggle label={t('settings.dot')} hint={t('settings.dotHint')} checked={s.dot} onChange={(v) => set('dot', v)} />
           <Toggle label={t('settings.bar')} hint={t('settings.barHint')} checked={s.bar} onChange={(v) => set('bar', v)} />

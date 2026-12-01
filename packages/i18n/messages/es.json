@@ -355,5 +355,10 @@
   "error.SUM_NOT_15": "No suma 15",
   "error.CARD_NOT_IN_HAND": "Esa carta no está en la mano",
   "error.CARD_NOT_ON_TABLE": "Esa carta no está en la mesa",
-  "error.INVALID_GAME": "Ese juego no es válido"
+  "error.INVALID_GAME": "Ese juego no es válido",
+  "home.atFair": "Estás en la feria",
+  "home.atFairLine": "Le ganaste a {rival}. Tenés $ {money} para gastar antes de enfrentar a {next}.",
+  "card.canCapture": "Puede levantar algo",
+  "card.hint": "Entra en una suma de 15",
+  "card.rivalTakes": "Se la lleva {rival}"
 }

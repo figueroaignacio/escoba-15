@@ -17,7 +17,7 @@ const tones: Record<PillTone, string> = {
  * `quiet` para lo secundario, `ink` para el resto. Una pantalla tiene a lo sumo una acción `gold`.
  */
 const base =
-  'pixel-pill inline-flex min-h-12 items-center justify-center gap-2.5 border-0 px-6 font-pixel text-lg leading-none font-medium no-underline focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-white';
+  'pixel-pill inline-flex min-h-12 items-center justify-center gap-2.5 border-0 px-6 py-2 text-center font-pixel text-lg leading-none font-medium no-underline focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-white';
 
 export function Pill({ tone = 'ink', className = '', type = 'button', ...rest }: ButtonHTMLAttributes<HTMLButtonElement> & { tone?: PillTone }) {
   return (

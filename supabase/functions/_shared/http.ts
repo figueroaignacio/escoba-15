@@ -24,14 +24,6 @@ export async function userOf(req: Request): Promise<{ user: User; nickname: stri
   return { user: data.user, nickname: profile.nickname };
 }
 
-/** YYYY-MM-DD en Buenos Aires (UTC−3). */
-export const baDate = (d = new Date()) => new Date(d.getTime() - 3 * 3_600_000).toISOString().slice(0, 10);
-
-/** El lunes de la semana de Buenos Aires, para el ranking semanal (FR-RNK-01). */
-export function baMonday(d = new Date()): string {
-  const ba = new Date(d.getTime() - 3 * 3_600_000);
-  const dow = (ba.getUTCDay() + 6) % 7;
-  return new Date(ba.getTime() - dow * 86_400_000).toISOString().slice(0, 10);
-}
+export { baDate, baMonday } from './time.ts';
 
 export const randomSeed = () => Array.from(crypto.getRandomValues(new Uint8Array(12)), (b) => b.toString(16).padStart(2, '0')).join('');

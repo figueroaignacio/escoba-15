@@ -2,7 +2,7 @@
 title: El motor del juego
 description: ARCH-02 · Cómo está hecho packages/game, cómo se prueba y cómo falla
 owner: Nacho
-version: "1.1"
+version: "1.2"
 updated: "2026-12-01"
 ---
 
@@ -26,6 +26,7 @@ la app lo lee desde su fuente, por subpath.
 | `@escoba15/game/score` | El puntaje de una levantada por [`RULE-08`](../rules/game.md#rule-08): fichas × multi con la regla del barrio o del día y las cábalas | `FR-RUN-03`, `FR-DLY-03`, `FR-VRS-07` |
 | `@escoba15/game/run` | La corrida: rondas, metas, cobro, feria, compras y el resultado, como acciones sobre un estado que se rehace desde `{ seed, deck, actions[] }` | `FR-RUN-01` a `FR-RUN-11`, `NFR-RUN-01` |
 | `@escoba15/game/daily` | La semilla y la regla del día, y el juego del desafío con su puntaje | `FR-DLY-01` a `FR-DLY-05` |
+| `@escoba15/game/calendar` | El día y la semana en Buenos Aires, con aritmética pura: lo usan la app, el servidor y los tests | `FR-DLY-01`, `FR-RNK-01` |
 | `@escoba15/game/match` | La partida entre dos: juegos sucesivos, el que reparte alternado, los puntos de `RULE-07` o las cábalas elegidas | `FR-VRS-06`, `FR-VRS-07` |
 
 El estado es serializable a JSON y se guarda como `{ seed, moves[] }`: con eso se rehace entero.

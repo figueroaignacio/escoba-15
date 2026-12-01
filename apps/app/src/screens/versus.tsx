@@ -306,6 +306,7 @@ export function MatchOnline({ t, id, account }: { t: Translate; id: string; acco
   const [code] = useState<string | null>(() => sessionStorage.getItem(`escoba15:code:${id}`));
   const [leaving, setLeaving] = useState(false);
   const version = useRef(-1);
+  const channelRef = useRef<ReturnType<typeof supabase.channel> | null>(null);
 
   const call = useCallback(async (body: Record<string, unknown>) => {
     const { data, error: err } = await supabase.functions.invoke('match', { body: { id, ...body } });
@@ -333,7 +334,10 @@ export function MatchOnline({ t, id, account }: { t: Translate; id: string; acco
     const channel = supabase
       .channel(`match:${id}`)
       .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'matches', filter: `id=eq.${id}` }, () => void refresh())
+      // El aviso directo del otro jugador: "jugué", sin cartas (SEC-03). Es más rápido que esperar el cambio en la base.
+      .on('broadcast', { event: 'moved' }, () => void refresh())
       .subscribe();
+    channelRef.current = channel;
     // El latido: cada 10 s; el servidor abandona la partida si el otro no late hace 60 s (FR-VRS-08).
     const beat = window.setInterval(() => void refresh(), 10_000);
     return () => {
@@ -367,7 +371,7 @@ export function MatchOnline({ t, id, account }: { t: Translate; id: string; acco
     );
   }
 
-  if (v.drafting) return <Draft t={t} pool={v.pool} mine={v.picks.me} theirs={v.picks.other} who={v.names.me} onPick={async (c) => { const d = await call({ action: 'pick', charm: c }); if (d) setV(d); }} />;
+  if (v.drafting) return <Draft t={t} pool={v.pool} mine={v.picks.me} theirs={v.picks.other} who={v.names.me} onPick={async (c) => { const d = await call({ action: 'pick', charm: c }); if (d) { setV(d); void channelRef.current?.send({ type: 'broadcast', event: 'moved', payload: { version: d.version } }); } }} />;
 
   const game = maskedGame(v);
   const over = v.status === 'finished' || v.status === 'abandoned';
@@ -380,6 +384,7 @@ export function MatchOnline({ t, id, account }: { t: Translate; id: string; acco
     if (d) {
       version.current = d.version;
       setV(d);
+      void channelRef.current?.send({ type: 'broadcast', event: 'moved', payload: { version: d.version } });
     }
   };
 

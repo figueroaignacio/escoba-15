@@ -9,7 +9,7 @@ import { join, relative, sep } from 'node:path';
 import { ROOT, green, red } from './lib.mjs';
 
 const DIRS = ['packages/game/test', 'apps/app/e2e'];
-const TEST = /\.(test|spec)\.ts$|fixtures\.ts$/;
+const TEST = /\.(test|spec)\.ts$|(fixtures|helpers|server)\.ts$/;
 const files = [];
 const walk = (dir) => { for (const n of readdirSync(dir)) { const f = join(dir, n); statSync(f).isDirectory() ? walk(f) : TEST.test(n) && files.push(f); } };
 for (const d of DIRS) if (existsSync(join(ROOT, d))) walk(join(ROOT, d));

@@ -45,7 +45,11 @@ export function ProfileForm({ t, initial, submitLabel, onSubmit }: { t: Translat
 export function Login({ t, account }: { t: Translate; account: Account }) {
   const [email, setEmail] = useState('');
   const [state, setState] = useState<'idle' | 'sent' | string>('idle');
-  const expired = new URLSearchParams(window.location.search).get('error_code') === 'otp_expired' || window.location.hash.includes('error_code=otp_expired');
+  const [expired] = useState(() => {
+    const on = sessionStorage.getItem('escoba15:linkExpired') === '1';
+    sessionStorage.removeItem('escoba15:linkExpired');
+    return on;
+  });
 
   const firstTime = account.session && !account.profile;
   return (

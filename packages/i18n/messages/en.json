@@ -355,5 +355,10 @@
   "error.SUM_NOT_15": "It doesn't add up to 15",
   "error.CARD_NOT_IN_HAND": "That card isn't in hand",
   "error.CARD_NOT_ON_TABLE": "That card isn't on the table",
-  "error.INVALID_GAME": "That game is not valid"
+  "error.INVALID_GAME": "That game is not valid",
+  "home.atFair": "You're at the fair",
+  "home.atFairLine": "You beat {rival}. You have ${money} to spend before facing {next}.",
+  "card.canCapture": "Can capture something",
+  "card.hint": "Fits a sum of 15",
+  "card.rivalTakes": "{rival} takes it"
 }

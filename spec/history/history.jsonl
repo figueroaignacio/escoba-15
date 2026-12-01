@@ -86,3 +86,5 @@
 {"path": "decisions/ADR-08-realtime-match.md", "version": "1.0", "date": "2026-12-01", "change": "CHG-002", "story": null, "stage": "architect", "summary": "Escrito: La partida online avisa por Realtime y cada lado pide su vista"}
 {"path": "decisions/ADR-09-synth-audio.md", "version": "1.0", "date": "2026-12-01", "change": "CHG-002", "story": null, "stage": "architect", "summary": "Escrito: Música y efectos sintetizados con Web Audio"}
 {"path": "decisions/ADR-10-hash-routes-progress.md", "version": "1.0", "date": "2026-12-01", "change": "CHG-002", "story": null, "stage": "architect", "summary": "Escrito: Rutas en el hash y el progreso con versión"}
+{"path": "decisions/ADR-08-realtime-match.md", "version": "1.1", "date": "2026-12-01", "change": "CHG-002", "story": null, "stage": "build", "summary": "Suma el aviso broadcast de quien juega, además de postgres_changes"}
+{"path": "foundations/architecture/game-engine.md", "version": "1.2", "date": "2026-12-01", "change": "CHG-002", "story": null, "stage": "build", "summary": "Suma calendar, el día y la semana en Buenos Aires"}

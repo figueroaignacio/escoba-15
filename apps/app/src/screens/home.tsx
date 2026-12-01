@@ -4,6 +4,7 @@ import { dailyTwist } from '@escoba15/game/daily';
 import { cardId, value } from '@escoba15/game/deck';
 import { RIVALS } from '@escoba15/game/run';
 import { CHARMS } from '@escoba15/game/score';
+import { SoundToggle } from '../components/parts';
 import { Card } from '@escoba15/ui/card';
 import { Island, Well } from '@escoba15/ui/island';
 import { Pill, PillLink } from '@escoba15/ui/pill';
@@ -13,6 +14,7 @@ import { useProgress } from '../lib/progress';
 import { abandonRun, useCurrentRun } from '../lib/run-store';
 import { Confirm } from '../components/confirm';
 import { useState } from 'react';
+import { formatNumber } from '../lib/format';
 import { go } from '../lib/route';
 import { baDate } from '../lib/time';
 
@@ -55,7 +57,10 @@ export function Home({ t, account }: { t: Translate; account: Account }) {
             </span>
           </a>
         ) : (
-          <PillLink href="#/entrar" tone="quiet">{t('home.signIn')}</PillLink>
+          <span className="flex items-center gap-3">
+            <SoundToggle t={t} />
+            <PillLink href="#/entrar" tone="quiet">{t('home.signIn')}</PillLink>
+          </span>
         )}
       </header>
 
@@ -73,14 +78,14 @@ export function Home({ t, account }: { t: Translate; account: Account }) {
       )}
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
-        <Island className="flex flex-col gap-5 p-6 md:p-7">
+        <Island className="flex flex-col gap-5 self-start p-6 md:p-7">
           {run && run.status === 'in_progress' ? (
             <>
               <div className="flex flex-col gap-1.5">
                 <p className="m-0 font-label text-xs text-muted">{t('home.runInProgress')}</p>
-                <h2 className="m-0 text-[clamp(28px,5vw,40px)] leading-tight font-bold">{t('home.youreIn', { barrio: RIVALS[run.round - 1]!.neighborhood })}</h2>
+                <h2 className="m-0 text-[clamp(28px,5vw,40px)] leading-tight font-bold">{run.phase === 'fair' ? t('home.atFair') : t('home.youreIn', { barrio: RIVALS[run.round - 1]!.neighborhood })}</h2>
                 <p className="m-0 text-[17px] text-[#3d3a30]">
-                  {t('home.runLine', {
+                  {run.phase === 'fair' ? t('home.atFairLine', { rival: RIVALS[run.round - 1]!.name, next: RIVALS[run.round]!.name, money: run.money }) : t('home.runLine', {
                     n: run.round,
                     rival: RIVALS[run.round - 1]!.name,
                     points: Math.max(0, run.rounds[run.round - 1]!.target - run.rounds[run.round - 1]!.score),
@@ -159,7 +164,7 @@ export function Home({ t, account }: { t: Translate; account: Account }) {
       <dl className="m-0 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
         {[
           ['home.runsWon', st.runsWon, ''],
-          ['home.bestRun', st.bestRun.toLocaleString(progress.settings.locale), ''],
+          ['home.bestRun', formatNumber(st.bestRun, progress.settings.locale), ''],
           ['home.escobas', st.escobas, 'text-[#b07a10]'],
           ['home.streak', st.streak, 'text-[#c8362e]'],
         ].map(([k, v, c]) => (

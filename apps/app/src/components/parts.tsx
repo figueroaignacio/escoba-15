@@ -4,17 +4,37 @@ import { tally } from '@escoba15/game/state';
 import { Island, Well } from '@escoba15/ui/island';
 import type { ReactNode } from 'react';
 import type { Translate } from '../i18n';
+import { useProgress } from '../lib/progress';
+
+/** Silenciar en una acción, desde la mesa y desde cada pantalla (FR-SET-05). */
+export function SoundToggle({ t, className = '' }: { t: Translate; className?: string }) {
+  const { progress, update } = useProgress();
+  const muted = progress.settings.muted;
+  return (
+    <button
+      type="button"
+      aria-pressed={muted}
+      onClick={() => update((p) => ({ ...p, settings: { ...p.settings, muted: !p.settings.muted } }))}
+      className={`min-h-11 min-w-11 cursor-pointer border-0 bg-well px-3 font-label text-xs text-ink pixel-well focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ink ${className}`}
+    >
+      {muted ? t('sound.off') : t('sound.on')}
+    </button>
+  );
+}
 
 /** Una pantalla que no es la mesa: volver, el título y su contenido. */
 export function Screen({ t, title, back = '#/', children, wide }: { t: Translate; title: string; back?: string | null; children: ReactNode; wide?: boolean }) {
   return (
     <main className={`mx-auto flex min-h-dvh flex-col gap-6 px-4 py-6 md:px-8 md:py-10 ${wide ? 'max-w-6xl' : 'max-w-4xl'}`}>
       <header className="flex flex-col gap-2">
-        {back !== null && (
+        <div className="flex min-h-11 items-center justify-between gap-3">
+        {back !== null ? (
           <a href={back} className="inline-flex min-h-11 w-fit items-center text-[15px] text-on-felt-muted underline-offset-4 hover:underline">
             ← {t('nav.back')}
           </a>
-        )}
+        ) : <span />}
+          <SoundToggle t={t} />
+        </div>
         <h1 className="pixel-title m-0 text-[clamp(32px,7vw,48px)] leading-tight font-bold">{title}</h1>
       </header>
       {children}
@@ -49,6 +69,7 @@ export function Scoreboard({ t, game, me = 'player', title, name, sub, children 
       </div>
       {children}
       <p className="m-0 text-[13px] leading-snug text-muted max-md:hidden">{t('game.keys')}</p>
+      <SoundToggle t={t} className="self-start" />
     </>
   );
 }

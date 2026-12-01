@@ -12,11 +12,12 @@ import { Scoreboard, Screen, Stat } from '../components/parts';
 import type { Translate } from '../i18n';
 import { audio } from '../lib/audio';
 import { rivalPause, useProgress } from '../lib/progress';
+import { formatNumber } from '../lib/format';
 import { go } from '../lib/route';
 import { countRun, replay } from '../lib/run-store';
 import { SWEEP_PAUSE_MS } from './free-game';
 
-const fmt = (n: number, locale: string) => n.toLocaleString(locale);
+const fmt = formatNumber;
 
 export function RunScreen({ t }: { t: Translate }) {
   const { progress, update } = useProgress();
@@ -135,8 +136,8 @@ export function RunScreen({ t }: { t: Translate }) {
         above={charmRow}
         aside={
           <Scoreboard t={t} game={s.game} title={t('run.rivalOf', { n: s.round })} name={rival.name} sub={rival.neighborhood}>
-            <div className="flex flex-col gap-1.5">
-              <div className="flex justify-between text-[15px]">
+            <div className="flex flex-col gap-1.5 max-md:w-full">
+              <div className="flex justify-between gap-2 text-[15px]">
                 <span>{t('home.roundScore')}</span>
                 <span className="font-bold">{fmt(round.score, settings.locale)} / {fmt(round.target, settings.locale)}</span>
               </div>
@@ -144,7 +145,7 @@ export function RunScreen({ t }: { t: Translate }) {
                 <div className="h-full bg-gold" style={{ width: `${Math.min(100, (round.score / round.target) * 100)}%` }} />
               </div>
             </div>
-            <Well className="flex flex-col items-center gap-1 p-2.5">
+            <Well className="flex flex-col items-center gap-1 p-2.5 max-md:w-full">
               <div className="flex items-center gap-2 text-2xl font-bold">
                 <span className="bg-chips px-2 text-chips-ink">{last?.chips ?? 0}</span>
                 <span className="text-mult">×</span>
@@ -181,7 +182,7 @@ function Route({ t, s, onPlay, onAbandon }: { t: Translate; s: RunState; onPlay:
     <Screen t={t} title={t('run.route')} wide>
       <p className="m-0 -mt-3 font-label text-xs text-gold">{t('run.routeSub', { money: s.money })}</p>
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px]">
-        <Island className="p-4">
+        <Island className="self-start p-4">
           <ol className="m-0 grid list-none grid-cols-2 gap-6 bg-well p-6 pixel-well sm:grid-cols-4" aria-label={t('run.route')}>
             {RIVALS.map((r) => {
               const beaten = s.rounds[r.order - 1]?.status === 'target_reached';

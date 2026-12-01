@@ -18,9 +18,10 @@ if (process.argv.includes('--check')) {
   }
   console.log(green('✓ Las funciones usan el motor de packages/game.'));
 } else {
-  rmSync(to, { recursive: true, force: true });
+  // Copia encima y después saca lo que sobra: el runtime que sirve las funciones nunca ve la carpeta vacía.
   mkdirSync(to, { recursive: true });
   cpSync(from, to, { recursive: true });
+  for (const f of readdirSync(to)) if (!existsSync(join(from, f))) rmSync(join(to, f), { force: true });
   // Con SELinux activo (Fedora), los contenedores solo leen archivos con la etiqueta container_file_t.
   try {
     if (execFileSync('getenforce', { encoding: 'utf8' }).trim() === 'Enforcing') execFileSync('chcon', ['-Rt', 'container_file_t', join(ROOT, 'supabase/functions')]);

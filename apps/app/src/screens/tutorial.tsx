@@ -139,7 +139,7 @@ export function Tutorial({ t }: { t: Translate }) {
         <Island className="flex flex-col gap-3 p-4 md:flex-row md:items-center md:justify-between" aria-live="polite">
           <div className="flex flex-col gap-1">
             <p className="m-0 font-label text-xs text-muted">{t('tutorial.stepN', { n: step + 1, total: STEPS.length })}</p>
-            <p className="m-0 text-lg font-bold">{message}</p>
+            <p className="m-0 text-lg font-bold">{retry ? `${t('tutorial.notThat')} ${message}` : message}</p>
           </div>
           <div className="flex flex-wrap gap-2.5">
             {S.next && <Pill tone="gold" onClick={() => goTo(step + 1, game)}>{t('tutorial.next')}</Pill>}
