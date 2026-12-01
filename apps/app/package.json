@@ -14,6 +14,7 @@
     "@escoba15/game": "workspace:*",
     "@escoba15/i18n": "workspace:*",
     "@escoba15/ui": "workspace:*",
+    "@supabase/supabase-js": "^2.120.0",
     "react": "catalog:",
     "react-dom": "catalog:"
   },

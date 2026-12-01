@@ -1,20 +1,14 @@
-import type { Locale } from '@escoba15/i18n/locales';
 import type { DeckStyle } from '@escoba15/ui/card';
+import { useProgress } from './lib/progress';
 import { scenarios, type ScenarioName } from './seam';
-
-interface Props {
-  locale: Locale;
-  deck: DeckStyle;
-  onLocale: (l: Locale) => void;
-  onDeck: (d: DeckStyle) => void;
-  onScenario: (s: ScenarioName) => void;
-  onStart: () => void;
-}
 
 const select = 'min-h-11 w-full border-0 bg-well px-2 font-pixel text-base text-ink pixel-well';
 
-/** El menú de desarrollo: cada estado del inventario a un clic. Solo existe con `pnpm dev`. */
-export function DevMenu({ locale, deck, onLocale, onDeck, onScenario, onStart }: Props) {
+/** El menú de desarrollo: cada estado de la mesa a un clic. Solo existe con `pnpm dev`. */
+export function DevMenu({ onScenario, onStart }: { onScenario: (s: ScenarioName) => void; onStart: () => void }) {
+  const { progress, update } = useProgress();
+  const set = (patch: Partial<{ deck: DeckStyle; locale: 'es' | 'en' }>) =>
+    update((p) => ({ ...p, deck: patch.deck ?? p.deck, settings: { ...p.settings, locale: patch.locale ?? p.settings.locale } }));
   return (
     <details className="pixel-island fixed right-3 bottom-3 z-50 w-60 bg-island p-3 text-ink">
       <summary className="cursor-pointer font-label text-xs">Menú de diseño</summary>
@@ -35,7 +29,7 @@ export function DevMenu({ locale, deck, onLocale, onDeck, onScenario, onStart }:
         </label>
         <label className="grid gap-1">
           Baraja
-          <select className={select} value={deck} onChange={(e) => onDeck(e.target.value as DeckStyle)}>
+          <select className={select} value={progress.deck} onChange={(e) => set({ deck: e.target.value as DeckStyle })}>
             <option value="classic">Clásica</option>
             <option value="fileteado">Fileteado</option>
             <option value="bodegon">Bodegón</option>
@@ -43,7 +37,7 @@ export function DevMenu({ locale, deck, onLocale, onDeck, onScenario, onStart }:
         </label>
         <label className="grid gap-1">
           Idioma
-          <select className={select} value={locale} onChange={(e) => onLocale(e.target.value as Locale)}>
+          <select className={select} value={progress.settings.locale} onChange={(e) => set({ locale: e.target.value as 'es' | 'en' })}>
             <option value="es">Español</option>
             <option value="en">English</option>
           </select>
