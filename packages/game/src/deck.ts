@@ -1,5 +1,5 @@
 // @spec NFR-GAM-01
-// Las 40 cartas (ENT-01) y el mezclado. Contrato vacío: lo llena `build`.
+// Las 40 cartas (ENT-01) y el mezclado Fisher-Yates con el generador (ARCH-02).
 
 export type Suit = 'gold' | 'cup' | 'sword' | 'club';
 export type Rank = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 10 | 11 | 12;
@@ -15,24 +15,25 @@ export const SUITS: readonly Suit[] = ['gold', 'cup', 'sword', 'club'];
 export const RANKS: readonly Rank[] = [1, 2, 3, 4, 5, 6, 7, 10, 11, 12];
 
 export function cardId(card: Card): CardId {
-  void card;
-  throw new Error('not implemented');
+  return `${card.suit}-${card.rank}`;
 }
 
-/** Lo que vale para sumar 15 (RULE-01). */
+/** Lo que vale para sumar 15 (RULE-01): el número hasta 7; sota 8, caballo 9, rey 10. */
 export function value(card: Card): number {
-  void card;
-  throw new Error('not implemented');
+  return card.rank <= 7 ? card.rank : card.rank - 2;
 }
 
 /** Las 40 cartas, en orden: palo por palo, de 1 a rey. */
 export function fullDeck(): Card[] {
-  throw new Error('not implemented');
+  return SUITS.flatMap((suit) => RANKS.map((rank) => ({ suit, rank })));
 }
 
 /** Fisher-Yates con el generador dado; no cambia `items`. */
 export function shuffle<T>(items: readonly T[], next: () => number): T[] {
-  void items;
-  void next;
-  throw new Error('not implemented');
+  const out = [...items];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(next() * (i + 1));
+    [out[i], out[j]] = [out[j]!, out[i]!];
+  }
+  return out;
 }
