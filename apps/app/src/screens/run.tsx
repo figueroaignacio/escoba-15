@@ -29,7 +29,7 @@ export function RunScreen({ t }: { t: Translate }) {
   const settings = progress.settings;
 
   useEffect(() => {
-    if (!s) go('/nueva-corrida');
+    if (!s) go('/new-run');
   }, [s, go]);
 
   /** Guarda las acciones, y al terminar suma estadísticas y desbloqueos una vez. */
@@ -100,7 +100,7 @@ export function RunScreen({ t }: { t: Translate }) {
 
   if (s.phase === 'route') return <Route t={t} s={s} onPlay={() => act({ type: 'play' })} onAbandon={() => act({ type: 'abandon' })} />;
   if (s.phase === 'fair') return <Fair t={t} s={s} error={error} act={act} />;
-  if (s.phase === 'over') return <Result t={t} s={s} onAgain={() => { update((p) => ({ ...p, run: null })); go('/nueva-corrida'); }} onHome={() => { update((p) => ({ ...p, run: null })); go('/'); }} />;
+  if (s.phase === 'over') return <Result t={t} s={s} onAgain={() => { update((p) => ({ ...p, run: null })); go('/new-run'); }} onHome={() => { update((p) => ({ ...p, run: null })); go('/'); }} />;
 
   const last = s.last?.capture?.side === 'player' ? s.last.capture : null;
   const charmRow = (

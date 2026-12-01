@@ -27,10 +27,10 @@ const scenario = import.meta.env.DEV ? (params.get('scenario') as ScenarioName |
 /** El link del mail venció: lo dice la pantalla de entrar (FR-ACC-01.AC2). */
 if (params.get('error_code') || window.location.hash.includes('error_code=')) {
   sessionStorage.setItem('escoba15:linkExpired', '1');
-  window.history.replaceState(null, '', '/entrar');
+  window.history.replaceState(null, '', '/sign-in');
 }
 
-/** La partida libre: cada visita a /libre reparte un juego nuevo (FR-GAM-10). */
+/** La partida libre: cada visita a /play reparte un juego nuevo (FR-GAM-10). */
 function FreeRoute({ t }: { t: Translate }) {
   const location = useLocation();
   const go = useNavigate();
@@ -78,20 +78,20 @@ function Shell() {
       ) : (
         <Routes>
           <Route path="/" element={firstTime ? <Login t={t} account={account} /> : <Home t={t} account={account} />} />
-          <Route path="/libre" element={<FreeRoute t={t} />} />
+          <Route path="/play" element={<FreeRoute t={t} />} />
           <Route path="/tutorial" element={<Tutorial t={t} />} />
-          <Route path="/nueva-corrida" element={<NewRun t={t} account={account} />} />
-          <Route path="/corrida" element={<RunScreen t={t} />} />
-          <Route path="/desafio" element={<Daily t={t} account={account} />} />
-          <Route path="/barajas" element={<Decks t={t} tab="decks" />} />
-          <Route path="/cabalas" element={<Decks t={t} tab="charms" />} />
-          <Route path="/ajustes" element={<Settings t={t} account={account} />} />
-          <Route path="/entrar" element={<Login t={t} account={account} />} />
+          <Route path="/new-run" element={<NewRun t={t} account={account} />} />
+          <Route path="/run" element={<RunScreen t={t} />} />
+          <Route path="/daily" element={<Daily t={t} account={account} />} />
+          <Route path="/decks" element={<Decks t={t} tab="decks" />} />
+          <Route path="/charms" element={<Decks t={t} tab="charms" />} />
+          <Route path="/settings" element={<Settings t={t} account={account} />} />
+          <Route path="/sign-in" element={<Login t={t} account={account} />} />
           <Route path="/ranking" element={<Ranking t={t} account={account} />} />
-          <Route path="/dos" element={<VersusMenu t={t} account={account} />} />
-          <Route path="/dos-aca" element={<VersusLocal t={t} />} />
-          <Route path="/partida/:id" element={<MatchRoute t={t} account={account} />} />
-          <Route path="/unirse/:code" element={<JoinRoute t={t} account={account} />} />
+          <Route path="/versus" element={<VersusMenu t={t} account={account} />} />
+          <Route path="/versus/local" element={<VersusLocal t={t} />} />
+          <Route path="/match/:id" element={<MatchRoute t={t} account={account} />} />
+          <Route path="/join/:code" element={<JoinRoute t={t} account={account} />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       )}

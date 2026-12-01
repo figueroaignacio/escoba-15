@@ -111,8 +111,8 @@ export function Tutorial({ t }: { t: Translate }) {
       <main className="mx-auto flex min-h-dvh max-w-2xl flex-col items-center justify-center gap-6 px-5 text-center">
         <h1 className="pixel-title m-0 text-[clamp(40px,9vw,64px)] font-bold">{t('tutorial.done')}</h1>
         <div className="flex flex-wrap justify-center gap-3">
-          <PillLink to="/nueva-corrida" tone="gold">{t('tutorial.playRun')}</PillLink>
-          <PillLink to="/libre" tone="quiet">{t('tutorial.playFree')}</PillLink>
+          <PillLink to="/new-run" tone="gold">{t('tutorial.playRun')}</PillLink>
+          <PillLink to="/play" tone="quiet">{t('tutorial.playFree')}</PillLink>
         </div>
       </main>
     );

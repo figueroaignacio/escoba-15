@@ -71,7 +71,7 @@ function AccountPanel({ t, account }: { t: Translate; account: Account }) {
       <Island className="flex flex-col gap-3 p-6">
         <h2 className="m-0 font-label text-xs font-normal text-muted">{t('settings.account')}</h2>
         <p className="m-0 text-base">{t('account.guestLead')}</p>
-        <PillLink to="/entrar">{t('home.signIn')}</PillLink>
+        <PillLink to="/sign-in">{t('home.signIn')}</PillLink>
       </Island>
     );
   }

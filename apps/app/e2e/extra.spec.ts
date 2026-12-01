@@ -35,7 +35,7 @@ test('FR-RUN-12.AC1 · compartir el resultado lo comparte como texto', async ({ 
     Object.defineProperty(navigator, 'share', { value: async (d: { text: string }) => void (window as unknown as { shared: string[] }).shared.push(d.text) });
   });
   const l = runLost();
-  await openWith(page, '/corrida', progress({ run: { seed: l.seed, deck: 'classic', actions: l.actions, ranked: false } }));
+  await openWith(page, '/run', progress({ run: { seed: l.seed, deck: 'classic', actions: l.actions, ranked: false } }));
   await page.getByRole('button', { name: 'Compartir corrida' }).click();
   await expect(page.getByRole('button', { name: '¡Listo!' })).toBeVisible();
   const shared = await page.evaluate(() => (window as unknown as { shared: string[] }).shared);

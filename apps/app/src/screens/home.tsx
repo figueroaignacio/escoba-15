@@ -48,7 +48,7 @@ export function Home({ t, account }: { t: Translate; account: Account }) {
           ESCOBA<span className="text-gold"> 15</span>
         </h1>
         {account.profile ? (
-          <Link to="/ajustes" className="flex min-h-11 items-center gap-3 bg-island py-2 pr-4 pl-2 text-ink no-underline pixel-island">
+          <Link to="/settings" className="flex min-h-11 items-center gap-3 bg-island py-2 pr-4 pl-2 text-ink no-underline pixel-island">
             <span className="grid size-9 place-items-center bg-mult-deep text-[15px] font-bold text-white" aria-hidden="true">
               {account.profile.nickname.slice(0, 2).toUpperCase()}
             </span>
@@ -60,7 +60,7 @@ export function Home({ t, account }: { t: Translate; account: Account }) {
         ) : (
           <span className="flex items-center gap-3">
             <SoundToggle t={t} />
-            <PillLink to="/entrar" tone="quiet">{t('home.signIn')}</PillLink>
+            <PillLink to="/sign-in" tone="quiet">{t('home.signIn')}</PillLink>
           </span>
         )}
       </header>
@@ -124,7 +124,7 @@ export function Home({ t, account }: { t: Translate; account: Account }) {
                 </div>
               </div>
               <div className="mt-auto flex flex-wrap gap-3.5">
-                <PillLink to="/corrida" className="px-9">{t('home.continue')}</PillLink>
+                <PillLink to="/run" className="px-9">{t('home.continue')}</PillLink>
                 <Pill tone="quiet" onClick={() => setAbandoning(true)}>{t('home.abandon')}</Pill>
                 {abandoning && (
                   <Confirm t={t} title={t('run.abandonTitle')} body={t('run.abandonBody')} confirm={t('home.abandon')} onCancel={() => setAbandoning(false)} onConfirm={() => { update((p) => abandonRun(p)); setAbandoning(false); }} />
@@ -139,8 +139,8 @@ export function Home({ t, account }: { t: Translate; account: Account }) {
                 <p className="m-0 text-[17px] text-[#3d3a30]">{t('home.startLead')}</p>
               </div>
               <div className="mt-auto flex flex-wrap gap-3.5">
-                <PillLink to="/nueva-corrida" tone="gold" className="px-9">{t('home.newRun')}</PillLink>
-                <Pill tone="quiet" onClick={() => go('/libre')}>{t('start.play')}</Pill>
+                <PillLink to="/new-run" tone="gold" className="px-9">{t('home.newRun')}</PillLink>
+                <Pill tone="quiet" onClick={() => go('/play')}>{t('start.play')}</Pill>
               </div>
             </>
           )}
@@ -149,15 +149,15 @@ export function Home({ t, account }: { t: Translate; account: Account }) {
         <Island className="flex flex-col gap-3.5 p-6">
           <p className="m-0 font-label text-xs text-muted">{t('home.menu')}</p>
           <nav className="flex flex-col gap-3.5" aria-label={t('home.menu')}>
-            <MenuLink to="/nueva-corrida" title={t('home.newRun')} sub={t('home.newRunSub')} />
-            <MenuLink to="/desafio" title={t('daily.title')} sub={t('daily.today', { rule: t(`twist.${twist}`) })} badge={progress.daily?.date === today ? undefined : t('home.new')} />
-            <MenuLink to="/libre" title={t('start.play')} sub={t('start.rival', { rival: 'Tano Ricci', neighborhood: 'Boedo' })} />
-            <MenuLink to="/dos" title={t('versus.title')} sub={t('versus.sub')} />
+            <MenuLink to="/new-run" title={t('home.newRun')} sub={t('home.newRunSub')} />
+            <MenuLink to="/daily" title={t('daily.title')} sub={t('daily.today', { rule: t(`twist.${twist}`) })} badge={progress.daily?.date === today ? undefined : t('home.new')} />
+            <MenuLink to="/play" title={t('start.play')} sub={t('start.rival', { rival: 'Tano Ricci', neighborhood: 'Boedo' })} />
+            <MenuLink to="/versus" title={t('versus.title')} sub={t('versus.sub')} />
             <MenuLink to="/tutorial" title={t('tutorial.learn')} sub={progress.tutorialDone ? t('tutorial.again') : t('tutorial.offerLead')} />
-            <MenuLink to="/barajas" title={t('decks.title')} sub={t('decks.unlocked', { n: progress.decks.length })} />
-            <MenuLink to="/cabalas" title={t('charms.title')} sub={t('charms.found', { n: progress.charmsSeen.length, total: CHARMS.length })} />
+            <MenuLink to="/decks" title={t('decks.title')} sub={t('decks.unlocked', { n: progress.decks.length })} />
+            <MenuLink to="/charms" title={t('charms.title')} sub={t('charms.found', { n: progress.charmsSeen.length, total: CHARMS.length })} />
             <MenuLink to="/ranking" title={t('ranking.title')} sub={t('ranking.sub')} />
-            <MenuLink to="/ajustes" title={t('settings.title')} sub={t('settings.sub')} />
+            <MenuLink to="/settings" title={t('settings.title')} sub={t('settings.sub')} />
           </nav>
         </Island>
       </div>

@@ -56,7 +56,7 @@ export function Ranking({ t, account }: { t: Translate; account: Account }) {
       {!account.profile && (
         <Island className="flex flex-wrap items-center justify-between gap-3 p-5">
           <p className="m-0 text-base">{t('ranking.guest')}</p>
-          <PillLink to="/entrar" tone="gold">{t('home.signIn')}</PillLink>
+          <PillLink to="/sign-in" tone="gold">{t('home.signIn')}</PillLink>
         </Island>
       )}
     </Screen>

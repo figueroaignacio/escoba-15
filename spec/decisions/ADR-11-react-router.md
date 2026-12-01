@@ -2,7 +2,7 @@
 title: "ADR-11 · Las pantallas son rutas de React Router"
 description: React Router en modo declarativo, con paths reales; reemplaza las rutas en el hash de ADR-10
 owner: Nacho
-version: "1.0"
+version: "1.1"
 updated: "2026-12-01"
 ---
 
@@ -12,7 +12,7 @@ updated: "2026-12-01"
 
 | Option | Cost | Risk | Meets |
 |---|---|---|---|
-| **React Router 8 en modo declarativo: `BrowserRouter`, `Routes`, `Link` y `useNavigate`; paths reales (`/corrida`, `/unirse/ABC123`)** | Bajo: una dependencia y un `Route` por pantalla | El hosting tiene que devolver `index.html` en cualquier path | `NFR-SYS-02`: 177 KB de JavaScript comprimido, debajo de 200 |
+| **React Router 8 en modo declarativo: `BrowserRouter`, `Routes`, `Link` y `useNavigate`; paths reales en inglés, como todo nombre ([`RULE-05`](https://github.com/openpedd/openpedd/blob/main/spec/foundations/rules/writing.md#rule-05)): `/run`, `/join/ABC123`** | Bajo: una dependencia y un `Route` por pantalla | El hosting tiene que devolver `index.html` en cualquier path | `NFR-SYS-02`: 177 KB de JavaScript comprimido, debajo de 200 |
 | Rutas en el hash con un `switch` ([`ADR-10`](ADR-10-hash-routes-progress.md)) | Bajo | URLs con `#`, y navegación escrita a mano | Lo mismo, con 13 KB menos |
 
 **Decision:** React Router, pedido por Nacho. **Consequences:** `packages/ui` no depende del router

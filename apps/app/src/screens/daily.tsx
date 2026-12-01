@@ -79,7 +79,7 @@ export function Daily({ t, account }: { t: Translate; account: Account }) {
         {account.profile ? (
           entry && entry !== 'pending' ? <p className="m-0 bg-gold px-3 py-2 font-bold" role="status">{t('ranking.entered', { n: entry.rank })}</p> : <p className="m-0 text-sm text-muted">{t('ranking.sending')}</p>
         ) : (
-          <PillLink to="/entrar" tone="quiet">{t('ranking.guestCta')}</PillLink>
+          <PillLink to="/sign-in" tone="quiet">{t('ranking.guestCta')}</PillLink>
         )}
         <div className="flex flex-wrap gap-3">
           <Pill tone="gold" onClick={() => { setEntry(null); setS(start()); }}>{t('daily.again')}</Pill>

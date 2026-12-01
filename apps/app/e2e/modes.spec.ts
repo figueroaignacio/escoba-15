@@ -65,7 +65,7 @@ test.describe('tutorial', () => {
 
 test.describe('corrida', () => {
   test('FR-RUN-01.AC1 · empieza con $ 4 contra Tano Ricci en Boedo, meta 250', async ({ page }) => {
-    await openWith(page, '/nueva-corrida');
+    await openWith(page, '/new-run');
     await page.getByRole('button', { name: 'Arrancar la corrida' }).click();
     await expect(page.getByRole('heading', { name: 'El recorrido' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Tano Ricci' })).toBeVisible();
@@ -77,7 +77,7 @@ test.describe('corrida', () => {
 
   test('FR-RUN-02.AC1 · con Boedo ganado, el próximo es La Negra Funes, meta 450, con su regla y su premio', async ({ page }) => {
     const f = runAtFair();
-    await openWith(page, '/corrida', runOf({ seed: f.seed, actions: [...f.actions, { type: 'next' }] }));
+    await openWith(page, '/run', runOf({ seed: f.seed, actions: [...f.actions, { type: 'next' }] }));
     await expect(page.getByRole('heading', { name: 'La Negra Funes' })).toBeVisible();
     await expect(page.getByText('450')).toBeVisible();
     await expect(page.getByText(/Feria de los domingos/)).toBeVisible();
@@ -87,7 +87,7 @@ test.describe('corrida', () => {
 
   test('FR-RUN-04.AC1 · FR-RUN-03 · si lo elegido suma 15 se ve cuánto suma la levantada, y después fichas × multi', async ({ page }) => {
     const r = runWithCapture();
-    await openWith(page, '/corrida', runOf({ seed: r.seed, actions: [{ type: 'play' }] }));
+    await openWith(page, '/run', runOf({ seed: r.seed, actions: [{ type: 'play' }] }));
     await page.getByRole('button', { name: labelOf(r.hand), exact: true }).click();
     for (const c of r.table) await page.getByRole('button', { name: labelOf(c), exact: true }).click();
     await expect(status(page)).toContainText('Si levantás: +');
@@ -98,7 +98,7 @@ test.describe('corrida', () => {
 
   test('FR-RUN-07.AC1 · AC2 · AC3 · comprar, vender a la mitad y renovar por $ 2', async ({ page }) => {
     const f = runAtFair();
-    await openWith(page, '/corrida', runOf(f));
+    await openWith(page, '/run', runOf(f));
     await expect(page.getByRole('heading', { name: 'La feria' })).toBeVisible();
     const money = () => page.locator('text=/^\\$ \\d+$/').first().innerText().then((x) => Number(x.replace(/\D/g, '')));
     const before = await money();
@@ -114,7 +114,7 @@ test.describe('corrida', () => {
     await page.getByRole('button', { name: 'Renovar puestos · $ 2' }).click();
     await expect.poll(money).toBe(now - 2);
     // FR-RUN-07.AC1: sin plata, comprar queda deshabilitado y dice por qué.
-    await openWith(page, '/corrida', runOf({ seed: f.seed, actions: [...f.actions, ...Array.from({ length: Math.floor(f.state.money / 2) }, () => ({ type: 'renew' }))] }));
+    await openWith(page, '/run', runOf({ seed: f.seed, actions: [...f.actions, ...Array.from({ length: Math.floor(f.state.money / 2) }, () => ({ type: 'renew' }))] }));
     await page.reload();
     await expect(page.getByRole('heading', { name: 'La feria' })).toBeVisible();
     await expect(page.getByText('Te falta plata').first()).toBeVisible();
@@ -122,7 +122,7 @@ test.describe('corrida', () => {
 
   test('FR-RUN-09.AC1 · al perder dice cuántos puntos faltaron y da un consejo', async ({ page }) => {
     const l = runLost();
-    await openWith(page, '/corrida', runOf(l));
+    await openWith(page, '/run', runOf(l));
     await expect(page.getByRole('heading', { name: 'Te barrieron' })).toBeVisible();
     await expect(page.getByText('Te faltaron')).toBeVisible();
     await expect(page.getByText(`${250 - l.state.rounds[0]!.score} puntos`)).toBeVisible();
@@ -132,7 +132,7 @@ test.describe('corrida', () => {
   test('FR-RUN-10.AC1 · al volver a abrir, la corrida sigue en la misma mano con la misma mesa', async ({ page }) => {
     const s = runApply(runStart('r1', 'classic'), { type: 'play' });
     if (!s.ok) throw new Error(s.error);
-    await openWith(page, '/corrida', runOf({ seed: 'r1', actions: [{ type: 'play' }] }));
+    await openWith(page, '/run', runOf({ seed: 'r1', actions: [{ type: 'play' }] }));
     const hand = page.getByRole('group', { name: 'Tu mano' }).getByRole('button');
     const names = await hand.evaluateAll((els) => els.map((e) => e.getAttribute('aria-label')));
     expect(names).toEqual(s.state.game!.hands.player.map(labelOf));
@@ -160,7 +160,7 @@ test.describe('corrida', () => {
 test.describe('desafío', () => {
   test('FR-DLY-04.AC1 · FR-DLY-05.AC1 · al terminar se ve el puntaje, el mejor de hoy y cuánto falta; el mejor se queda', async ({ page }) => {
     const today = await page.evaluate(() => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Argentina/Buenos_Aires' }).format(new Date()));
-    await openWith(page, '/desafio', progress({ daily: { date: today, best: 99999 } }));
+    await openWith(page, '/daily', progress({ daily: { date: today, best: 99999 } }));
     await expect(page.getByText(/Regla de hoy:/)).toBeVisible();
     const done = page.getByRole('heading', { name: /^Hiciste/ });
     for (let i = 0; i < 30 && !(await done.isVisible()); i++) {
@@ -182,7 +182,7 @@ test.describe('ajustes', () => {
   test('FR-SET-01.AC1 · con el puntito apagado, ninguna carta de la mano lo tiene', async ({ page }) => {
     await openWith(page, '/?scenario=pick', progress());
     await expect(page.getByRole('button', { name: 'Rey de bastos, vale 10', exact: true })).toHaveAccessibleDescription('Puede levantar algo');
-    await openWith(page, '/ajustes', progress());
+    await openWith(page, '/settings', progress());
     await page.getByRole('switch', { name: 'Puntito dorado' }).click();
     await page.goto('/?scenario=pick');
     await expect(page.getByRole('button', { name: 'Rey de bastos, vale 10', exact: true })).toHaveAccessibleDescription('');
@@ -253,13 +253,13 @@ test.describe('ajustes', () => {
   test('FR-SET-06.AC2 · sin el efecto de tele vieja no hay líneas de barrido', async ({ page }) => {
     await openWith(page, '/', progress({ settings: { ...progress().settings, crt: true } }));
     await expect(page.locator('[data-crt]')).toHaveCount(1);
-    await page.goto('/ajustes');
+    await page.goto('/settings');
     await page.getByRole('switch', { name: 'Efecto de tele vieja' }).click();
     await expect(page.locator('[data-crt]')).toHaveCount(0);
   });
 
   test('FR-SET-08.AC1 · la velocidad elegida queda para la próxima visita', async ({ page }) => {
-    await openWith(page, '/ajustes', progress());
+    await openWith(page, '/settings', progress());
     await page.getByRole('radio', { name: 'Lenta' }).click();
     await page.reload();
     await expect(page.getByRole('radio', { name: 'Lenta' })).toHaveAttribute('aria-checked', 'true');
@@ -278,14 +278,14 @@ test.describe('primera vez', () => {
 
 test.describe('barajas', () => {
   test('FR-DCK-01.AC1 · un jugador nuevo: Clásica elegida, Fileteado y Bodegón dicen qué falta', async ({ page }) => {
-    await openWith(page, '/barajas', progress());
+    await openWith(page, '/decks', progress());
     await expect(page.getByRole('button', { name: 'Elegida' })).toBeVisible();
     await expect(page.getByText('Ganá una corrida')).toBeVisible();
     await expect(page.getByText('Ganá tres corridas')).toBeVisible();
   });
 
   test('FR-DCK-02.AC1 · AC2 · elegir Fileteado desbloqueada; Bodegón bloqueada no se puede', async ({ page }) => {
-    await openWith(page, '/barajas', progress({ decks: ['classic', 'fileteado'] }));
+    await openWith(page, '/decks', progress({ decks: ['classic', 'fileteado'] }));
     await page.getByRole('button', { name: 'Elegir' }).click();
     expect((await stored(page)).deck).toBe('fileteado');
     await expect(page.getByRole('button', { name: 'Elegir' })).toHaveCount(1);
@@ -293,7 +293,7 @@ test.describe('barajas', () => {
   });
 
   test('FR-DCK-04.AC1 · con Mate amargo y Fernet vistos: esas dos y "Descubriste 2 de 11"', async ({ page }) => {
-    await openWith(page, '/cabalas', progress({ charmsSeen: ['mate', 'fernet'] }));
+    await openWith(page, '/charms', progress({ charmsSeen: ['mate', 'fernet'] }));
     await expect(page.getByText('Descubriste 2 de 11')).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Mate amargo' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Fernet' })).toBeVisible();
@@ -303,7 +303,7 @@ test.describe('barajas', () => {
 
 test.describe('dos personas aquí', () => {
   test('FR-VRS-01.AC1 · las manos se tapan entre turnos hasta que el otro toca Listo', async ({ page }) => {
-    await openWith(page, '/dos-aca', progress());
+    await openWith(page, '/versus/local', progress());
     await page.getByRole('button', { name: 'Repartir' }).click();
     const first = await page.getByText(/Pasale el celu a (Ana|Beto)/).first().innerText();
     await expect(page.getByRole('group', { name: 'Tu mano' })).toHaveCount(0);
@@ -318,7 +318,7 @@ test.describe('dos personas aquí', () => {
   });
 
   test('FR-VRS-07.AC1 · con cábalas, cada uno elige dos de seis antes de repartir', async ({ page }) => {
-    await openWith(page, '/dos-aca', progress());
+    await openWith(page, '/versus/local', progress());
     await page.getByRole('radio', { name: 'Con cábalas' }).click();
     await page.getByRole('button', { name: 'Repartir' }).click();
     await expect(page.getByRole('heading', { name: 'Elegí tus cábalas' })).toBeVisible();

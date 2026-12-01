@@ -69,7 +69,7 @@ export function NewRun({ t, account }: { t: Translate; account: Account }) {
     const server = account.session ? await requestRunSeed() : null;
     const seed = server ?? newSeed();
     update((p) => ({ ...p, deck, run: { seed, deck, actions: [], ranked: !!server } }));
-    go('/corrida');
+    go('/run');
   };
   const inProgress = progress.run && !progress.run.counted;
   return (
@@ -79,7 +79,7 @@ export function NewRun({ t, account }: { t: Translate; account: Account }) {
       <div className="flex flex-wrap items-center justify-end gap-5">
         <span className="text-base text-on-felt-muted">{t('decks.firstRival')}</span>
         {inProgress ? (
-          <Pill tone="gold" onClick={() => go('/corrida')}>{t('home.continue')}</Pill>
+          <Pill tone="gold" onClick={() => go('/run')}>{t('home.continue')}</Pill>
         ) : (
           <Pill tone="gold" disabled={busy} onClick={startRun}>{t('decks.start')}</Pill>
         )}
@@ -94,8 +94,8 @@ export function Decks({ t, tab }: { t: Translate; tab: 'decks' | 'charms' }) {
   return (
     <Screen t={t} title={tab === 'decks' ? t('decks.title') : t('charms.title')} wide>
       <nav className="flex gap-3" aria-label={t('decks.tabs')}>
-        <Link to="/barajas" aria-current={tab === 'decks' ? 'page' : undefined} className={`min-h-11 px-4 py-2.5 font-label text-sm no-underline ${tab === 'decks' ? 'bg-island text-ink' : 'text-on-felt'}`}>{t('decks.title')}</Link>
-        <Link to="/cabalas" aria-current={tab === 'charms' ? 'page' : undefined} className={`min-h-11 px-4 py-2.5 font-label text-sm no-underline ${tab === 'charms' ? 'bg-island text-ink' : 'text-on-felt'}`}>{t('charms.title')}</Link>
+        <Link to="/decks" aria-current={tab === 'decks' ? 'page' : undefined} className={`min-h-11 px-4 py-2.5 font-label text-sm no-underline ${tab === 'decks' ? 'bg-island text-ink' : 'text-on-felt'}`}>{t('decks.title')}</Link>
+        <Link to="/charms" aria-current={tab === 'charms' ? 'page' : undefined} className={`min-h-11 px-4 py-2.5 font-label text-sm no-underline ${tab === 'charms' ? 'bg-island text-ink' : 'text-on-felt'}`}>{t('charms.title')}</Link>
       </nav>
       {tab === 'decks' ? (
         <>

@@ -46,7 +46,7 @@ export function VersusMenu({ t, account }: { t: Translate; account: Account }) {
     if (!queued) return;
     const tick = async () => {
       const { data } = await supabase.functions.invoke('match', { body: { action: 'find', mode } });
-      if (data?.id) go(`/partida/${data.id}`);
+      if (data?.id) go(`/match/${data.id}`);
     };
     const timer = window.setInterval(tick, 2000);
     return () => window.clearInterval(timer);
@@ -71,14 +71,14 @@ export function VersusMenu({ t, account }: { t: Translate; account: Account }) {
         <Island className="flex flex-col gap-4 p-6">
           <h2 className="m-0 text-2xl font-bold">{t('versus.here')}</h2>
           <p className="m-0 text-base text-muted">{t('versus.hereLead')}</p>
-          <PillLink to="/dos-aca" tone="gold">{t('versus.hereStart')}</PillLink>
+          <PillLink to="/versus/local" tone="gold">{t('versus.hereStart')}</PillLink>
         </Island>
         <Island className="flex flex-col gap-4 p-6">
           <h2 className="m-0 text-2xl font-bold">{t('versus.online')}</h2>
           {!online ? (
             <>
               <p className="m-0 text-base text-muted">{t('versus.needAccount')}</p>
-              <PillLink to="/entrar">{t('home.signIn')}</PillLink>
+              <PillLink to="/sign-in">{t('home.signIn')}</PillLink>
             </>
           ) : queued ? (
             <div className="flex flex-col gap-3" role="status">
@@ -89,10 +89,10 @@ export function VersusMenu({ t, account }: { t: Translate; account: Account }) {
             <>
               <ModePick t={t} mode={mode} setMode={setMode} />
               <div className="grid gap-3 sm:grid-cols-2">
-                <Pill disabled={!!busy} onClick={async () => { const d = await call({ action: 'create', mode }, 'create'); if (d?.id) { sessionStorage.setItem(`escoba15:code:${d.id}`, d.code); go(`/partida/${d.id}`); } }}>{t('versus.create')}</Pill>
-                <Pill tone="chips" disabled={!!busy} onClick={async () => { const d = await call({ action: 'find', mode }, 'find'); if (d?.id) go(`/partida/${d.id}`); else if (d?.queued) setQueued(true); }}>{t('versus.find')}</Pill>
+                <Pill disabled={!!busy} onClick={async () => { const d = await call({ action: 'create', mode }, 'create'); if (d?.id) { sessionStorage.setItem(`escoba15:code:${d.id}`, d.code); go(`/match/${d.id}`); } }}>{t('versus.create')}</Pill>
+                <Pill tone="chips" disabled={!!busy} onClick={async () => { const d = await call({ action: 'find', mode }, 'find'); if (d?.id) go(`/match/${d.id}`); else if (d?.queued) setQueued(true); }}>{t('versus.find')}</Pill>
               </div>
-              <form className="flex flex-col gap-2 border-t-4 border-well pt-4" onSubmit={async (e) => { e.preventDefault(); const d = await call({ action: 'join', code: code.toUpperCase() }, 'join'); if (d?.id) go(`/partida/${d.id}`); }}>
+              <form className="flex flex-col gap-2 border-t-4 border-well pt-4" onSubmit={async (e) => { e.preventDefault(); const d = await call({ action: 'join', code: code.toUpperCase() }, 'join'); if (d?.id) go(`/match/${d.id}`); }}>
                 <label className="flex flex-col gap-1.5">
                   <span className="font-label text-xs text-muted">{t('versus.joinCode')}</span>
                   <input className={`${input} uppercase`} value={code} onChange={(e) => setCode(e.target.value)} maxLength={6} minLength={6} required autoComplete="off" />
@@ -116,7 +116,7 @@ export function JoinByCode({ t, code, account }: { t: Translate; code: string; a
     if (!account.ready) return;
     if (!account.profile) return;
     void supabase.functions.invoke('match', { body: { action: 'join', code } }).then(async ({ data, error: err }) => {
-      if (data?.id) go(`/partida/${data.id}`);
+      if (data?.id) go(`/match/${data.id}`);
       else setError((await (err as { context?: Response })?.context?.json?.().catch(() => null))?.error ?? 'OFFLINE');
     });
   }, [account.ready, account.profile, code, go]);
@@ -126,7 +126,7 @@ export function JoinByCode({ t, code, account }: { t: Translate; code: string; a
         {!account.profile && account.ready ? (
           <>
             <p className="m-0 text-base">{t('versus.needAccount')}</p>
-            <PillLink to="/entrar">{t('home.signIn')}</PillLink>
+            <PillLink to="/sign-in">{t('home.signIn')}</PillLink>
           </>
         ) : error ? (
           <p role="alert" className="m-0 font-bold text-[#a12a22]">{t(`error.${error}`)}</p>
@@ -165,7 +165,7 @@ function MatchEnd({ t, names, points, winner, onAgain, game }: { t: Translate; n
     <>
       <p className="m-0 text-lg">{t('versus.score', { a: points[0], b: points[1] })}</p>
       {onAgain && <Pill tone="gold" onClick={onAgain}>{t('versus.rematch')}</Pill>}
-      <PillLink to="/dos" tone="quiet">{t('result.home')}</PillLink>
+      <PillLink to="/versus" tone="quiet">{t('result.home')}</PillLink>
     </>
   );
   return game ? (
@@ -255,7 +255,7 @@ export function VersusLocal({ t }: { t: Translate }) {
       {!finished && (
         <div className="mx-auto flex max-w-6xl justify-end px-4 pb-6 md:px-7">
           <Pill tone="quiet" onClick={() => setLeaving(true)}>{t('versus.leave')}</Pill>
-          {leaving && <Confirm t={t} title={t('versus.leaveTitle')} body={t('versus.leaveBodyLocal')} confirm={t('versus.leave')} onConfirm={() => go('/dos')} onCancel={() => setLeaving(false)} />}
+          {leaving && <Confirm t={t} title={t('versus.leaveTitle')} body={t('versus.leaveBodyLocal')} confirm={t('versus.leave')} onConfirm={() => go('/versus')} onCancel={() => setLeaving(false)} />}
         </div>
       )}
     </>
@@ -355,9 +355,9 @@ export function MatchOnline({ t, id, account }: { t: Translate; id: string; acco
   if (!v) return <Screen t={t} title={t('versus.online')}><p role="status">{error ? t(`error.${error}`) : t('status.loading')}</p></Screen>;
 
   if (v.status === 'waiting_for_opponent') {
-    const link = `${window.location.origin}/unirse/${code ?? ''}`;
+    const link = `${window.location.origin}/join/${code ?? ''}`;
     return (
-      <Screen t={t} title={t('versus.waiting')} back="/dos">
+      <Screen t={t} title={t('versus.waiting')} back="/versus">
         <Island className="flex flex-col gap-4 p-6">
           {code ? (
             <>
@@ -369,7 +369,7 @@ export function MatchOnline({ t, id, account }: { t: Translate; id: string; acco
           ) : (
             <p className="m-0 text-base">{t('versus.waitingLead')}</p>
           )}
-          <Pill tone="mult" onClick={async () => { await call({ action: 'cancel' }); go('/dos'); }}>{t('action.cancel')}</Pill>
+          <Pill tone="mult" onClick={async () => { await call({ action: 'cancel' }); go('/versus'); }}>{t('action.cancel')}</Pill>
         </Island>
       </Screen>
     );

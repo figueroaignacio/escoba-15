@@ -98,3 +98,4 @@
 {"path": "modules/versus/prd.md", "version": "1.2", "date": "2026-12-01", "change": "CHG-002", "story": null, "stage": "verify", "summary": "plan, build y verify: pasa a in_review con el Acceptance Report de CHG-002."}
 {"path": "decisions/ADR-11-react-router.md", "version": "1.0", "date": "2026-12-01", "change": "CHG-002", "story": null, "stage": "architect", "summary": "Escrito: las pantallas son rutas de React Router, pedido por Nacho"}
 {"path": "decisions/ADR-10-hash-routes-progress.md", "version": "1.1", "date": "2026-12-01", "change": "CHG-002", "story": null, "stage": "architect", "summary": "Las rutas quedan reemplazadas por ADR-11; el progreso con versión sigue"}
+{"path": "decisions/ADR-11-react-router.md", "version": "1.1", "date": "2026-12-01", "change": "CHG-002", "story": null, "stage": "architect", "summary": "Las rutas pasan a inglés, como todo nombre (RULE-05)"}
