@@ -55,6 +55,22 @@ export interface Tally {
 
 const other = (side: Side): Side => (side === 'player' ? 'rival' : 'player');
 const total = (cards: readonly Card[]) => cards.reduce((a, c) => a + value(c), 0);
+const copyMove = (m: Move): Move => (m.type === 'capture' ? { ...m, table_cards: [...m.table_cards] } : { ...m });
+
+/** Una copia del juego: las cartas no se mutan nunca, así que alcanza con copiar las listas. */
+function copy(s: GameState): GameState {
+  return {
+    ...s,
+    sides: { ...s.sides },
+    rng: { ...s.rng },
+    stock: [...s.stock],
+    table: [...s.table],
+    hands: { player: [...s.hands.player], rival: [...s.hands.rival] },
+    captured: { player: [...s.captured.player], rival: [...s.captured.rival] },
+    escobas: { ...s.escobas },
+    moves: s.moves.map(copyMove),
+  };
+}
 
 /** start_game: mezcla con la semilla y reparte (RULE-05, RULE-06). Contra la máquina reparte el rival. */
 export function start(seed: string, sides: { opener: Side; dealer: Side } = { opener: 'player', dealer: 'rival' }): Started {
@@ -94,7 +110,7 @@ export function apply(state: GameState, move: Move): Applied {
   const at = state.hands[move.side].findIndex((c) => cardId(c) === move.hand_card);
   if (at < 0) return { ok: false, error: 'CARD_NOT_IN_HAND' };
 
-  const s: GameState = structuredClone(state);
+  const s = copy(state);
   const [card] = s.hands[move.side].splice(at, 1) as [Card];
   let escoba = false;
   if (move.type === 'capture') {
@@ -113,7 +129,7 @@ export function apply(state: GameState, move: Move): Applied {
   } else {
     s.table.push(card);
   }
-  s.moves.push(structuredClone(move));
+  s.moves.push(copyMove(move));
   s.turn = other(move.side);
 
   if (!s.hands.player.length && !s.hands.rival.length) {
@@ -133,7 +149,7 @@ export function apply(state: GameState, move: Move): Applied {
 
 /** Lo que se guarda de un juego. */
 export function save(state: GameState): SavedGame {
-  return { rules_version: state.rules_version, seed: state.seed, sides: { ...state.sides }, moves: structuredClone(state.moves) };
+  return { rules_version: state.rules_version, seed: state.seed, sides: { ...state.sides }, moves: state.moves.map(copyMove) };
 }
 
 /** Rehace un juego guardado, si es de esta versión de las reglas. */
