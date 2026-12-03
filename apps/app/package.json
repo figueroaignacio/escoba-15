@@ -11,6 +11,7 @@
     "test": "playwright test"
   },
   "dependencies": {
+    "@escoba15/brand": "workspace:*",
     "@escoba15/game": "workspace:*",
     "@escoba15/i18n": "workspace:*",
     "@escoba15/ui": "workspace:*",

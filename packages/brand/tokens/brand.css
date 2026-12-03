@@ -1,0 +1,7 @@
+/* Los colores de la marca como variables, para packages/ui (theme.css) y la imagen para redes.
+   Es la vista en CSS de brand.tokens.json: test/tokens.test.mjs falla si difieren. */
+:root {
+  --brand-felt: #0f4a2e;
+  --brand-ink: #141414;
+  --brand-paper: #f4ecd8;
+}

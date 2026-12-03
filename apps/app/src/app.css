@@ -5,6 +5,8 @@
 
 body {
   margin: 0;
+  /* En Pixelify Sans la ligadura "fi" se lee como una A ("fifteen" sale "Afteen"). */
+  font-variant-ligatures: none;
 }
 
 /* "Menos movimiento" desde los ajustes, además de la preferencia del sistema (FR-SET-06). */

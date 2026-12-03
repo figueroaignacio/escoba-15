@@ -283,7 +283,7 @@ function Route({
                   aria-current={current ? 'step' : undefined}
                 >
                   <span
-                    className={`grid size-20 place-items-center text-3xl font-bold shadow-[0_-4px_0_0_#141414,0_4px_0_0_#141414,-4px_0_0_0_#141414,4px_0_0_0_#141414,4px_10px_0_0_#00000059] ${
+                    className={`grid size-20 place-items-center text-3xl font-bold shadow-[0_-4px_0_0_var(--color-ink),0_4px_0_0_var(--color-ink),-4px_0_0_0_var(--color-ink),4px_0_0_0_var(--color-ink),4px_10px_0_0_#00000059] ${
                       beaten
                         ? 'bg-gold text-ink'
                         : current
@@ -388,7 +388,7 @@ function Fair({
                 <li key={slug}>
                   <Island className="flex h-full flex-col">
                     <div
-                      className={`h-7 ${['bg-[repeating-linear-gradient(90deg,#e2483d_0_28px,#f4ecd8_28px_56px)]', 'bg-[repeating-linear-gradient(90deg,#4fb3e8_0_28px,#f4ecd8_28px_56px)]', 'bg-[repeating-linear-gradient(90deg,#f2c14e_0_28px,#f4ecd8_28px_56px)]'][i % 3]}`}
+                      className={`h-7 ${['bg-[repeating-linear-gradient(90deg,var(--color-felt-light)_0_28px,var(--color-island)_28px_56px)]', 'bg-[repeating-linear-gradient(90deg,var(--color-ink)_0_28px,var(--color-island)_28px_56px)]', 'bg-[repeating-linear-gradient(90deg,var(--color-gold)_0_28px,var(--color-island)_28px_56px)]'][i % 3]}`}
                       aria-hidden="true"
                     />
                     <div className="flex flex-1 flex-col items-center gap-3 p-5 text-center">

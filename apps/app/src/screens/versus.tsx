@@ -90,7 +90,7 @@ export function VersusMenu({ t, account }: { t: Translate; account: Account }) {
               <ModePick t={t} mode={mode} setMode={setMode} />
               <div className="grid gap-3 sm:grid-cols-2">
                 <Pill disabled={!!busy} onClick={async () => { const d = await call({ action: 'create', mode }, 'create'); if (d?.id) { sessionStorage.setItem(`escoba15:code:${d.id}`, d.code); go(`/match/${d.id}`); } }}>{t('versus.create')}</Pill>
-                <Pill tone="chips" disabled={!!busy} onClick={async () => { const d = await call({ action: 'find', mode }, 'find'); if (d?.id) go(`/match/${d.id}`); else if (d?.queued) setQueued(true); }}>{t('versus.find')}</Pill>
+                <Pill tone="ink" disabled={!!busy} onClick={async () => { const d = await call({ action: 'find', mode }, 'find'); if (d?.id) go(`/match/${d.id}`); else if (d?.queued) setQueued(true); }}>{t('versus.find')}</Pill>
               </div>
               <form className="flex flex-col gap-2 border-t-4 border-well pt-4" onSubmit={async (e) => { e.preventDefault(); const d = await call({ action: 'join', code: code.toUpperCase() }, 'join'); if (d?.id) go(`/match/${d.id}`); }}>
                 <label className="flex flex-col gap-1.5">

@@ -1,0 +1,27 @@
+{
+  "name": "@escoba15/brand",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    "./brand.css": "./tokens/brand.css",
+    "./tokens.json": "./tokens/brand.tokens.json",
+    "./logo.json": "./logo.json",
+    "./fonts.json": "./fonts.json",
+    "./logo/*": "./logo/*",
+    "./icons/*": "./icons/*",
+    "./og/*": "./og/*"
+  },
+  "scripts": {
+    "lint": "eslint . --max-warnings 0",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@escoba15/eslint-config": "workspace:*",
+    "eslint": "catalog:",
+    "vitest": "catalog:"
+  }
+}

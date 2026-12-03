@@ -1,0 +1,30 @@
+{
+  "$description": "Escoba 15 · la paleta y las familias de la marca (DTCG 2025.10). packages/ui las referencia por tokens/brand.css; un valor se cambia acá y en brand.css, que el test compara.",
+  "color": {
+    "brand": {
+      "$type": "color",
+      "felt": {
+        "$value": { "colorSpace": "srgb", "components": [0.0588, 0.2902, 0.1804], "hex": "#0f4a2e" },
+        "$description": "Paño: el color de marca. El fondo de la app, del ícono y de la imagen para redes; la mesa del bar (De barrio, De siempre). Ocupa unas seis décimas de una superficie de marca.",
+        "$extensions": { "org.openpedd": { "role": "primary", "uiStep": "--color-felt", "share": "60%" } }
+      },
+      "ink": {
+        "$value": { "colorSpace": "srgb", "components": [0.0784, 0.0784, 0.0784], "hex": "#141414" },
+        "$description": "Tinta: la chapa del logo y el texto. Es también el tono ink de las acciones de la UI, que nunca llevan el filete de la chapa.",
+        "$extensions": { "org.openpedd": { "role": "ink", "uiStep": "--color-ink", "share": "10%" } }
+      },
+      "paper": {
+        "$value": { "colorSpace": "srgb", "components": [0.9569, 0.9255, 0.8471], "hex": "#f4ecd8" },
+        "$description": "Crema: las letras y el filete de la chapa, las islas sobre el paño (Hecho a mano).",
+        "$extensions": { "org.openpedd": { "role": "paper", "uiStep": "--color-island", "share": "30%" } }
+      }
+    }
+  },
+  "font": {
+    "family": {
+      "$type": "fontFamily",
+      "display": { "$value": ["Pixelify Sans Variable", "Pixelify Sans", "ui-monospace", "monospace"], "$description": "Títulos y texto, en la app y en la landing; nunca menos de 13 px" },
+      "label": { "$value": ["Silkscreen", "ui-monospace", "monospace"], "$description": "Etiquetas en mayúsculas, 12 px" }
+    }
+  }
+}

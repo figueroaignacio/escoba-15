@@ -1,0 +1,40 @@
+[
+  {
+    "family": "Pixelify Sans",
+    "roles": [
+      "display",
+      "text"
+    ],
+    "license": "OFL-1.1",
+    "source": "Google Fonts, por @fontsource-variable/pixelify-sans 5.3.0 (Copyright 2021 The Pixelify Sans Project Authors)",
+    "selfHosted": true,
+    "files": [
+      "../ui/node_modules/@fontsource-variable/pixelify-sans/files/pixelify-sans-latin-wght-normal.woff2",
+      "../ui/node_modules/@fontsource-variable/pixelify-sans/files/pixelify-sans-latin-ext-wght-normal.woff2",
+      "../ui/node_modules/@fontsource-variable/pixelify-sans/files/pixelify-sans-cyrillic-wght-normal.woff2"
+    ],
+    "note": "Variable, 400 a 700. Las cifras y la B se confunden (5 con S, 2 con 8, B con G): el nombre va siempre en la chapa y las cifras grandes en Silkscreen. Fontsource la publica solo en woff2, así que brand-check no lee la licencia del archivo: OFL-1.1 según el package.json del paquete",
+    "installedFrom": "packages/ui, que las importa en src/fonts.css; las rutas dependen de que pnpm las instale ahí"
+  },
+  {
+    "family": "Silkscreen",
+    "roles": [
+      "label",
+      "numbers"
+    ],
+    "license": "OFL-1.1",
+    "source": "Google Fonts, por @fontsource/silkscreen 5.3.0 (Jason Kottke)",
+    "selfHosted": true,
+    "files": [
+      "../ui/node_modules/@fontsource/silkscreen/files/silkscreen-latin-400-normal.woff2",
+      "../ui/node_modules/@fontsource/silkscreen/files/silkscreen-latin-400-normal.woff",
+      "../ui/node_modules/@fontsource/silkscreen/files/silkscreen-latin-700-normal.woff2",
+      "../ui/node_modules/@fontsource/silkscreen/files/silkscreen-latin-700-normal.woff",
+      "../ui/node_modules/@fontsource/silkscreen/files/silkscreen-latin-ext-400-normal.woff2",
+      "../ui/node_modules/@fontsource/silkscreen/files/silkscreen-latin-ext-400-normal.woff",
+      "../ui/node_modules/@fontsource/silkscreen/files/silkscreen-latin-ext-700-normal.woff2",
+      "../ui/node_modules/@fontsource/silkscreen/files/silkscreen-latin-ext-700-normal.woff"
+    ],
+    "installedFrom": "packages/ui, que las importa en src/fonts.css; las rutas dependen de que pnpm las instale ahí"
+  }
+]

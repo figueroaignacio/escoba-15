@@ -2,8 +2,8 @@
 title: Glossary
 description: What each thing is called, and the names no longer used
 owner: Nacho
-version: "1.2"
-updated: "2026-12-01"
+version: "1.3"
+updated: "2026-12-02"
 source: spec/foundations/glossary.md
 ---
 
@@ -17,6 +17,7 @@ Add a column when you add a locale, for example `es`.
 
 | Name | Is | Defined in | en | es |
 |---|---|---|---|---|
+| Escoba 15 | El nombre del producto, con mayúscula y un espacio | [Brand Guidelines](brand/identity.md#name) | Escoba 15 | Escoba 15 |
 | `Card` | Entidad | [`ENT-01`](domain/card.md) | Card | Carta |
 | `Deck` | Entidad | [`ENT-02`](domain/deck.md) | Deck | Baraja |
 | `Player` | Entidad | [`ENT-03`](domain/player.md) | Player | Jugador |

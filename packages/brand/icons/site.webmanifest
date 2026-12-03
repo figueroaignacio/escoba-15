@@ -1,0 +1,14 @@
+{
+  "name": "Escoba 15",
+  "short_name": "Escoba 15",
+  "description": "The Escoba de 15 you grew up with, across four Buenos Aires neighborhoods.",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#0f4a2e",
+  "background_color": "#0f4a2e",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

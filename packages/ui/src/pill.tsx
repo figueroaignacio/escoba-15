@@ -13,8 +13,9 @@ const tones: Record<PillTone, string> = {
 /**
  * Un botón píldora, con escalones en las puntas.
  *
- * `chips` para levantar, `mult` para tirar o lo que no se deshace, `gold` para seguir adelante,
- * `quiet` para lo secundario, `ink` para el resto. Una pantalla tiene a lo sumo una acción `gold`.
+ * `ink` para la acción principal de la mesa (levantar, buscar rival), `quiet` para tirar y lo secundario,
+ * `gold` para seguir adelante, `mult` solo para lo que no se deshace. Una pantalla tiene a lo sumo una
+ * acción `gold`. `chips` queda para lo que habla de fichas: celeste y rojo no son la cara de las acciones.
  */
 const base =
   'pixel-pill inline-flex min-h-12 items-center justify-center gap-2.5 border-0 px-6 py-2 text-center font-pixel text-lg leading-none font-medium no-underline focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-white';

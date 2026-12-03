@@ -2,8 +2,8 @@
 title: Market
 description: How market documents are written — outside facts that expire
 owner: Nacho
-version: "1.4"
-updated: "2026-12-01"
+version: "1.5"
+updated: "2026-12-02"
 source: spec/foundations/market/README.md@1.18
 ---
 
@@ -14,6 +14,7 @@ a market document carries the date it was surveyed and is reviewed when it goes 
 | Document | ID | Holds |
 |---|---|---|
 | [Referencias](references.md) | `MKT-01` | Balatruco y Balatro, los juegos que inspiran a Escoba 15 |
+| [Las apps de Escoba y su marca](escoba-apps.md) | `MKT-03` | Las alternativas y las inspiraciones, por cómo se ven: colores, tipografía, logo |
 | [Motores de juegos por turnos](game-engines.md) | `MKT-02` | Azar reproducible, cartas ocultas y puntaje verificable: boardgame.io leído en su código |
 
 ## How a market document is written

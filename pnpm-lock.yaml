@@ -92,6 +92,9 @@ importers:
 
   apps/app:
     dependencies:
+      '@escoba15/brand':
+        specifier: workspace:*
+        version: link:../../packages/brand
       '@escoba15/game':
         specifier: workspace:*
         version: link:../../packages/game
@@ -153,6 +156,18 @@ importers:
       vite:
         specifier: 'catalog:'
         version: 8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(jiti@2.7.0)
+
+  packages/brand:
+    devDependencies:
+      '@escoba15/eslint-config':
+        specifier: workspace:*
+        version: link:../eslint-config
+      eslint:
+        specifier: 'catalog:'
+        version: 10.16.0(jiti@2.7.0)
+      vitest:
+        specifier: 'catalog:'
+        version: 5.1.2(@types/node@22.20.7)(@vitest/coverage-v8@5.1.2)(vite@8.4.0(@types/node@22.20.7)(esbuild@0.28.2)(jiti@2.7.0))
 
   packages/eslint-config:
     devDependencies:
@@ -236,6 +251,9 @@ importers:
 
   packages/ui:
     dependencies:
+      '@escoba15/brand':
+        specifier: workspace:*
+        version: link:../brand
       '@fontsource-variable/pixelify-sans':
         specifier: ^5.3.0
         version: 5.3.0

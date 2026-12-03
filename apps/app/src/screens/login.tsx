@@ -1,5 +1,6 @@
 // Entrar con un link por mail, y la primera vez, nombre y apodo (account F1, F2).
 // @spec FR-ACC-01 FR-ACC-02
+import logo from '@escoba15/brand/logo/primary.svg';
 import { Card } from '@escoba15/ui/card';
 import { Island } from '@escoba15/ui/island';
 import { Pill } from '@escoba15/ui/pill';
@@ -59,12 +60,12 @@ export function Login({ t, account }: { t: Translate; account: Account }) {
     <main className="mx-auto grid min-h-dvh max-w-6xl items-center gap-10 px-5 py-10 md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] md:gap-16 md:px-20">
       <div className="flex flex-col gap-7">
         <div className="relative hidden h-56 w-[420px] md:block" aria-hidden="true">
-          <span className="absolute top-8 left-0 -rotate-12"><Card suit="cup" rank={12} unit={3} label="" /></span>
-          <span className="absolute top-0 left-30 -rotate-2"><Card suit="gold" rank={7} unit={3} label="" /></span>
-          <span className="absolute top-6 left-60 rotate-10"><Card suit="sword" rank={11} unit={3} label="" /></span>
+          <span className="absolute top-6 left-0"><Card suit="cup" rank={12} unit={3} label="" /></span>
+          <span className="absolute top-6 left-30"><Card suit="gold" rank={7} unit={3} label="" /></span>
+          <span className="absolute top-6 left-60"><Card suit="sword" rank={11} unit={3} label="" /></span>
         </div>
-        <p className="pixel-title m-0 text-[clamp(56px,12vw,96px)] leading-[0.95] font-bold" aria-hidden="true">
-          ESCOBA<span className="text-gold"> 15</span>
+        <p className="m-0">
+          <img src={logo} alt="Escoba 15" width={472} height={104} className="block h-[78px] w-auto [image-rendering:pixelated] md:h-[104px]" />
         </p>
         <p className="m-0 max-w-md text-[19px] leading-snug text-on-felt-muted">{t('login.lead')}</p>
       </div>

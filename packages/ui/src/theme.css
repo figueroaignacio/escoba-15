@@ -1,14 +1,17 @@
 /* NachUI en pixel como tema de Tailwind (ADR-05): los tokens del Brand System
    (spec/foundations/brand/README.md) y las utilidades de pixel que no salen de una clase sola.
-   La app lo importa después de "tailwindcss". */
+   La app lo importa después de "tailwindcss". Los colores de la marca (paño, tinta y crema) no se
+   escriben acá: se referencian de packages/brand, que es su única fuente (Brand Guidelines, Color). */
+
+@import '@escoba15/brand/brand.css';
 
 @theme {
-  --color-ink: #141414;
-  --color-island: #f4ecd8;
+  --color-ink: var(--brand-ink);
+  --color-island: var(--brand-paper);
   --color-card: #fffaf0;
   --color-well: #e6d9bb;
   --color-well-deep: #d3c5a3;
-  --color-felt: #0f4a2e;
+  --color-felt: var(--brand-felt);
   --color-felt-deep: #0a2a1a;
   --color-felt-light: #18693f;
   --color-chips: #4fb3e8;
@@ -19,8 +22,12 @@
   --color-gold-deep: #a8740c;
   --color-link: #706d00;
   --color-muted: #5a5446;
-  --color-on-felt: #f4ecd8;
+  --color-on-felt: var(--brand-paper);
   --color-on-felt-muted: #c9dccf;
+
+  /* La marca, un rol aparte de la acción, el foco y la selección: la chapa del logo y las de los barrios. */
+  --color-brand: var(--brand-felt);
+  --color-on-brand: var(--brand-paper);
 
   --font-pixel: 'Pixelify Sans Variable', 'Pixelify Sans', ui-monospace, monospace;
   --font-label: 'Silkscreen', ui-monospace, monospace;
@@ -75,11 +82,9 @@
     8px 8px;
 }
 
-/* El texto con sombra escalonada de los títulos. */
+/* El texto con un escalón de sombra en tinta, como el relieve de una chapa (sin color: el rojo es el multi). */
 @utility pixel-title {
-  text-shadow:
-    4px 4px 0 var(--color-mult),
-    8px 8px 0 var(--color-ink);
+  text-shadow: 4px 4px 0 var(--color-ink);
 }
 
 @layer base {

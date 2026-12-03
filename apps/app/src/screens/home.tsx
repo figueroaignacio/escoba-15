@@ -1,6 +1,7 @@
 // El inicio (alternativa A · la mesa primero): una sola acción principal, los modos para jugar ya,
 // lo demás en una fila, y los números del jugador. En el celular, la acción principal queda abajo.
 // @spec FR-RUN-13 FR-TUT-01 FR-TUT-05 FR-DLY-02 FR-GAM-10
+import logo from '@escoba15/brand/logo/primary.svg';
 import { dailyTwist } from '@escoba15/game/daily';
 import { cardId, value } from '@escoba15/game/deck';
 import { RIVALS, type RunState } from '@escoba15/game/run';
@@ -24,11 +25,11 @@ function Tile({ to, title, sub, hint, badge }: { to: string; title: string; sub:
   return (
     <Link
       to={to}
-      className="flex min-h-11 flex-col gap-2 bg-card p-4 text-ink no-underline shadow-[0_-4px_0_0_#1414141f,0_4px_0_0_#1414141f,-4px_0_0_0_#1414141f,4px_0_0_0_#1414141f,0_8px_0_0_#14141414] hover:bg-white focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-white md:p-5"
+      className="flex min-h-11 flex-col gap-2 bg-card p-4 text-ink no-underline shadow-[0_-4px_0_0_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_4px_0_0_color-mix(in_srgb,var(--color-ink)_12%,transparent),-4px_0_0_0_color-mix(in_srgb,var(--color-ink)_12%,transparent),4px_0_0_0_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_8px_0_0_color-mix(in_srgb,var(--color-ink)_8%,transparent)] hover:bg-white focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-white md:p-5"
     >
       <span className="flex items-center justify-between gap-3">
         <span className="text-xl font-bold md:text-[22px]">{title}</span>
-        {badge && <span className="flex-none bg-mult-deep px-2 py-1.5 font-label text-xs text-white">{badge}</span>}
+        {badge && <span className="flex-none bg-ink px-2 py-1.5 font-label text-xs text-island">{badge}</span>}
       </span>
       <span className="text-[15px] text-[#3d3a30]">{sub}</span>
       <span className="font-label text-xs text-muted max-md:hidden">{hint}</span>
@@ -135,14 +136,14 @@ export function Home({ t, account }: { t: Translate; account: Account }) {
   return (
     <main className="mx-auto flex min-h-dvh max-w-6xl flex-col gap-6 px-4 pt-5 pb-32 md:gap-7 md:px-8 md:py-8">
       <header className="flex items-center justify-between gap-3">
-        <h1 className="pixel-title m-0 text-[26px] font-bold md:text-3xl">
-          ESCOBA<span className="text-gold"> 15</span>
+        <h1 className="m-0">
+          <img src={logo} alt="Escoba 15" width={236} height={52} className="block h-[39px] w-auto [image-rendering:pixelated] md:h-[52px]" />
         </h1>
         <span className="flex items-center gap-3">
           <SoundToggle t={t} className="max-sm:hidden" />
           {account.profile ? (
             <Link to="/settings" className="flex min-h-11 items-center gap-3 bg-island py-1.5 pr-4 pl-1.5 text-ink no-underline pixel-island">
-              <span className="grid size-9 place-items-center bg-mult-deep text-[15px] font-bold text-white" aria-hidden="true">
+              <span className="grid size-9 place-items-center bg-ink text-[15px] font-bold text-island" aria-hidden="true">
                 {account.profile.nickname.slice(0, 2).toUpperCase()}
               </span>
               <span className="flex flex-col gap-0.5">
@@ -167,7 +168,7 @@ export function Home({ t, account }: { t: Translate; account: Account }) {
             <p className="m-0 text-base text-muted">{t('tutorial.offerLead')}</p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <PillLink to="/tutorial" tone="gold" onClick={dismiss}>
+            <PillLink to="/tutorial" tone="ink" onClick={dismiss}>
               {t('tutorial.learn')}
             </PillLink>
             <Pill tone="quiet" onClick={dismiss}>

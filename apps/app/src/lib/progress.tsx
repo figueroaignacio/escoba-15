@@ -71,7 +71,7 @@ export function freshProgress(): Progress {
     deck: 'classic',
     charmsSeen: [],
     stats: { runsWon: 0, runsFinished: 0, bestRun: 0, escobas: 0, streak: 0, level: 1 },
-    settings: { dot: true, bar: true, preview: true, speed: 'normal', music: 60, sfx: 85, muted: false, lessMotion: !!prefersLessMotion(), crt: true, locale: browserLocale() },
+    settings: { dot: true, bar: true, preview: true, speed: 'normal', music: 60, sfx: 85, muted: false, lessMotion: !!prefersLessMotion(), crt: false, locale: browserLocale() },
     run: null,
     daily: null,
     pending: [],

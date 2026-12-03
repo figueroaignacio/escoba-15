@@ -1,0 +1,44 @@
+<!doctype html>
+<!-- Las cifras van en Silkscreen: en Pixelify Sans el 5 se lee S y el 2, 8.
+     La imagen para redes de Escoba 15: 1200×630, el paño, la chapa, la promesa y una esquina del barrio.
+     Se abre en un navegador (?lang=es|en, ?title=… para una página) y se captura a 1200×630.
+     Los colores son los tokens de la marca (../tokens/brand.css); las fuentes, las de fonts.json. -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Escoba 15 · imagen para redes</title>
+<link rel="stylesheet" href="../tokens/brand.css">
+<style>
+  @font-face { font-family: 'Pixelify Sans'; src: url('../../ui/node_modules/@fontsource-variable/pixelify-sans/files/pixelify-sans-latin-wght-normal.woff2') format('woff2'); font-weight: 400 700; }
+  @font-face { font-family: 'Silkscreen'; src: url('../../ui/node_modules/@fontsource/silkscreen/files/silkscreen-latin-400-normal.woff2') format('woff2'); }
+  body { margin: 0; }
+  .og { width: 1200px; height: 630px; box-sizing: border-box; padding: 72px; position: relative; overflow: hidden;
+    background-color: var(--brand-felt);
+    background-image: repeating-conic-gradient(#ffffff0a 0 25%, transparent 0 50%); background-size: 8px 8px;
+    color: var(--brand-paper); font-family: 'Pixelify Sans', monospace; display: flex; flex-direction: column; gap: 36px; }
+  .logo { width: 708px; height: 156px; image-rendering: pixelated; display: block; }
+  /* Cifras y nombres de lugar en Silkscreen: en Pixelify el 5 se lee S y la B, G (Brand Guidelines). */
+  .num, .place { font-family: 'Silkscreen', monospace; font-size: .9em; }
+  .place { font-size: .75em; }
+  h1 { margin: 0; max-width: 620px; font-size: 44px; line-height: 1.15; font-weight: 400; }
+  p { margin: 0; font-family: 'Silkscreen', monospace; font-size: 20px; letter-spacing: 0.06em; color: var(--brand-paper); opacity: .85; }
+  .esquina { position: absolute; right: 72px; bottom: 72px; width: 384px; height: 256px; image-rendering: pixelated;
+    box-shadow: 0 -8px 0 0 var(--brand-ink), 0 8px 0 0 var(--brand-ink), -8px 0 0 0 var(--brand-ink), 8px 0 0 0 var(--brand-ink), 8px 20px 0 0 #00000059; }
+</style>
+</head>
+<body>
+<div class="og">
+  <img class="logo" src="../logo/primary.svg" alt="Escoba 15">
+  <h1 id="title">La Escoba de <span class="num">15</span> de siempre, por cuatro barrios porteños.</h1>
+  <p id="sub">GRATIS · SIN CUENTA · EN EL NAVEGADOR</p>
+  <img class="esquina" src="../examples/illustration-esquina-boedo.svg" alt="">
+</div>
+<script>
+  const q = new URLSearchParams(location.search);
+  if (q.get('lang') === 'en') { document.documentElement.lang = 'en';
+    document.getElementById('title').innerHTML = 'The Escoba de <span class="num">15</span> you grew up with, across four <span class="place">Buenos Aires</span> neighborhoods.';
+    document.getElementById('sub').textContent = 'FREE · NO ACCOUNT · IN YOUR BROWSER'; }
+  if (q.get('title')) document.getElementById('title').textContent = q.get('title');
+</script>
+</body>
+</html>

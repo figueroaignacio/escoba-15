@@ -1,0 +1,111 @@
+{
+  "idea": "Escoba 15 es una dirección: el nombre calado en la chapa de la esquina, y el 15 es su altura (De barrio)",
+  "unit": "un pixel de la grilla del logo: la altura de la chapa es 13 unidades",
+  "clearSpace": 3,
+  "minimum": {
+    "px": 26,
+    "mm": 8,
+    "note": "la chapa completa desde 26 px de alto (2 px por unidad, 118 de ancho), siempre en múltiplos enteros de 13 px de alto; por debajo, el símbolo"
+  },
+  "versions": [
+    {
+      "name": "primary",
+      "file": "logo/primary.svg",
+      "on": [
+        "{color.brand.felt}"
+      ]
+    },
+    {
+      "name": "primary-ink",
+      "file": "logo/primary-ink.svg",
+      "on": [
+        "{color.brand.paper}",
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "primary-cream",
+      "file": "logo/primary-cream.svg",
+      "on": [
+        "{color.brand.felt}",
+        "{color.brand.ink}"
+      ]
+    },
+    {
+      "name": "symbol",
+      "file": "logo/symbol.svg",
+      "on": [
+        "{color.brand.felt}"
+      ]
+    },
+    {
+      "name": "symbol-ink",
+      "file": "logo/symbol-ink.svg",
+      "on": [
+        "{color.brand.paper}",
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "symbol-cream",
+      "file": "logo/symbol-cream.svg",
+      "on": [
+        "{color.brand.felt}",
+        "{color.brand.ink}"
+      ]
+    },
+    {
+      "name": "symbol-16",
+      "file": "logo/symbol-16.svg",
+      "on": [
+        "{color.brand.felt}"
+      ],
+      "use": "el corte para 16 a 23 px: sin filete, las cifras más separadas"
+    },
+    {
+      "name": "symbol-16-ink",
+      "file": "logo/symbol-16-ink.svg",
+      "on": [
+        "{color.brand.paper}",
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "symbol-16-cream",
+      "file": "logo/symbol-16-cream.svg",
+      "on": [
+        "{color.brand.felt}",
+        "{color.brand.ink}"
+      ]
+    },
+    {
+      "name": "wordmark-ink",
+      "file": "logo/wordmark-ink.svg",
+      "on": [
+        "{color.brand.paper}",
+        "#ffffff"
+      ],
+      "use": "solo en una línea de créditos, donde la chapa no entra"
+    },
+    {
+      "name": "wordmark-cream",
+      "file": "logo/wordmark-cream.svg",
+      "on": [
+        "{color.brand.felt}",
+        "{color.brand.ink}"
+      ],
+      "use": "solo en una línea de créditos, donde la chapa no entra"
+    }
+  ],
+  "misuse": [
+    "estirada o escalada por un factor que no sea entero (los pixeles se deforman)",
+    "recoloreada: otra chapa que no sea tinta con crema, o el 15 en oro",
+    "rotada o inclinada",
+    "con sombra, brillo, CRT o cualquier filtro",
+    "con las chapas separadas o en otro orden, o el 15 sin el nombre donde entra la chapa completa",
+    "escrita en Pixelify Sans en lugar de la chapa",
+    "una chapa para algo que no es un lugar ni el nombre (un cartel de oferta, un festejo)",
+    "sobre una foto o una ilustración sin la isla crema debajo"
+  ],
+  "backgrounds": "En dos colores, solo sobre paño. Sobre crema o blanco, la versión en tinta; sobre tinta, la versión en crema: la chapa a dos colores sobre un fondo de su mismo color pierde el filete o el contorno."
+}
