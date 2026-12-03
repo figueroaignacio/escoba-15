@@ -45,7 +45,10 @@ interpolación suave): los cambios en pasos, sin rebote, salvo el
 festejo de la escoba, que es el grito de la mesa (`--animate-banner`): oro con un escalón de sombra
 en tinta, nunca rojo. Dentro del producto manda
 `RULE-35` y "menos movimiento" apaga todo. Afuera (el hero de la landing, un video) la chapa puede
-entrar de a un escalón, nunca girando ni con brillos. **Sin CRT**: el filtro de tele vieja arranca
+entrar de a un escalón, nunca girando ni con brillos. **Lo que se toca responde**: al pasar el mouse
+sube 2 px (un naipe, 8 px; una tarjeta, 4 px) y suena un tic de 8 bit; al apretar baja 2 px y suena
+según su tono (`apps/app/src/lib/ui-sound.ts`, diseñado en el canvas «Escoba 15: hover y sonidos 8
+bit»). Con "menos movimiento" se queda quieto y sigue sonando; en el celular, solo suena al apretar. **Sin CRT**: el filtro de tele vieja arranca
 apagado y no es parte de la marca.
 
 ## Identidad digital

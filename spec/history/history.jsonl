@@ -113,3 +113,6 @@
 {"path": "foundations/brand/usage.md", "version": "1.1", "date": "2026-12-02", "change": null, "story": null, "stage": "design", "summary": "La dirección queda pendiente de que Nacho la confirme; el festejo sin rojo; og:image en inglés; logo de email a 2x; las copias en apps/app/public vigiladas por test"}
 {"path": "foundations/brand/identity.md", "version": "1.2", "date": "2026-12-02", "change": null, "story": null, "stage": "design", "summary": "Nacho confirma la chapa como logo"}
 {"path": "foundations/brand/usage.md", "version": "1.2", "date": "2026-12-02", "change": null, "story": null, "stage": "design", "summary": "Nacho confirma la dirección Chapa negra"}
+{"path": "modules/settings/prd.md", "version": "1.3", "date": "2026-12-02", "change": null, "story": null, "stage": "design", "summary": "FR-SET-04 suma los sonidos de pasar y apretar, con AC2; FR-SET-06: la tele vieja arranca apagada, como dice la marca"}
+{"path": "foundations/brand/usage.md", "version": "1.3", "date": "2026-12-02", "change": null, "story": null, "stage": "design", "summary": "El movimiento suma cómo responde lo que se toca: sube, baja y suena"}
+{"path": "foundations/brand/README.md", "version": "1.3", "date": "2026-12-02", "change": null, "story": null, "stage": "design", "summary": "Pill: hover, apretado, foco interior y data-sfx"}

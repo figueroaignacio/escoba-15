@@ -6,6 +6,7 @@ import { translator, type Translate } from './i18n';
 import { useAccount, type Account } from './lib/account';
 import { audio } from './lib/audio';
 import { ProgressProvider, useProgress } from './lib/progress';
+import { installUiSound } from './lib/ui-sound';
 import { scenarios, startFreeGame, type FreeView, type ScenarioName } from './seam';
 import { Daily } from './screens/daily';
 import { Decks, NewRun } from './screens/decks';
@@ -60,6 +61,8 @@ function Shell() {
   useEffect(() => {
     audio.configure({ music: s.music, sfx: s.sfx, muted: s.muted });
   }, [s.music, s.sfx, s.muted]);
+  // Lo que se toca suena al pasar el mouse y al apretar (ui-sound.ts).
+  useEffect(() => installUiSound(), []);
   useEffect(() => {
     document.documentElement.lang = s.locale;
     document.documentElement.classList.toggle('less-motion', s.lessMotion);

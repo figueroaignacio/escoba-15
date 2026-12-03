@@ -322,7 +322,7 @@ function Route({
             <p className="m-0 font-label text-xs text-muted">{t('run.ifYouWin')}</p>
             <p className="m-0 text-base">{t('run.prize')}</p>
           </div>
-          <Pill tone="gold" className="w-full" onClick={onPlay}>
+          <Pill tone="gold" data-sfx-press="off" className="w-full" onClick={onPlay}>
             {t('run.playHand')}
           </Pill>
           <AbandonInline t={t} onConfirm={onAbandon} />
@@ -398,6 +398,7 @@ function Fair({
                       </p>
                       <Pill
                         className="w-full"
+                        data-sfx-press="off"
                         disabled={!!reason}
                         onClick={() => act({ type: 'buy', charm: slug })}
                       >

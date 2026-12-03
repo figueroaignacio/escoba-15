@@ -5,6 +5,16 @@
 
 @import '@escoba15/brand/brand.css';
 
+/* Lo que salta al pasar el mouse o al apretar, solo si nadie pidió menos movimiento: ni el sistema ni
+   el ajuste de la app (la clase less-motion en <html>). */
+@custom-variant motion-ok {
+  @media (prefers-reduced-motion: no-preference) {
+    &:where(:not(.less-motion, .less-motion *)) {
+      @slot;
+    }
+  }
+}
+
 @theme {
   --color-ink: var(--brand-ink);
   --color-island: var(--brand-paper);
@@ -18,8 +28,15 @@
   --color-chips-ink: #06233a;
   --color-mult: #e2483d;
   --color-mult-deep: #b8322a; /* para texto blanco: 5,8:1 */
+  --color-mult-raised: #c93a31; /* hover de mult-deep, texto blanco */
+  --color-mult-press: #9e2a23;
   --color-gold: #f2c14e;
   --color-gold-deep: #a8740c;
+  --color-gold-light: #f7cf6b; /* hover del oro */
+  --color-gold-press: #e0ad33;
+  --color-ink-raised: #2b2b2b; /* hover de la tinta */
+  --color-chips-light: #74c4ee;
+  --color-chips-press: #3a9bd2;
   --color-link: #706d00;
   --color-muted: #5a5446;
   --color-on-felt: var(--brand-paper);

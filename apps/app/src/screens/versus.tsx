@@ -197,7 +197,7 @@ export function VersusLocal({ t }: { t: Translate }) {
               <input className={input} value={names[i]} maxLength={16} onChange={(e) => setNames((n) => (i === 0 ? [e.target.value, n[1]] : [n[0], e.target.value]))} />
             </label>
           ))}
-          <Pill tone="gold" onClick={() => { const r = matchStart(newSeed(), mode); if (r.ok) { setM(r.state); setReady(false); audio.play('deal'); } }}>{t('versus.start')}</Pill>
+          <Pill tone="gold" data-sfx-press="off" onClick={() => { const r = matchStart(newSeed(), mode); if (r.ok) { setM(r.state); setReady(false); audio.play('deal'); } }}>{t('versus.start')}</Pill>
         </Island>
       </Screen>
     );

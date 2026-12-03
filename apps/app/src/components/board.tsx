@@ -225,10 +225,10 @@ export function Board(p: BoardProps) {
         {!p.inside && (
           <div className="flex flex-col items-center gap-3">
             <div className="grid w-full grid-cols-[3fr_2fr] gap-3 max-md:fixed max-md:inset-x-0 max-md:bottom-0 max-md:z-30 max-md:bg-felt-deep max-md:px-3.5 max-md:pt-3 max-md:pb-5 max-md:shadow-[0_-4px_0_0_#00000066] md:flex md:w-auto md:justify-center md:gap-4">
-              <Pill tone="ink" className="md:min-h-15 md:px-8 md:text-[22px]" disabled={busy || total !== 15} onClick={capture}>
+              <Pill tone="ink" data-sfx-press="off" className="md:min-h-15 md:px-8 md:text-[22px]" disabled={busy || total !== 15} onClick={capture}>
                 {scored ? t('game.captureFor', { points: scored.points }) : t('game.capture')}
               </Pill>
-              <Pill tone="quiet" disabled={busy || !pick.picked} onClick={drop}>
+              <Pill tone="quiet" data-sfx-press="off" disabled={busy || !pick.picked} onClick={drop}>
                 {t('game.drop')}
               </Pill>
             </div>

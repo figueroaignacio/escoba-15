@@ -162,7 +162,9 @@ export function Card({
       <>
         <button
           type="button"
-          className={`${box} min-h-11 min-w-11 cursor-pointer border-0 bg-transparent focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-white disabled:cursor-default ${mark === 'selected' ? '' : 'enabled:hover:-translate-y-1 enabled:hover:-rotate-2'}`}
+          data-sfx="card"
+          data-sfx-press="off"
+          className={`${box} min-h-11 min-w-11 cursor-pointer border-0 bg-transparent focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-white disabled:cursor-default transition-[translate] duration-80 ease-[steps(2)] ${mark === 'selected' ? '' : 'motion-ok:enabled:hover:-translate-y-2 motion-ok:enabled:active:-translate-y-1'}`}
           style={size}
           onClick={onClick}
           disabled={disabled}

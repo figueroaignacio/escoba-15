@@ -25,7 +25,8 @@ function Tile({ to, title, sub, hint, badge }: { to: string; title: string; sub:
   return (
     <Link
       to={to}
-      className="flex min-h-11 flex-col gap-2 bg-card p-4 text-ink no-underline shadow-[0_-4px_0_0_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_4px_0_0_color-mix(in_srgb,var(--color-ink)_12%,transparent),-4px_0_0_0_color-mix(in_srgb,var(--color-ink)_12%,transparent),4px_0_0_0_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_8px_0_0_color-mix(in_srgb,var(--color-ink)_8%,transparent)] hover:bg-white focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-white md:p-5"
+      data-sfx="tile"
+      className="flex min-h-11 flex-col gap-2 bg-card p-4 text-ink no-underline transition-[translate] duration-60 ease-[steps(2)] motion-ok:hover:-translate-y-1 motion-ok:active:translate-y-0 shadow-[0_-4px_0_0_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_4px_0_0_color-mix(in_srgb,var(--color-ink)_12%,transparent),-4px_0_0_0_color-mix(in_srgb,var(--color-ink)_12%,transparent),4px_0_0_0_color-mix(in_srgb,var(--color-ink)_12%,transparent),0_8px_0_0_color-mix(in_srgb,var(--color-ink)_8%,transparent)] hover:bg-white focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-white md:p-5"
     >
       <span className="flex items-center justify-between gap-3">
         <span className="text-xl font-bold md:text-[22px]">{title}</span>

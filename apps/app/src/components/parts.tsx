@@ -112,5 +112,5 @@ export { Pill } from '@escoba15/ui/pill';
 
 /** Un botón píldora que lleva a otra pantalla: un Link del router con el aspecto de Pill. */
 export function PillLink({ tone = 'ink', className = '', ...rest }: LinkProps & { tone?: PillTone }) {
-  return <Link className={`${pillClass(tone)} ${className}`} {...rest} />;
+  return <Link data-sfx={tone} className={`${pillClass(tone)} ${className}`} {...rest} />;
 }

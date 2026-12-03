@@ -2,7 +2,9 @@
 // se crea con el primer toque del jugador (NFR-SET-01) y la música se pausa si la pestaña no se ve.
 // @spec FR-SET-03 FR-SET-04 FR-SET-05 NFR-SET-01 NFR-SET-02
 
-export type Sfx = 'deal' | 'pick' | 'capture' | 'escoba' | 'drop' | 'rival' | 'buy' | 'win' | 'lose' | 'tap';
+export type Sfx = 'deal' | 'pick' | 'capture' | 'escoba' | 'drop' | 'rival' | 'buy' | 'win' | 'lose' | 'tap' | UiSfx;
+/** Los de la interfaz: pasar el mouse (hover*) y apretar (press*, on, off, nope). Los dispara ui-sound.ts. */
+export type UiSfx = 'hover' | 'hoverGold' | 'hoverMult' | 'hoverCard' | 'hoverTile' | 'pressInk' | 'pressQuiet' | 'pressGold' | 'pressMult' | 'on' | 'off' | 'nope';
 
 const hz = (midi: number) => 440 * 2 ** ((midi - 69) / 12);
 const TEMPO = 100; // negras por minuto
@@ -156,8 +158,8 @@ class AudioEngine {
     if (!this.ctx || !this.sfxGain || this.muted || this.sfx === 0) return;
     const out = this.sfxGain;
     const t = this.ctx.currentTime + 0.01;
-    const arp = (notes: number[], step: number, dur: number, type: OscillatorType = 'square') =>
-      notes.forEach((n, i) => this.tone(out, type, hz(n), t + i * step, dur, 0.6));
+    const arp = (notes: number[], step: number, dur: number, type: OscillatorType = 'square', level = 0.6) =>
+      notes.forEach((n, i) => this.tone(out, type, hz(n), t + i * step, dur, level));
     switch (name) {
       case 'deal': this.hit(out, t, 0.06, 0.5, 2500); break;
       case 'tap': this.tone(out, 'square', 1200, t, 0.03, 0.25); break;
@@ -169,6 +171,19 @@ class AudioEngine {
       case 'buy': arp([83, 88], 0.06, 0.12); break;
       case 'win': arp([67, 72, 76, 79, 84], 0.09, 0.22); break;
       case 'lose': arp([67, 63, 60, 55], 0.14, 0.25, 'triangle'); break;
+      // La interfaz: cortos y bajos los de pasar el mouse, para que barrer diez botones no canse.
+      case 'hover': this.tone(out, 'square', hz(84), t, 0.018, 0.12); break;
+      case 'hoverGold': this.tone(out, 'square', hz(88), t, 0.018, 0.12); break;
+      case 'hoverMult': this.tone(out, 'triangle', hz(72), t, 0.025, 0.18); break;
+      case 'hoverCard': this.tone(out, 'triangle', hz(81), t, 0.02, 0.15); break;
+      case 'hoverTile': this.tone(out, 'square', hz(79), t, 0.016, 0.1); break;
+      case 'pressInk': arp([72, 79], 0.035, 0.05, 'square', 0.4); break;
+      case 'pressQuiet': this.tone(out, 'triangle', hz(64), t, 0.06, 0.5, 220); break;
+      case 'pressGold': arp([79, 84, 88], 0.04, 0.07, 'square', 0.4); break;
+      case 'pressMult': this.tone(out, 'square', hz(55), t, 0.12, 0.35, 98); break;
+      case 'on': arp([72, 79], 0.04, 0.06, 'triangle', 0.5); break;
+      case 'off': arp([79, 72], 0.04, 0.06, 'triangle', 0.5); break;
+      case 'nope': this.tone(out, 'triangle', hz(45), t, 0.07, 0.3); break;
     }
   }
 }

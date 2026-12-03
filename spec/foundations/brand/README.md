@@ -2,7 +2,7 @@
 title: Brand System
 description: NachUI en pixel: colores, tipografía, piezas y las tres barajas
 owner: Nacho
-version: "1.2"
+version: "1.3"
 updated: "2026-12-02"
 ---
 
@@ -46,7 +46,7 @@ Cada pieza está en `packages/ui`, con sus stories y un docblock que dice cuánd
 | `Card` | El naipe, en las tres barajas; marcas de elegida, de ayuda y del rival; boca abajo | Cada carta, en la mano, la mesa o la del rival. Con `onClick` es un botón |
 | `Island` | La superficie clara sobre el paño | Agrupar lo que se lee junto: el marcador, un panel, un diálogo. Nunca anidada |
 | `Well` | Lo hundido dentro de una isla | Un dato, un campo o una barra que se completa |
-| `Pill` | El botón, en cinco tonos: `ink`, `quiet`, `gold`, `mult` y `chips` | Levantar y la acción principal, `ink`; tirar y lo secundario, `quiet`; seguir adelante, `gold`, una por pantalla; lo que no se deshace, `mult`. Celeste y rojo no son la cara de las acciones: es el par de Balatro ([Brand Guidelines](strategy.md)) |
+| `Pill` | El botón, en cinco tonos: `ink`, `quiet`, `gold`, `mult` y `chips` | Levantar y la acción principal, `ink`; tirar y lo secundario, `quiet`; seguir adelante, `gold`, una por pantalla; lo que no se deshace, `mult`. Celeste y rojo no son la cara de las acciones: es el par de Balatro ([Brand Guidelines](strategy.md)). Al pasar el mouse sube 2 px y se aclara; al apretar baja 2 px; el foco es un anillo interior blanco y tinta, porque el recorte escalonado tapa un contorno de afuera. Suena por su tono (`data-sfx`); una acción con sonido de jugada lleva `data-sfx-press="off"` |
 | `SumBar` | La barra de 15, celeste, dorada en 15 y roja si se pasa | Solo la suma de una levantada ([`FR-GAM-02`](../../modules/game/prd.md)) |
 | `Banner` | El cartel grande, "¡ESCOBA!" | Un momento que se festeja, uno a la vez |
 
