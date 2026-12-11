@@ -12,7 +12,7 @@ import { Pill } from '@escoba15/ui/pill';
 import { useState, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { Confirm } from '../components/confirm';
-import { PillLink, SoundToggle } from '../components/parts';
+import { MusicToggle, PillLink } from '../components/parts';
 import { cardLabel, type Translate } from '../i18n';
 import type { Account } from '../lib/account';
 import { formatNumber } from '../lib/format';
@@ -141,7 +141,7 @@ export function Home({ t, account }: { t: Translate; account: Account }) {
           <img src={logo} alt="Escoba 15" width={236} height={52} className="block h-[39px] w-auto [image-rendering:pixelated] md:h-[52px]" />
         </h1>
         <span className="flex items-center gap-3">
-          <SoundToggle t={t} className="max-sm:hidden" />
+          <MusicToggle t={t} className="max-sm:hidden" />
           {account.profile ? (
             <Link to="/settings" className="flex min-h-11 items-center gap-3 bg-island py-1.5 pr-4 pl-1.5 text-ink no-underline pixel-island">
               <span className="grid size-9 place-items-center bg-ink text-[15px] font-bold text-island" aria-hidden="true">

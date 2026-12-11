@@ -50,7 +50,7 @@ class AudioEngine {
     document.addEventListener('visibilitychange', () => this.sync());
   }
 
-  /** Volúmenes de 0 a 100 y el silencio general (FR-SET-03 a FR-SET-05). */
+  /** Volúmenes de 0 a 100; `muted` apaga solo la música, los efectos van por su volumen (FR-SET-03 a FR-SET-05). */
   configure({ music, sfx, muted }: { music: number; sfx: number; muted: boolean }) {
     this.music = music / 100;
     this.sfx = sfx / 100;
@@ -79,6 +79,7 @@ class AudioEngine {
     const data = this.noise.getChannelData(0);
     for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
     this.applyGains();
+    void this.ctx.resume();
     this.sync();
   }
 
@@ -86,7 +87,7 @@ class AudioEngine {
     if (!this.ctx || !this.musicGain || !this.sfxGain) return;
     const t = this.ctx.currentTime;
     this.musicGain.gain.setTargetAtTime(this.muted ? 0 : this.music * 0.22, t, 0.05);
-    this.sfxGain.gain.setTargetAtTime(this.muted ? 0 : this.sfx * 0.35, t, 0.02);
+    this.sfxGain.gain.setTargetAtTime(this.sfx * 0.35, t, 0.02);
   }
 
   /** Prende o apaga el secuenciador según volumen, silencio y si la pestaña se ve. */
@@ -153,9 +154,11 @@ class AudioEngine {
     src.stop(at + dur + 0.02);
   }
 
-  /** Un efecto de jugada (FR-SET-04). */
+  /** Un efecto, de jugada o de la interfaz: suena con la música prendida o apagada (FR-SET-04). */
   play(name: Sfx) {
-    if (!this.ctx || !this.sfxGain || this.muted || this.sfx === 0) return;
+    if (!this.ctx || !this.sfxGain || this.sfx === 0) return;
+    // Sin música nadie más lo reanuda si el navegador lo suspendió.
+    if (this.ctx.state !== 'running') void this.ctx.resume();
     const out = this.sfxGain;
     const t = this.ctx.currentTime + 0.01;
     const arp = (notes: number[], step: number, dur: number, type: OscillatorType = 'square', level = 0.6) =>

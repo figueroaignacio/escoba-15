@@ -8,8 +8,8 @@ import { Link, type LinkProps } from 'react-router';
 import type { Translate } from '../i18n';
 import { useProgress } from '../lib/progress';
 
-/** Silenciar en una acción, desde la mesa y desde cada pantalla (FR-SET-05). */
-export function SoundToggle({ t, className = '' }: { t: Translate; className?: string }) {
+/** Apagar la música en una acción, desde la mesa y desde cada pantalla (FR-SET-05). */
+export function MusicToggle({ t, className = '' }: { t: Translate; className?: string }) {
   const { progress, update } = useProgress();
   const muted = progress.settings.muted;
   return (
@@ -19,7 +19,7 @@ export function SoundToggle({ t, className = '' }: { t: Translate; className?: s
       onClick={() => update((p) => ({ ...p, settings: { ...p.settings, muted: !p.settings.muted } }))}
       className={`min-h-11 min-w-11 cursor-pointer border-0 bg-well px-3 font-label text-xs text-ink pixel-well focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ink ${className}`}
     >
-      {muted ? t('sound.off') : t('sound.on')}
+      {muted ? t('music.off') : t('music.on')}
     </button>
   );
 }
@@ -35,7 +35,7 @@ export function Screen({ t, title, back = '/', children, wide }: { t: Translate;
             ← {t('nav.back')}
           </Link>
         ) : <span />}
-          <SoundToggle t={t} />
+          <MusicToggle t={t} />
         </div>
         <h1 className="pixel-title m-0 text-[clamp(32px,7vw,48px)] leading-tight font-bold">{title}</h1>
       </header>
@@ -70,7 +70,7 @@ export function Scoreboard({ t, game, me = 'player', title, name, sub, children 
       <div className="ml-auto flex items-center gap-2">
         <Stat label={t('game.stock')} value={game?.stock.length ?? 0} />
         <Stat label={t('game.sweeps')} value={`${sweeps.you} · ${sweeps.rival}`} aria={`${t('game.sweeps')}: ${t('game.you')} ${sweeps.you}, ${name} ${sweeps.rival}`} />
-        <SoundToggle t={t} />
+        <MusicToggle t={t} />
       </div>
     </>
   );

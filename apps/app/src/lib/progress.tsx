@@ -16,6 +16,7 @@ export interface Settings {
   speed: Speed;
   music: number;
   sfx: number;
+  /** La música apagada desde el botón; los efectos no dependen de esto (FR-SET-05). */
   muted: boolean;
   lessMotion: boolean;
   crt: boolean;

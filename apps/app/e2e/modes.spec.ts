@@ -234,19 +234,53 @@ test.describe('ajustes', () => {
     // FR-SET-03.AC2: con música y efectos en 0 no se arma ningún sonido.
     await openWith(page, '/?scenario=pick', progress({ settings: { ...progress().settings, muted: false, music: 0, sfx: 0 } }));
     await page.reload();
-    await expect(page.getByRole('button', { name: 'Sonido: sí' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Música: sí' })).toBeVisible();
     await page.getByRole('button', { name: 'Rey de bastos, vale 10', exact: true }).click();
     await page.waitForTimeout(600);
     expect((await log()).filter((x) => x === 'osc')).toEqual([]);
   });
 
-  test('FR-SET-05.AC1 · el botón de sonido de la mesa silencia todo y vuelve como estaba', async ({ page }) => {
+  test('FR-SET-04.AC2 · FR-SET-05.AC1 · con la música apagada los efectos suenan igual; con Efectos en 0, nada', async ({ page }) => {
+    await page.addInitScript(() => {
+      const w = window as unknown as { tones: number };
+      w.tones = 0;
+      const start = OscillatorNode.prototype.start;
+      OscillatorNode.prototype.start = function (at?: number) {
+        if (this.context.state === 'running') w.tones++;
+        return start.call(this, at);
+      };
+    });
+    const tones = () => page.evaluate(() => (window as unknown as { tones: number }).tones);
+    const button = page.getByRole('button', { name: 'Música: no' });
+    const card = page.getByRole('button', { name: 'Rey de bastos, vale 10', exact: true });
+    for (const off of [{ muted: true, music: 60 }, { muted: false, music: 0 }]) {
+      await openWith(page, '/?scenario=pick', progress({ settings: { ...progress().settings, ...off, sfx: 85 } }));
+      await expect(card).toBeVisible();
+      await page.mouse.click(2, 2); // el primer toque, en el fondo: desbloquea el audio
+      await page.waitForTimeout(700);
+      expect(await tones()).toBe(0); // la música no suena
+      await card.hover();
+      await expect.poll(tones).toBeGreaterThan(0);
+      const hovered = await tones();
+      await card.click(); // la carta suena al elegirla
+      await expect.poll(tones).toBeGreaterThan(hovered);
+    }
+    await openWith(page, '/?scenario=pick', progress({ settings: { ...progress().settings, muted: true, music: 60, sfx: 0 } }));
+    await expect(button).toBeVisible();
+    await page.mouse.click(2, 2);
+    await card.hover();
+    await card.click();
+    await page.waitForTimeout(300);
+    expect(await tones()).toBe(0);
+  });
+
+  test('FR-SET-05.AC1 · el botón de la mesa apaga la música y vuelve como estaba', async ({ page }) => {
     await openWith(page, '/?scenario=pick', progress({ settings: { ...progress().settings, muted: false } }));
-    const button = page.getByRole('button', { name: 'Sonido: sí' });
+    const button = page.getByRole('button', { name: 'Música: sí' });
     await button.click();
-    await expect(page.getByRole('button', { name: 'Sonido: no' })).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByRole('button', { name: 'Música: no' })).toHaveAttribute('aria-pressed', 'true');
     expect((await stored(page)).settings.muted).toBe(true);
-    await page.getByRole('button', { name: 'Sonido: no' }).click();
+    await page.getByRole('button', { name: 'Música: no' }).click();
     expect((await stored(page)).settings.muted).toBe(false);
   });
 

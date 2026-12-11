@@ -116,3 +116,4 @@
 {"path": "modules/settings/prd.md", "version": "1.3", "date": "2026-12-02", "change": null, "story": null, "stage": "design", "summary": "FR-SET-04 suma los sonidos de pasar y apretar, con AC2; FR-SET-06: la tele vieja arranca apagada, como dice la marca"}
 {"path": "foundations/brand/usage.md", "version": "1.3", "date": "2026-12-02", "change": null, "story": null, "stage": "design", "summary": "El movimiento suma cómo responde lo que se toca: sube, baja y suena"}
 {"path": "foundations/brand/README.md", "version": "1.3", "date": "2026-12-02", "change": null, "story": null, "stage": "design", "summary": "Pill: hover, apretado, foco interior y data-sfx"}
+{"path": "modules/settings/prd.md", "version": "1.4", "date": "2026-12-11", "change": null, "story": null, "stage": "design", "summary": "FR-SET-05: el botón de la mesa apaga solo la música; FR-SET-04: los efectos suenan con la música prendida o apagada, y solo los baja su volumen"}
